@@ -1,0 +1,363 @@
+<section class="hero">
+    <div class="hero-overlay">
+        <img class="hero-overlay-image" src="@/images/hero-bg.png" alt="">
+        <!--- <video class="hero-overlay-video" src="@/images/hero.mp4" muted autoplay playinline loop> -->
+    </div>
+    <div class="container">
+        <div class="placeholder"></div>
+        <div class="hero-content">
+            <div class="hero-content-inner">
+                <div class="h1-wrapper">
+                    <h1 class="headline1">Kelajak kasblari uchun</h1>
+                    <h1 class="headline1">ishonchli <span>malaka reyestri</span></h1>
+                    <!-- <h1 class="headline1 hero-title">Kelajak kasblari uchun <br>
+                        ishonchli malaka reyestri </h1>
+
+                    <script>
+                        const title = document.querySelector(".hero-title");
+                        const nodes = [...title.childNodes];
+                        let i = 0;
+
+                        title.innerHTML = "";
+
+                        nodes.forEach(n => {
+                            if (n.nodeName === "BR") {
+                                title.append(document.createElement("br"));
+                                return;
+                            }
+                            [...n.textContent].forEach(c => {
+                                if (c === " ") {
+                                    title.append(document.createTextNode(" "));
+                                    return;
+                                }
+                                const s = document.createElement("span");
+                                s.textContent = c;
+                                s.style.animationDelay = `${i++ * 45}ms`;
+                                title.append(s);
+                            });
+                        });
+
+                        const scss = document.querySelector("style").textContent;
+
+                        document.getElementById("compiled").textContent = scss
+                            .replace(/\$bg:[^;]+;/, "")
+                            .replace(/\$text:[^;]+;/, "")
+                            .replace(/\$bg/g, "#0d0d0d")
+                            .replace(/\$text/g, "#fff")
+                            .replace(/\.hero-title\s*\{([\s\S]*?)span\s*\{([\s\S]*?)\}\s*\}/, (_, a, b) => `.hero-title{${a}}\n.hero-title span{${b}}`)
+                            .replace(/\n\s*@keyframes/, "\n@keyframes")
+                            .replace(/&/g, "");
+
+                        document.querySelector("style").remove();
+                    </script> -->
+
+                </div>
+                <p class="body3 white-80">Barcha malakalarni qidiring, taqqoslang va tekshiring — daraja, soha, kasb va
+                    maqomi boʻyicha. Toʻrt tilda, mashinaviy oʻqiladigan va xalqaro standartlarga mos.</p>
+            </div>
+            <div class="hero-content-form">
+                <div class="hero-content-form-top">
+                    <input id="search" class="form-control" type="text" placeholder="">
+
+                    <script>
+                        const input = document.getElementById("search");
+
+                        const texts = ["Dasturchi", "Muhandislik ishi", "NQA 6", "UZQ-5-07"]
+                            .filter(Boolean);
+
+                        let phrase = 0;
+                        let char = 0;
+                        let deleting = false;
+
+                        function type() {
+                            const text = texts[phrase];
+
+                            input.placeholder = text.slice(0, char);
+
+                            if (!deleting) {
+                                if (char < text.length) {
+                                    char++;
+                                    setTimeout(type, 70);
+                                } else {
+                                    deleting = true;
+                                    setTimeout(type, 1500);
+                                }
+                            } else {
+                                if (char > 0) {
+                                    char--;
+                                    setTimeout(type, 35);
+                                } else {
+                                    deleting = false;
+                                    phrase = (phrase + 1) % texts.length;
+                                    setTimeout(type, 300);
+                                }
+                            }
+                        }
+
+                        type();
+                    </script>
+                    <a href="/filter.html" class="button button-round button-icon  ">
+                        <i class="i-search"></i>
+                    </a>
+                </div>
+                <div class="hero-content-form-bottom">
+
+                    <!-- 1. Malaka darajasi -->
+                    <div class="dropdown-wrapper">
+                        <a class="button custom-dropdown-toggle" href="#">Malaka darajasi <i class="i-dropdown"></i></a>
+                        <div class="custom-dropdown-menu">
+                            <ul>
+                                <li><span class="badge">1</span> 1-daraja</li>
+                                <li><span class="badge">2</span> 2-daraja</li>
+                                <li><span class="badge">3</span> 3-daraja</li>
+                                <li><span class="badge">4</span> 4-daraja</li>
+                                <li><span class="badge">5</span> 5-daraja</li>
+                                <li><span class="badge">6</span> 6-daraja</li>
+                                <li><span class="badge">7</span> 7-daraja</li>
+                                <li><span class="badge">8</span> 8-daraja</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- 2. Soha -->
+                    <div class="dropdown-wrapper">
+                        <a class="button custom-dropdown-toggle" href="#">Soha <i class="i-dropdown"></i></a>
+                        <div class="custom-dropdown-menu">
+                            <ul>
+                                <li>Soha 1</li>
+                                <li>Soha 2</li>
+                                <li>Soha 3</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- 3. Malaka turi -->
+                    <div class="dropdown-wrapper">
+                        <a class="button custom-dropdown-toggle" href="#">Malaka turi <i class="i-dropdown"></i></a>
+                        <div class="custom-dropdown-menu">
+                            <ul>
+                                <li>Turi 1</li>
+                                <li>Turi 2</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- 4. Holati -->
+                    <div class="dropdown-wrapper">
+                        <a class="button custom-dropdown-toggle" href="#">Holati <i class="i-dropdown"></i></a>
+                        <div class="custom-dropdown-menu">
+                            <ul>
+                                <li>Faol</li>
+                                <li>Nofaol</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- 5. Kengaytirilgan qidiruv (Modal oyna ochadi) -->
+                    <a class="button" href="#" id="openAdvSearch">Kengaytirilgan qidiruv <i class="i-dropdown"></i></a>
+
+                </div>
+
+                <!-- Kengaytirilgan qidiruv Modal Oynasi (2-rasm uchun) -->
+                <div id="advSearchModal" class="modal-overlay">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h3><i class="i-search-icon"></i> Kengaytirilgan qidiruv</h3>
+                            <span class="close-modal">&times;</span>
+                        </div>
+                        <div class="modal-body">
+                            <form class="adv-search-form">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Malaka kodi</label>
+                                        <input type="text" placeholder="Masalan: UZ.NQF.3.01.1234">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Malaka nomi / kalit so'z</label>
+                                        <input type="text" placeholder="Malaka nomi yoki kalit so'z">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Malaka beruvchi tashkilot</label>
+                                        <select>
+                                            <option>Tashkilot nomini tanlang</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Hudud / Region</label>
+                                        <select>
+                                            <option>Hududni tanlang</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Til</label>
+                                        <select>
+                                            <option>Tilni tanlang</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Berilgan sana (dan)</label>
+                                        <input type="date">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Berilgan sana (gacha)</label>
+                                        <input type="date">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Amal qilish muddati</label>
+                                        <select>
+                                            <option>Barchasi</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Kasb yoki kodi</label>
+                                        <input type="text" placeholder="Kodni yoki kasb nomini kiriting">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Malaka turi</label>
+                                        <select>
+                                            <option>Malaka turini tanlang</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>O'qish davomiyligi</label>
+                                        <select>
+                                            <option>Barchasi</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>EQF darajasi</label>
+                                        <select>
+                                            <option>Barchasi</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <!-- Checkboxlar -->
+                                <div class="checkbox-grid">
+                                    <label class="checkbox-card active">
+                                        <input type="checkbox" checked>
+                                        <span>Faol malakalar</span>
+                                    </label>
+                                    <label class="checkbox-card">
+                                        <input type="checkbox">
+                                        <span>Bekor qilinganlarni yashirish</span>
+                                    </label>
+                                    <label class="checkbox-card">
+                                        <input type="checkbox">
+                                        <span>Xalqaro taqqoslanadigan</span>
+                                    </label>
+                                    <label class="checkbox-card">
+                                        <input type="checkbox">
+                                        <span>Raqamli nishon mavjud</span>
+                                    </label>
+                                    <label class="checkbox-card">
+                                        <input type="checkbox">
+                                        <span>Qayta baholangan</span>
+                                    </label>
+                                </div>
+
+                                <div class="modal-footer">
+                                    <button type="reset" class="btn-clear">Tozalash</button>
+                                    <button type="submit" class="btn-search">Qidirish</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- <div class="hero-stats">
+            <div class="hero-stats-item">
+                <div class="icon icon-big">
+                    <img src="@/images/hero-1.svg" alt="">
+                </div>
+                <p class="headline2 mb-1" data-count-postfix=" ta" data-count="914">914 ta</p>
+                <span class="body3">Reyestrga kiritilgan malakalar</span>
+            </div>
+            <div class="hero-stats-item">
+                <div class="icon icon-big">
+                    <img src="@/images/hero-3.svg" alt="">
+                </div>
+                <p class="headline2 mb-1" data-count-postfix=" ta" data-count="697">697 ta</p>
+                <span class="body3">Kasbiy talim tashkilotlari</span>
+            </div>
+            <div class="hero-stats-item">
+                <div class="icon icon-big">
+                    <img src="@/images/hero-4.svg" alt="">
+                </div>
+                <p class="headline2 mb-1" data-count-postfix=" ta" data-count="217">217 ta</p>
+                <span class="body3">Oliy talim tashkilotlati</span>
+            </div>
+            <div class="hero-stats-item">
+                <div class="icon icon-big">
+                    <img src="@/images/hero-5.svg" alt="">
+                </div>
+                <p class="headline2 mb-1" data-count-postfix=" ta" data-count="0">0 ta</p>
+                <span class="body3">Ilmiy tadqiqot institutlari</span>
+            </div>
+        </div> -->
+    </div>
+</section>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // 1. Dropdown menyularni boshqarish
+        const dropdownToggles = document.querySelectorAll('.custom-dropdown-toggle');
+
+        dropdownToggles.forEach(toggle => {
+            toggle.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+
+                const parentWrapper = toggle.closest('.dropdown-wrapper');
+                const targetMenu = parentWrapper ? parentWrapper.querySelector('.custom-dropdown-menu') : null;
+
+                // Boshqa barcha ochiq dropdownlarni yopamiz
+                document.querySelectorAll('.custom-dropdown-menu').forEach(menu => {
+                    if (menu !== targetMenu) menu.classList.remove('show');
+                });
+
+                // Tanlangan dropdownni toggle qilamiz
+                if (targetMenu) {
+                    targetMenu.classList.toggle('show');
+                }
+            });
+        });
+
+        // Ekran bo'sh joyiga bosilganda dropdownlarni yopish
+        document.addEventListener('click', () => {
+            document.querySelectorAll('.custom-dropdown-menu').forEach(menu => {
+                menu.classList.remove('show');
+            });
+        });
+
+        // 2. Kengaytirilgan qidiruv (Modal) ni boshqarish
+        const advSearchBtn = document.getElementById('openAdvSearch');
+        const modal = document.getElementById('advSearchModal');
+        const closeModal = document.querySelector('.close-modal');
+
+        if (advSearchBtn && modal) {
+            advSearchBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                modal.classList.add('open');
+            });
+
+            closeModal.addEventListener('click', () => {
+                modal.classList.remove('open');
+            });
+
+            // Modal foni bosilganda yopish
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.classList.remove('open');
+                }
+            });
+        }
+    });                                                                                                                                                                                                                      
+</script>

@@ -1,0 +1,67 @@
+<div class="sidebar">
+    <div class="sidebar-menu">
+        <h3 class="sidebar-title">About</h3>
+        <ul class="sidebar-list">
+            <li class="sidebar-list-item">
+                <a class="sidebar-link body3">
+                    Page1
+                </a>
+            </li>
+            <li class="sidebar-list-item active ">
+                <a class="sidebar-link body2">
+                    Page2
+                </a>
+            </li>
+            <li class="sidebar-list-item has-dropdown">
+                <a href="#" class="sidebar-button body3">
+                    Page with dropdown
+                    <i class="i-dropdown sidebar-icon"></i>
+                </a>
+                <ul class="sidebar-dropdown">
+                    <li class="sidebar-dropdown-item">
+                        <a href="#" class="sidebar-dropdown-link body3">
+                            Subpage 1
+                        </a>
+                    </li>
+                    <li class="sidebar-dropdown-item">
+                        <a href="#" class="sidebar-dropdown-link body3">
+                            Subpage 2
+                        </a>
+                    </li>
+                    <li class="sidebar-dropdown-item">
+                        <a href="#" class="sidebar-dropdown-link body3">
+                            Subpage 3
+                        </a>
+                    </li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const dropdownItems = document.querySelectorAll('.sidebar-list-item.has-dropdown');
+
+        dropdownItems.forEach(item => {
+            const button = item.querySelector('.sidebar-button');
+            const dropdown = item.querySelector('.sidebar-dropdown');
+
+            if (button) {
+                button.addEventListener('click', function (e) {
+                    e.preventDefault();
+
+                    // Toggle current item
+                    item.classList.toggle('open');
+
+                    // Close other dropdowns
+                    dropdownItems.forEach(otherItem => {
+                        if (otherItem !== item) {
+                            otherItem.classList.remove('open');
+                        }
+                    });
+                });
+            }
+        });
+    });
+</script>

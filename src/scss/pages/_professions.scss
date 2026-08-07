@@ -1,0 +1,271 @@
+@use '../config/mixins' as *;
+
+.professions {
+    width: 100%;
+
+    &-wrapper {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+        margin-bottom: 16px;
+
+        &-card {
+            width: 100%;
+            background: #FFFFFF;
+            border: 1px solid var(--gray-100, #F3F4F6);
+            box-shadow: 0px 1px 2px 0px #0A0D120D;
+            border-radius: 16px;
+            padding: 16px;
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 10px;
+
+            &-text {
+                display: flex;
+                flex-direction: column;
+                gap: 6px;
+
+                h5 {
+                    color: #111827;
+                }
+
+                p {
+                    @include font(#6B7280, 16px, 400);
+                }
+            }
+
+            &:nth-child(1) {
+                .professions-wrapper-card-icons {
+                    background: #2563EB;
+                }
+            }
+
+            &:nth-child(2) {
+                .professions-wrapper-card-icons {
+                    background: #0284C7;
+                }
+            }
+
+            &:nth-child(3) {
+                .professions-wrapper-card-icons {
+                    background: #0891B2;
+                }
+            }
+
+            &:nth-child(4) {
+                .professions-wrapper-card-icons {
+                    background: #0D9488;
+                }
+            }
+
+            &-icons {
+                padding: 10px;
+                width: fit-content;
+                border-radius: 16px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+
+                img {
+                    width: 32px;
+                    height: 32px;
+                    object-fit: cover;
+                }
+            }
+        }
+    }
+
+    &-form {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 16px;
+        background: #FFFFFF;
+        border: 1px solid var(--gray-100, #F3F4F6);
+        border-radius: 24px;
+        margin-bottom: 16px;
+        box-shadow: 0px 1px 2px 0px #0A0D120D;
+
+        @include devices(md) {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        &-search {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            height: 44px;
+            padding: 0 12px;
+            max-width: 593px;
+            width: 100%;
+            border: 1px solid var(--gray-200, #E5E7EB);
+            border-radius: 14px;
+            box-shadow: 0px 1px 2px 0px #0A0D120D;
+            background: #FFFFFF;
+
+            i {
+                color: #9CA3AF;
+                font-size: 18px;
+            }
+
+            input {
+                width: 100%;
+                border: none;
+                outline: none;
+                @include font(#6B7280, 16px, 400);
+
+            }
+        }
+
+        &-select {
+            width: 233px;
+            height: 44px;
+            padding: 0 12px;
+            border: 1px solid var(--gray-200, #E5E7EB);
+            box-shadow: 0px 1px 2px 0px #0A0D120D;
+            border-radius: 14px;
+            background: #FFFFFF;
+            @include font(#111827, 16px, 400);
+            cursor: pointer;
+            outline: none;
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' viewBox='0 0 24 24'%3E%3Cpath d='M7 10l5 5 5-5' stroke='%236B7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            padding-right: 42px;
+
+            &:focus {
+                border-color: #2563EB;
+            }
+
+            @include devices(md) {
+                width: 100%;
+            }
+        }
+
+        &-button {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+    }
+
+
+    &-link {
+
+        h4 {
+            margin-bottom: 12px;
+            color: #111827;
+
+            span {
+                color: #0891B2;
+            }
+        }
+
+        &-head {
+            display: grid;
+            grid-template-columns: 2.5fr 1.6fr 1.6fr 1fr .6fr;
+            align-items: center;
+            gap: 16px;
+            padding: 12px 14px;
+            margin-bottom: 10px;
+            background: var(--blue-50, #EFF6FF);
+            border: 1px solid var(--blue-100, #DBEAFE);
+            border-radius: 16px;
+
+            div {
+                @include font(#2563EB, 14px, 500);
+
+                &:last-child {
+                    text-align: right;
+                }
+            }
+        }
+
+        &-body {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        &-item {
+            display: grid;
+            grid-template-columns: 2.5fr 1.6fr 1.6fr 1fr .6fr;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 19px 14px;
+
+            background: #FFFFFF;
+            border: 1px solid var(--gray-100, #F3F4F6);
+            border-radius: 16px;
+            box-shadow: 0px 1px 2px 0px #0A0D120D;
+
+            transition: all .3s ease;
+
+            &:hover {
+                box-shadow: 0 8px 24px rgba(15, 23, 42, .08);
+            }
+
+            &-name {
+                color: #111827;
+            }
+
+            &-code {
+                color: #111827;
+            }
+
+            &-btn {
+                span {
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    padding: 5px 10px;
+                    border-radius: 11px;
+                    font-size: 16px;
+                    font-weight: 500;
+                    line-height: 1;
+                    color: #059669;
+                    background: var(--emerald-50, #ECFDF5);
+                    border: 1px solid var(--emerald-200, #A7F3D0);
+
+                    .active {
+                        color: #D97706;
+                        background: var(--amber-50, #FFFBEB);
+                        border: 1px solid var(--amber-200, #FDE68A);
+                    }
+                }
+
+
+            }
+        }
+
+        @include devices(lg) {
+
+            overflow-x: auto;
+
+            &-head,
+            &-item {
+                min-width: 900px;
+            }
+        }
+
+        @include devices(md) {
+
+            &-title {
+                font-size: 20px;
+            }
+
+            &-head,
+            &-item {
+                padding: 16px;
+            }
+        }
+    }
+}

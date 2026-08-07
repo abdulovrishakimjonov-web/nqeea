@@ -1,0 +1,299 @@
+@use "sass:map";
+
+@for $i from 1 through 5 {
+    .line-clamp-#{$i} {
+        display: -webkit-box;
+        -webkit-line-clamp: $i;
+        line-clamp: $i;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+
+        text-overflow: ellipsis;
+    }
+}
+
+
+@mixin line-fix($lines, $lh: 1.3em) {
+    display: -webkit-box;
+    -webkit-line-clamp: $lines;
+    line-clamp: $lines;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    line-height: $lh !important;
+    min-height: $lines * $lh;
+}
+
+@for $i from 1 through 5 {
+    .line-fix-#{$i} {
+        @include line-fix($i);
+    }
+}
+
+@mixin font($color: var(--black), $size: 1rem, $weight: 500, $style: normal, $line-height: 1.4, $letter-spacing: 0) {
+    color: $color;
+    font-size: $size;
+    font-style: $style;
+    font-weight: $weight;
+    line-height: $line-height;
+    letter-spacing: $letter-spacing;
+}
+
+$device-breakpoints: (
+    xxl: 1712px,
+    xl: 1400px,
+    lg: 1199px,
+    md: 991px,
+    sm: 768px,
+    xs: 574px,
+    xxs: 350px
+);
+
+@mixin devices($breakpoint, $type: "max") {
+    $resolved-breakpoint: $breakpoint;
+
+    @if map.has-key($device-breakpoints, $breakpoint) {
+        $resolved-breakpoint: map.get($device-breakpoints, $breakpoint);
+    }
+
+    @if $type =="max" {
+        @media (max-width: $resolved-breakpoint) {
+            @content;
+        }
+    }
+
+    @else if $type =="min" {
+        @media (min-width: $resolved-breakpoint) {
+            @content;
+        }
+    }
+}
+
+.headline1 {
+    @include font($size: 58px, $weight: 600);
+}
+
+.headline2 {
+    @include font($size: 42px, $weight: 700);
+}
+
+.headline3 {
+    @include font($size: 36px, $weight: 600);
+}
+
+.subtitle1 {
+    @include font($size: 32px, $weight: 600);
+}
+
+.subtitle2 {
+    @include font($size: 28px, $weight: 500);
+}
+
+.subtitle3 {
+    @include font($size: 24px, $weight: 600);
+}
+
+.subtitle4 {
+    @include font($size: 24px, $weight: 500);
+}
+
+.subtitle5 {
+    @include font($size: 22px, $weight: 500);
+}
+
+.subtitle6 {
+    @include font($size: 20px, $weight: 600);
+}
+
+.subtitle7 {
+    @include font($size: 20px, $weight: 500);
+}
+
+.subtitle8 {
+    @include font($size: 20px, $weight: 400);
+}
+
+.body1 {
+    @include font($size: 18px, $weight: 600);
+}
+
+.body2 {
+    @include font($size: 18px, $weight: 500);
+}
+
+.body3 {
+    @include font($size: 18px, $weight: 400);
+}
+
+.body4 {
+    @include font($size: 17px, $weight: 500);
+}
+
+.body5 {
+    @include font($size: 17px, $weight: 400);
+}
+
+.body6 {
+    @include font($size: 16px, $weight: 600);
+}
+
+.body7 {
+    @include font($size: 16px, $weight: 500);
+}
+
+.body8 {
+    @include font($size: 15px, $weight: 400);
+}
+
+.button1 {
+    @include font($size: 16px, $weight: 500, $line-height: 24px);
+}
+
+.button2 {
+    @include font($size: 18px, $weight: 500, $line-height: 24px);
+}
+
+.white {
+    color: white;
+}
+
+.white-20 {
+    color: white;
+    opacity: .2;
+}
+
+.white-40 {
+    color: white;
+    opacity: .4;
+}
+
+.white-60 {
+    color: white;
+    opacity: .6;
+}
+
+.white-80 {
+    color: white;
+    opacity: .8;
+}
+
+.gray50 {
+    color: var(--gray50);
+}
+
+.gray100 {
+    color: var(--gray100);
+}
+
+.gray200 {
+    color: var(--gray200);
+}
+
+.gray300 {
+    color: var(--gray300);
+}
+
+.gray400 {
+    color: var(--gray400);
+}
+
+.gray500 {
+    color: var(--gray500);
+}
+
+.gray600 {
+    color: var(--gray600);
+}
+
+.gray700 {
+    color: var(--gray700);
+}
+
+.gray800 {
+    color: var(--gray800);
+}
+
+.gray900 {
+    color: var(--gray900);
+}
+
+.blue50 {
+    color: var(--blue50);
+}
+
+.blue100 {
+    color: var(--blue100);
+}
+
+.blue200 {
+    color: var(--blue200);
+}
+
+.blue300 {
+    color: var(--blue300);
+}
+
+.blue400 {
+    color: var(--blue400);
+}
+
+.blue500 {
+    color: var(--blue500);
+}
+
+.blue600 {
+    color: var(--blue600);
+}
+
+.blue700 {
+    color: var(--blue700);
+}
+
+.blue800 {
+    color: var(--blue800);
+}
+
+.blue900 {
+    color: var(--blue900);
+}
+
+.red50 {
+    color: var(--red50);
+}
+
+.red100 {
+    color: var(--red100);
+}
+
+.red200 {
+    color: var(--red200);
+}
+
+.red300 {
+    color: var(--red300);
+}
+
+.red400 {
+    color: var(--red400);
+}
+
+.red500 {
+    color: var(--red500);
+}
+
+.red600 {
+    color: var(--red600);
+}
+
+.red700 {
+    color: var(--red700);
+}
+
+.red800 {
+    color: var(--red800);
+}
+
+.red900 {
+    color: var(--red900);
+}

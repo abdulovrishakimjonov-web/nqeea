@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    @@include('components/layout/head.html')
+</head>
+
+<body>
+    @@include('components/layout/header.html')
+    @@include('components/layout/menu.html')
+    @@include('components/layout/breadcrumb.html')
+    <div class="layout">
+        <div class="container">
+            <div class="news-view">
+                <label for="share" class="news-view-share share-link" id="share-label" style="cursor:pointer;">
+                    <script>
+                        const patchYandexButton = () => {
+                            const moreBtn = document.querySelector('.ya-share2__badge.ya-share2__badge_more');
+                            const innerLink = document.querySelector('.ya-share2__link.ya-share2__link_more.ya-share2__link_more-button-type_short');
+
+                            if (!moreBtn || !innerLink) return false;
+
+                            innerLink.style.padding = '0';
+                            moreBtn.style.cssText = 'background: var(--white);color:var(--black1); border: 0; outline: 0;';
+                            moreBtn.innerHTML = `
+      <span class="news-view-share d-flex gap-2 align-items-center" style="color:var(--neutral700)">
+        <i class="i-share"></i><span class="d-flex align-items-center share">Share</span>
+      </span>
+    `;
+
+                            return true;
+                        };
+
+                        const startPatch = () => {
+                            if (patchYandexButton()) return;
+
+                            const observer = new MutationObserver(() => {
+                                if (patchYandexButton()) observer.disconnect();
+                            });
+
+                            observer.observe(document.body, { childList: true, subtree: true });
+                            setTimeout(() => observer.disconnect(), 10000);
+                        };
+
+                        const script = document.createElement('script');
+                        script.src = 'https://yastatic.net/share2/share.js';
+                        script.onload = startPatch;
+                        document.head.appendChild(script);
+                    </script>
+
+
+                    <div id="share" class="ya-share2 share-link" data-lang="ru" data-curtain data-limit="0"
+                        data-lang="<?= LANG ?>" data-more-button-type="short"
+                        data-services="telegram,twitter,whatsapp,linkedin">
+                    </div>
+
+                </label>
+
+                <div class="news-view-main">
+                    <div class="news-view-main-content">
+                        <h4 class="subtitle6">Davlat akkreditatsiyasi uchun yangi avlod ekspertlari tayyorlanmoqda</h4>
+                        <div class="news-view-main-content-line"></div>
+                        <div class="news-view-main-content-text">
+                            <p>Bugun davlat akkreditatsiyasi jarayonlariga jalb etilayotgan ekspertlarning kasbiy
+                                kompetensiyalarini oshirishga qaratilgan seminar-treningga start berildi</p>
+                            <p> Ishtirokchilar xalqaro standartlar, zamonaviy akkreditatsiya metodologiyasi hamda tashqi
+                                baholashning amaliy mexanizmlari bo‘yicha bilim va ko‘nikmalarini oshiradilar.</p>
+                            <p> Shveytsariyaning O’zbekistonda kasbiy ta’lim islohotlarini qo'llab-quvvatlash loyihasi
+                                bilan hamkorlikda tashkil etilayotgan treningda Oliy ta’limda sifatni ta’minlash
+                                agentliklarining xalqaro tarmog‘i INQAAHE boshqaruv kengashi direktori Olgun Cicek,
+                                Oʻzbekiston uchun kasbiy taʼlim va tayyorgarlik loyihasi VET4UZ ekspertlari hamda
+                                mahalliy mutaxassislar ishtirok etmoqda.Bugun davlat akkreditatsiyasi jarayonlariga jalb
+                                etilayotgan ekspertlarning kasbiy kompetensiyalarini oshirishga qaratilgan
+                                seminar-treningga start berildi.</p>
+                            <p> Ishtirokchilar xalqaro standartlar, zamonaviy akkreditatsiya metodologiyasi hamda tashqi
+                                baholashning amaliy mexanizmlari bo‘yicha bilim va ko‘nikmalarini oshiradilar.</p>
+                            <p>Shveytsariyaning O’zbekistonda kasbiy ta’lim islohotlarini qo'llab-quvvatlash loyihasi
+                                bilan hamkorlikda tashkil etilayotgan treningda Oliy ta’limda sifatni ta’minlash
+                                agentliklarining xalqaro tarmog‘i INQAAHE boshqaruv kengashi direktori Olgun Cicek,
+                                Oʻzbekiston uchun kasbiy taʼlim va tayyorgarlik loyihasi VET4UZ ekspertlari hamda
+                                mahalliy mutaxassislar ishtirok etmoqda.</p>
+                        </div>
+                        <div class="news-view-main-content-line"></div>
+                        <div class="news-view-main-content-link">
+                            <p><i class="i-calendar"></i>16.03.2026 </p>
+                            <p><i class="i-eye"></i>16</p>
+                        </div>
+                    </div>
+                    <div class="news-view-main-slider owl-carousel">
+
+                        <div class="news-view-main-slider-item">
+                            <img src="./images/news-view.png" alt="">
+                        </div>
+
+                        <div class="news-view-main-slider-item">
+                            <img src="./images/news-view.png" alt="">
+                        </div>
+
+                        <div class="news-view-main-slider-item">
+                            <img src="./images/news-view.png" alt="">
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+    @@include('components/layout/footer.html')
+
+</body>
+
+</html>

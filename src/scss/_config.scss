@@ -1,0 +1,338 @@
+@use 'config/mixins' as *;
+@use 'config/variables' as *;
+
+* {
+    box-sizing: border-box;
+
+    &::before,
+    &::after {
+        pointer-events: none;
+    }
+}
+
+
+body {
+    background-color: #F9FAFB;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    font-family: "Poppins", sans-serif;
+    // font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+    ::selection {
+        background: #378CE5;
+        color: #FFFFFF;
+    }
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+a,
+span,
+ul,
+ol,
+li {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+a {
+    text-decoration: none;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+
+    i {
+        font-size: 18px;
+        line-height: 24px;
+    }
+}
+
+i {
+    font-size: 24px;
+}
+
+img {
+    user-select: none;
+    -moz-user-select: none;
+    -webkit-user-drag: none;
+    max-width: 100%;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+input,
+select,
+.form-control {
+    @extend .body8 !optional;
+    padding: 10px 16px;
+    border-radius: 999px;
+    transition: all .3s ease;
+    width: 100%;
+    border: 1px solid #FFFFFF26;
+    background: #FFFFFF1A;
+    backdrop-filter: blur(10px);
+    color: #FFFFFFCC;
+    box-shadow: 0px 1px 2px 0px #0A0D120D;
+
+    &::-webkit-outer-spin-button,
+    &::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+    }
+
+    &::placeholder {
+        @extend body8 !optional;
+        color: var(--gray400);
+    }
+
+    &[type=number] {
+        -moz-appearance: textfield;
+        appearance: textfield;
+    }
+}
+
+textarea {
+    transition: none !important;
+    min-height: 150px !important;
+}
+
+label {
+    &.required::after {
+        content: "*";
+        color: red;
+        margin-left: 4px;
+        font-size: 20px;
+        height: 24px;
+    }
+}
+
+button {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    border: none;
+    transition: all .3s ease;
+}
+
+.row {
+    --local-space: 16px;
+    margin: 0 calc(0px - var(--local-space) / 2);
+    row-gap: var(--local-space);
+
+    &>div {
+        padding: 0 calc(var(--local-space) / 2);
+    }
+}
+
+
+.container {
+    max-width: calc(var(--width-container) + (16px * 2));
+    padding: 0 16px;
+    margin: 0 auto;
+    width: 100%;
+
+    @include devices(md) {
+        max-width: calc(var(--width-container) + (10px * 2));
+        padding: 0 10px;
+    }
+}
+
+.select-wrapper {
+    position: relative;
+
+    select {
+        -webkit-appearance: none;
+        appearance: none;
+        height: 100%;
+
+        color: var(--gray800);
+    }
+
+    &::after {
+        content: "";
+        position: absolute;
+        right: 0;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        width: 24px;
+        height: 24px;
+        background: url("../static/dropdown.svg");
+        background-size: contain;
+        font-size: 24px;
+        z-index: 5;
+        pointer-events: none;
+    }
+}
+
+.hidden {
+    display: none;
+    opacity: 0;
+    visibility: hidden;
+}
+
+.tab-navigation {
+    display: flex;
+    background: #FFFFFF;
+    border: 1px solid var(--gray-100, #F3F4F6);
+    box-shadow: 0px 1px 2px 0px #0A0D120D;
+    border-radius: 16px;
+    padding: 4px;
+    position: relative;
+    margin-bottom: 24px;
+    width: fit-content;
+    gap: 6px;
+
+    @include devices(md) {
+        margin-bottom: 16px;
+        flex-wrap: wrap;
+    }
+
+    .tab-button {
+        flex: 1;
+        padding: 8px 16px;
+        border: none;
+        background: transparent;
+        cursor: pointer;
+        font-size: 16px;
+        border-radius: 12px;
+        position: relative;
+        z-index: 1;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        white-space: nowrap;
+
+        &.active {
+            background: #3B82F6;
+            color: #FFFFFF;
+            box-shadow: 0px 1px 2px 0px #1018280D;
+        }
+
+        &:hover {
+            background: var(var(--blue3));
+        }
+
+        &:hover:not(.active) {
+            background: var(var(--blue3));
+        }
+
+        &:focus {
+            outline-offset: 2px;
+        }
+
+        @include devices(sm) {
+            padding: 8px 6px;
+        }
+
+        i {
+            font-size: 24px;
+        }
+    }
+}
+
+.divider {
+    margin: 0 auto;
+}
+
+.ya-share2__list_direction_vertical {
+    align-items: flex-start !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 3px !important;
+}
+
+.ya-share2__container_size_m .ya-share2__item_more.ya-share2__item_has-pretty-view .ya-share2__link_more.ya-share2__link_more-button-type_short {
+    box-shadow: none !important;
+    border: none !important;
+
+    i {
+        font-size: 20px;
+    }
+}
+
+
+.section-top {
+    display: flex;
+    align-items: center;
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 16px;
+    width: 100%;
+    position: relative;
+
+    &.center {
+        justify-content: center;
+
+        div {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+    }
+
+    p {
+        position: relative;
+        margin-bottom: 4px;
+        color: var(--gray900);
+
+        span {
+            background: var(--blue600);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            -webkit-text-fill-color: transparent;
+        }
+
+        &::before {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 20px;
+            height: 2px;
+            background: inherit;
+            z-index: 0;
+        }
+    }
+
+    a {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 6px;
+        color: var(--blue500);
+
+        i {
+            color: inherit;
+        }
+    }
+
+}
+
+.owl-carousel {
+    .owl-stage {
+        display: flex;
+    }
+
+    .owl-carousel .owl-item {
+        float: unset;
+        min-height: unset;
+    }
+}

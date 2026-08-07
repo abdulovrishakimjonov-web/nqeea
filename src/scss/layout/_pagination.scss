@@ -1,0 +1,86 @@
+@use "../config/mixins" as *;
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    padding-top: 50px;
+    flex-wrap: wrap;
+    width: 100%;
+
+    a {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        border: 1px solid #E5E7EB;
+        background: #FFFFFF;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-decoration: none;
+        transition: .3s ease;
+
+        @include font(#6B7280, 15px, 500);
+
+        i {
+            font-size: 16px;
+            color: #9CA3AF;
+            transition: .3s;
+        }
+
+        &:hover {
+            border-color: #2563EB;
+            color: #2563EB;
+
+            i {
+                color: #2563EB;
+            }
+        }
+    }
+
+    &-item {
+
+        &.active {
+            background: #2563EB;
+            border-color: #2563EB;
+            color: #FFFFFF;
+            font-weight: 600;
+        }
+    }
+
+    .disabled,
+    a.disabled {
+        pointer-events: none;
+        opacity: .45;
+    }
+
+    .dots {
+        width: 40px;
+        height: 40px;
+        border: 1px solid #E5E7EB;
+        border-radius: 12px;
+        background: #FFFFFF;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        @include font(#9CA3AF, 16px, 500);
+    }
+
+    @include devices(sm) {
+        gap: 6px;
+
+        a,
+        .dots {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            font-size: 14px;
+        }
+
+        a i {
+            font-size: 14px;
+        }
+    }
+}

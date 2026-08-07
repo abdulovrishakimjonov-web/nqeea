@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    @@include('components/layout/head.html')
+</head>
+
+<body>
+    @@include('components/layout/header.html')
+    @@include('components/layout/menu.html')
+    @@include('components/layout/breadcrumb.html')
+    <div class="layout">
+        <div class="container">
+            <div class="statistics">
+                <div class="statistics-top">
+                    <div class="statistics-top-card">
+                        <div class="statistics-top-card-text">
+                            <h4 class="subtitle1">1,402</h4>
+                            <p>Jami malakalar</p>
+                        </div>
+                        <div class="statistics-top-card-image">
+                            <img src="@/images/links-img-1.svg" alt="">
+                        </div>
+                    </div>
+                    <div class="statistics-top-card">
+                        <div class="statistics-top-card-text">
+                            <h4 class="subtitle1">1,402</h4>
+                            <p>Tashkilotlar</p>
+                        </div>
+                        <div class="statistics-top-card-image">
+                            <img src="@/images/links-img-2.svg" alt="">
+                        </div>
+                    </div>
+                    <div class="statistics-top-card">
+                        <div class="statistics-top-card-text">
+                            <h4 class="subtitle1">1,402</h4>
+                            <p>Sohalar va tarmoqlar</p>
+                        </div>
+                        <div class="statistics-top-card-image">
+                            <img src="@/images/links-img-3.svg" alt="">
+                        </div>
+                    </div>
+                    <div class="statistics-top-card">
+                        <div class="statistics-top-card-text">
+                            <h4 class="subtitle1">1,402</h4>
+                            <p>O‘tkazilgan tekshiruvlar</p>
+                        </div>
+                        <div class="statistics-top-card-image">
+                            <img src="@/images/links-img-4.svg" alt="">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="statistics-main">
+                    <div class="statistics-main-left">
+                        <h4 class="statistics-main-title">Malaka darajalari bo‘yicha soni</h4>
+                        <div id="barChart"></div>
+                    </div>
+
+                    <div class="statistics-main-right">
+                        <h4 class="statistics-main-title">Maqom bo‘yicha</h4>
+
+                        <div class="statistics-main-right-content">
+
+                            <div id="chart"></div>
+
+                            <div class="statistics-main-right-number">
+                                <p>1187</p>
+                                <p>118</p>
+                                <p>57</p>
+                                <p>96</p>
+                                <p>14</p>
+                                <p>30</p>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="statistics-table">
+                    <h5 class="subtitle6">Sohalar kesimida TOP-10</h5>
+                    <div class="statistics-table-content">
+                        <p>Soha</p>
+                        <p>Malakalar soni</p>
+                        <p>Ulushi</p>
+                    </div>
+
+                    <div class="statistics-table-ranking">
+                        <div class="statistics-table-ranking-item">
+                            <p>Xizmatlar</p>
+                            <p>367</p>
+                            <div class="statistics-table-ranking-item-line">
+                                <div class="statistics-table-ranking-item-line-progress">
+                                    <div class="statistics-table-ranking-item-line-progress-bar" style="width:26.2%;">
+                                    </div>
+                                </div>
+                                <span>26.2%</span>
+                            </div>
+                        </div>
+
+                        <div class="statistics-table-ranking-item">
+                            <p>Ta’lim </p>
+                            <p>367</p>
+                            <div class="statistics-table-ranking-item-line">
+                                <div class="statistics-table-ranking-item-line-progress">
+                                    <div class="statistics-table-ranking-item-line-progress-bar" style="width:18.1%;">
+                                    </div>
+                                </div>
+                                <span>18.1%</span>
+                            </div>
+                        </div>
+
+                        <div class="statistics-table-ranking-item">
+                            <p>San’at va gumanitar fanlar</p>
+                            <p>367</p>
+                            <div class="statistics-table-ranking-item-line">
+                                <div class="statistics-table-ranking-item-line-progress">
+                                    <div class="statistics-table-ranking-item-line-progress-bar" style="width:16.3%;">
+                                    </div>
+                                </div>
+                                <span>16.3%</span>
+                            </div>
+                        </div>
+
+                        <div class="statistics-table-ranking-item">
+                            <p>Ijtimoiy fanlar</p>
+                            <p>367</p>
+                            <div class="statistics-table-ranking-item-line">
+                                <div class="statistics-table-ranking-item-line-progress">
+                                    <div class="statistics-table-ranking-item-line-progress-bar" style="width:12.4%;">
+                                    </div>
+                                </div>
+                                <span>12.4%</span>
+                            </div>
+                        </div>
+
+                        <div class="statistics-table-ranking-item">
+                            <p>Axborot va aloqa texnologiyalari</p>
+                            <p>367</p>
+                            <div class="statistics-table-ranking-item-line">
+                                <div class="statistics-table-ranking-item-line-progress">
+                                    <div class="statistics-table-ranking-item-line-progress-bar" style="width:9.1%;">
+                                    </div>
+                                </div>
+                                <span>9.1%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="statistics-content">
+                    <h5 class="subtitle6">Tahliliy ma’lumotlar</h5>
+                    <div class="statistics-content-cards">
+                        <div class="statistics-content-cards-card">
+                            <div class="statistics-content-cards-card-text">
+                                <h3 class="subtitle1">14.2%</h3>
+                                <p>Eng yuqori o‘sish</p>
+                            </div>
+                            <div class="statistics-content-cards-card-image">
+                                <img src="@/images/links-img-1.svg" alt="">
+                            </div>
+                        </div>
+
+                        <div class="statistics-content-cards-card">
+                            <div class="statistics-content-cards-card-text">
+                                <h3 class="subtitle1">14.2%</h3>
+                                <p>Eng yuqori o‘sish</p>
+                            </div>
+                            <div class="statistics-content-cards-card-image">
+                                <img src="@/images/links-img-2.svg" alt="">
+                            </div>
+                        </div>
+
+                        <div class="statistics-content-cards-card">
+                            <div class="statistics-content-cards-card-text">
+                                <h3 class="subtitle1">14.2%</h3>
+                                <p>Eng yuqori o‘sish</p>
+                            </div>
+                            <div class="statistics-content-cards-card-image">
+                                <img src="@/images/links-img-2.svg" alt="">
+                            </div>
+                        </div>
+
+                        <div class="statistics-content-cards-card">
+                            <div class="statistics-content-cards-card-text">
+                                <h3 class="subtitle1">14.2%</h3>
+                                <p>Eng yuqori o‘sish</p>
+                            </div>
+                            <div class="statistics-content-cards-card-image">
+                                <img src="@/images/links-img-4.svg" alt="">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+
+    </script>
+
+    @@include('components/layout/footer.html')
+    @@include('components/layout/comparison.html')
+
+</body>
+
+</html>

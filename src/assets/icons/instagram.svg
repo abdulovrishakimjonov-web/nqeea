@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="24"
+   height="24"
+   viewBox="0 0 24 24"
+   fill="none"
+   version="1.1"
+   id="svg3"
+   sodipodi:docname="instagram.svg"
+   inkscape:version="1.4.2 (f4327f4, 2025-05-13)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview3"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="33.625"
+     inkscape:cx="12"
+     inkscape:cy="12"
+     inkscape:window-width="1920"
+     inkscape:window-height="1009"
+     inkscape:window-x="-8"
+     inkscape:window-y="-8"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg3" />
+  <g
+     clip-path="url(#clip0_319_9297)"
+     id="g3">
+    <path
+       style="baseline-shift:baseline;display:inline;overflow:visible;vector-effect:none;fill:#3b82f6;stroke-linecap:round;stroke-linejoin:round;enable-background:accumulate;stop-color:#000000;stop-opacity:1;opacity:1"
+       d="M 8,3.25 C 6.7405053,3.25 5.5312204,3.7500415 4.640625,4.640625 3.7500415,5.5312204 3.25,6.7405053 3.25,8 v 8 c 0,1.259519 0.5000232,2.468821 1.390625,3.359375 C 5.5312298,20.250039 6.7405194,20.75 8,20.75 h 8 c 1.259505,0 2.468811,-0.499943 3.359375,-1.390625 C 20.250057,18.468811 20.75,17.259505 20.75,16 V 8 C 20.75,6.7405194 20.250039,5.5312298 19.359375,4.640625 18.468821,3.7500232 17.259519,3.25 16,3.25 Z m 0,1.5 h 8 c 0.862281,0 1.689182,0.3414937 2.298828,0.9511719 C 18.908564,6.3108671 19.25,7.1377406 19.25,8 v 8 c 0,0.862295 -0.341454,1.689192 -0.951172,2.298828 C 17.689192,18.908546 16.862295,19.25 16,19.25 H 8 C 7.1377406,19.25 6.3108671,18.908564 5.7011719,18.298828 5.0914937,17.689182 4.75,16.862281 4.75,16 V 8 C 4.75,7.1377547 5.0914754,6.3108765 5.7011719,5.7011719 6.3108765,5.0914754 7.1377547,4.75 8,4.75 Z"
+       id="path1" />
+    <path
+       style="baseline-shift:baseline;display:inline;overflow:visible;vector-effect:none;fill:#3b82f6;stroke-linecap:round;stroke-linejoin:round;enable-background:accumulate;stop-color:#000000;stop-opacity:1;opacity:1"
+       d="M 12,8.25 C 11.005764,8.25 10.050734,8.6445913 9.3476563,9.3476563 8.6445913,10.050734 8.25,11.005764 8.25,12 c 0,0.994236 0.3945802,1.94928 1.0976563,2.652344 C 10.050724,15.355386 11.005745,15.75 12,15.75 c 0.994255,0 1.94929,-0.394603 2.652344,-1.097656 C 15.355397,13.94929 15.75,12.994255 15.75,12 15.75,11.005745 15.355386,10.050724 14.652344,9.3476563 13.94928,8.6445802 12.994236,8.25 12,8.25 Z m 0,1.5 c 0.596964,0 1.16966,0.2360591 1.591797,0.658203 C 14.013954,10.830376 14.25,11.403055 14.25,12 c 0,0.596945 -0.236057,1.16965 -0.658203,1.591797 C 13.16965,14.013943 12.596945,14.25 12,14.25 11.403055,14.25 10.830376,14.013954 10.408203,13.591797 9.9860591,13.16966 9.75,12.596964 9.75,12 9.75,11.403036 9.9860481,10.830366 10.408203,10.408203 10.830366,9.9860481 11.403036,9.75 12,9.75 Z"
+       id="path2" />
+    <path
+       style="baseline-shift:baseline;display:inline;overflow:visible;vector-effect:none;fill:#3b82f6;stroke-linecap:round;stroke-linejoin:round;enable-background:accumulate;stop-color:#000000;stop-opacity:1;opacity:1"
+       d="M 16.5,6.75 A 0.75,0.75 0 0 0 15.75,7.5 v 0.00977 a 0.75,0.75 0 0 0 0.75,0.75 0.75,0.75 0 0 0 0.75,-0.75 V 7.5 A 0.75,0.75 0 0 0 16.5,6.75 Z"
+       id="path3" />
+  </g>
+  <defs
+     id="defs3">
+    <clipPath
+       id="clip0_319_9297">
+      <rect
+         width="24"
+         height="24"
+         fill="white"
+         id="rect3" />
+    </clipPath>
+  </defs>
+</svg>

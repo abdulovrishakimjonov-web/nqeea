@@ -1,0 +1,146 @@
+@use '../config/mixins' as *;
+
+.president {
+   position: relative;
+   background: white;
+   overflow: hidden;
+
+   &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 50%;
+      height: 100%;
+      background: url("../images/president-pattern.svg");
+      background-repeat: no-repeat;
+      background-size: cover;
+      z-index: 0;
+   }
+
+
+   .container {
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      padding: 36px 16px 64px;
+
+      @include devices(lg) {
+         flex-direction: column-reverse;
+         align-items: center;
+         text-align: center;
+      }
+   }
+
+   &-right {
+      position: relative;
+      overflow: hidden;
+      flex: 0 0 auto;
+      min-width: 600px;
+      width: 45%;
+      z-index: 2;
+
+
+      img {
+         object-fit: cover;
+         width: 100%;
+         height: 100%;
+         object-position: top;
+
+      }
+   }
+
+   &-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-evenly;
+      position: relative;
+      width: 50%;
+      z-index: 2;
+
+      @include devices(md) {
+         width: 100%;
+         padding: 16px 16px 40px;
+      }
+
+      &-inner {
+         display: flex;
+         flex-direction: column;
+         justify-content: space-evenly;
+      }
+
+      .quote {
+         height: 33px;
+         width: 43px;
+         margin-bottom: 20px;
+         object-fit: contain;
+
+      }
+
+      h4 {
+         line-height: 100%;
+         position: relative;
+
+         @media(max-width:1440px) {
+            font-size: 32px;
+         }
+
+         @include devices(md) {
+            font-size: 20px;
+         }
+
+         @include devices(sm) {
+            font-size: 18px;
+         }
+
+         &::after {
+            content: '';
+            display: inline-block;
+            width: 33px;
+            height: 25px;
+            margin-left: 10px;
+            transform: scale(-1);
+            background: url("../images/quote.svg");
+            background-size: contain;
+         }
+      }
+
+      p {
+         margin-bottom: 6px;
+         line-height: 100%;
+
+         @include devices(md) {
+            font-size: 16px;
+         }
+
+         @include devices(sm) {
+            font-size: 15px;
+         }
+
+      }
+
+      span {
+         line-height: 100%;
+
+         @include devices(md) {
+            font-size: 18px;
+         }
+
+         @include devices(sm) {
+            font-size: 16px;
+         }
+
+      }
+   }
+
+   &-subtext {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 10px;
+
+      img {
+         width: 64px;
+      }
+   }
+}

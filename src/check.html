@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    @@include('components/layout/head.html')
+</head>
+
+<body>
+    @@include('components/layout/header.html')
+    @@include('components/layout/menu.html')
+    @@include('components/layout/breadcrumb.html' )
+    <div class="layout">
+        <div class="container">
+            <div class="check">
+                <div class="check-card">
+                    <div class="check-card-image">
+                        <img src="./images/check-img-1.svg" alt="">
+                    </div>
+                    <div class="check-card-text">
+                        <h5 class="subtitle7">Malaka tekshirish</h5>
+                        <p>Reyestr kodi yoki QR-kod orqali malakani tekshiring.</p>
+                    </div>
+                    <div class="check-card-form">
+                        <input type="text" placeholder="Malaka kodi...">
+                        <button type="button" data-bs-toggle="modal"
+                            data-bs-target="#checkResultModal">Tekshirish</button>
+                    </div>
+                </div>
+                <div class="check-card">
+                    <div class="check-card-image">
+                        <img src="./images/check-img-1.svg" alt="">
+                    </div>
+                    <div class="check-card-text">
+                        <h5 class="subtitle7">Malaka tekshirish</h5>
+                        <p>Reyestr kodi yoki QR-kod orqali malakani tekshiring.</p>
+                    </div>
+                    <div class="check-card-form">
+                        <input type="text" placeholder="Malaka kodi...">
+                        <button type="button" data-bs-toggle="modal"
+                            data-bs-target="#checkResultModal">Tekshirish</button>
+                    </div>
+                </div>
+                <div class="check-card">
+                    <div class="check-card-image">
+                        <img src="./images/check-img-1.svg" alt="">
+                    </div>
+                    <div class="check-card-text">
+                        <h5 class="subtitle7">Malaka tekshirish</h5>
+                        <p>Reyestr kodi yoki QR-kod orqali malakani tekshiring.</p>
+                    </div>
+                    <div class="check-card-form">
+                        <input type="text" placeholder="Malaka kodi...">
+                        <button type="button" data-bs-toggle="modal"
+                            data-bs-target="#checkResultModal">Tekshirish</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade custom-modal" id="checkResultModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <div class="modal-title-wrapper">
+                        <div class="title-icon">
+                            <i class="bi i-tick"></i>
+                        </div>
+                        <h5 class="subtitle7">Malaka tasdiqlandi</h5>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"><img
+                            src="@/images/modal-close.svg" alt=""></button>
+                </div>
+                <div class="modal-content-link"></div>
+
+                <div class="">
+                    <div class="status-alert">
+                        <div class="status-icon">
+                            <i class="bi i-tick"></i>
+                        </div>
+                        <div class="status-info">
+                            <h6 class="body2">Malaka haqiqiy va faol</h6>
+                            <p class="body8">Reyestr ma'lumotlari bilan mos keldi.</p>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="info-item full-width">
+                            <div class="info-icon"><i class="bi i-document"></i></div>
+                            <div class="info-details">
+                                <span class="label body8">Malaka nomi</span>
+                                <span class="value body2">Malaka tasdiqlanganligi to'g'risidagi elektron
+                                    ma'lumotnoma</span>
+                            </div>
+                        </div>
+
+                        <div class="info-item">
+                            <div class="info-icon"><i class="bi i-hash"></i></div>
+                            <div class="info-details">
+                                <span class="label body8">Reyestr kodi</span>
+                                <span class="value body2">UZQ-A-4-6111-002</span>
+                            </div>
+                        </div>
+
+                        <div class="info-item">
+                            <div class="info-icon"><i class="bi i-briefcase"></i></div>
+                            <div class="info-details">
+                                <span class="label body8">Malaka darajasi</span>
+                                <span class="value body2">4-daraja</span>
+                            </div>
+                        </div>
+
+                        <div class="info-item">
+                            <div class="info-icon"><i class="bi i-briefcase"></i></div>
+                            <div class="info-details">
+                                <span class="label body8">Iqtisodiy faoliyat sohasi</span>
+                                <span class="value body2">Qishloq, o'rmon va baliqchilik xo'jaligi</span>
+                            </div>
+                        </div>
+
+                        <div class="info-item">
+                            <div class="info-icon"><i class="bi i-layers"></i></div>
+                            <div class="info-details">
+                                <span class="label body8">Kasbiy standart</span>
+                                <span class="value body2">Agronomiya faoliyatini tashkil etish</span>
+                            </div>
+                        </div>
+
+                        <div class="info-item">
+                            <div class="info-icon"><i class="bi i-department"></i></div>
+                            <div class="info-details">
+                                <span class="label body8">Malaka beruvchi tashkilot</span>
+                                <span class="value body2">Samarqand agrotexnologiyalar instituti</span>
+                            </div>
+                        </div>
+
+                        <div class="info-item">
+                            <div class="info-icon"><i class="bi i-calendar"></i></div>
+                            <div class="info-details">
+                                <span class="label body8">Ro'yxatdan o'tgan sana</span>
+                                <span class="value body2">31.07.2026</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="verification-card">
+                        <div class="verif-content">
+                            <div class="verif-icon">
+                                <i class="bi i-shield"></i>
+                            </div>
+                            <div class="verif-text">
+                                <h6 class="subtitle5">Raqamli verifikatsiya</h6>
+                                <p class="body3">QR-kod, reyestr kodi yoki elektron identifikator orqali qayta
+                                    tekshirish mumkin.</p>
+                            </div>
+                        </div>
+                        <div class="qr-code">
+                            <img src="@/images/qr.svg" alt="QR Code">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-cancel body2" data-bs-dismiss="modal">Yopish</button>
+                    <button type="button" class="btn btn-print body2" onclick="window.print()">
+                        <i class="bi i-printer"></i> Natijani chop etish
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    @@include('components/layout/footer.html')
+</body>
+
+</html>

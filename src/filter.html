@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    @@include('components/layout/head.html')
+</head>
+
+<body>
+    @@include('components/layout/header.html')
+    @@include('components/layout/menu.html')
+    @@include('components/layout/breadcrumb.html')
+    <div class="layout">
+        <div class="container">
+            <div class="filter">
+
+                <div class="filter-controls">
+                    <div class="filter-controls__search">
+                        <i class="i-search filter-controls__search-icon"></i>
+                        <input type="text" placeholder="Malaka, kod yoki kasbni qidiring...">
+                    </div>
+
+                    <div class="filter-controls__select" data-select="daraja">
+                        <button type="button" class="filter-controls__select-toggle">
+                            <span data-label>Malaka darajasi</span>
+                            <i class="i-dropdown"></i>
+                        </button>
+                        <div class="filter-controls__select-menu">
+                            <div class="filter-controls__select-option" data-value="boshlangich">Boshlang'ich</div>
+                            <div class="filter-controls__select-option" data-value="orta">O'rta</div>
+                            <div class="filter-controls__select-option" data-value="yuqori">Yuqori</div>
+                        </div>
+                    </div>
+
+                    <div class="filter-controls__select" data-select="soha">
+                        <button type="button" class="filter-controls__select-toggle">
+                            <span data-label>Soha</span>
+                            <i class="i-dropdown"></i>
+                        </button>
+                        <div class="filter-controls__select-menu">
+                            <div class="filter-controls__select-option" data-value="it">Axborot texnologiyalari</div>
+                            <div class="filter-controls__select-option" data-value="qh">Qishloq xo'jaligi</div>
+                            <div class="filter-controls__select-option" data-value="sanoat">Sanoat</div>
+                            <div class="filter-controls__select-option" data-value="talim">Ta'lim</div>
+                        </div>
+                    </div>
+
+                    <div class="filter-controls__select" data-select="turi">
+                        <button type="button" class="filter-controls__select-toggle">
+                            <span data-label>Malaka turi</span>
+                            <i class="i-dropdown"></i>
+                        </button>
+                        <div class="filter-controls__select-menu">
+                            <div class="filter-controls__select-option" data-value="kasbiy">Kasbiy</div>
+                            <div class="filter-controls__select-option" data-value="umumiy">Umumiy</div>
+                        </div>
+                    </div>
+
+                    <div class="filter-controls__select" data-select="holati">
+                        <button type="button" class="filter-controls__select-toggle">
+                            <span data-label>Holati</span>
+                            <i class="i-dropdown"></i>
+                        </button>
+                        <div class="filter-controls__select-menu">
+                            <div class="filter-controls__select-option" data-value="faol">Faol</div>
+                            <div class="filter-controls__select-option" data-value="nofaol">Nofaol</div>
+                            <div class="filter-controls__select-option" data-value="muddati">Muddati tugagan</div>
+                        </div>
+                    </div>
+
+                    <button type="button" class="filter-controls__toggle-btn" id="advancedToggle">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                            <path d="M4 6h16M7 12h10M10 18h4" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" />
+                        </svg>
+                        Filter
+                    </button>
+                </div>
+
+                <div class="filter-active" id="activeFilters" hidden>
+                    <span class="filter-active__label">Faol filterlar:</span>
+                    <div class="filter-active__chips" id="activeChips"></div>
+                    <button type="button" class="filter-active__clear" id="clearAll">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                            <path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                        Filterni tozalash
+                    </button>
+                </div>
+
+                <div class="filter-panel" id="advancedPanel" hidden>
+                    <div class="filter-panel__head">
+                        <span class="filter-panel__title">Filter</span>
+                        <button type="button" class="filter-panel__reset" id="resetPanel">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                                <path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                            Filterni tozalash
+                        </button>
+                        <button type="button" class="filter-panel__close" id="closePanel">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                                <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" />
+                            </svg>
+                        </button>
+                    </div>
+
+                    <div class="filter-panel__grid">
+                        <div class="filter-panel__field">
+                            <label>Malaka kodi</label>
+                            <input type="text" placeholder="Malaka kodi">
+                        </div>
+                        <div class="filter-panel__field">
+                            <label>Malaka beruvchi tashkilot</label>
+                            <i class="i-dropdown"></i>
+                            <select>
+                                <option value="">Malaka beruvchi tashkilot</option>
+                                <option value="tuit">TUIT</option>
+                                <option value="tdtu">TDTU</option>
+                            </select>
+                        </div>
+                        <div class="filter-panel__field">
+                            <label>Hudud / Region</label>
+                            <i class="i-dropdown"></i>
+                            <select>
+                                <option value="">Hudud / Region</option>
+                                <option value="toshkent">Toshkent</option>
+                                <option value="samarqand">Samarqand</option>
+                            </select>
+                        </div>
+                        <div class="filter-panel__field">
+                            <label>Til</label>
+                            <i class="i-dropdown"></i>
+                            <select>
+                                <option value="">Til</option>
+                                <option value="uz">O'zbekcha</option>
+                                <option value="ru">Ruscha</option>
+                            </select>
+                        </div>
+                        <div class="filter-panel__field">
+                            <label>Til</label>
+                            <i class="i-dropdown"></i>
+                            <select>
+                                <option value="">Til</option>
+                                <option value="en">Inglizcha</option>
+                                <option value="uz">O'zbekcha</option>
+                            </select>
+                        </div>
+                        <div class="filter-panel__field">
+                            <label>Amal qilish muddati</label>
+                            <i class="i-dropdown"></i>
+                            <select>
+                                <option value="">Amal qilish muddati</option>
+                                <option value="1">1 yil</option>
+                                <option value="3">3 yil</option>
+                            </select>
+                        </div>
+                        <div class="filter-panel__field">
+                            <label>Berilgan sana (dan)</label>
+                            <input type="date">
+                        </div>
+                        <div class="filter-panel__field">
+                            <label>Berilgan sana (gacha)</label>
+                            <input type="date">
+                        </div>
+                        <div class="filter-panel__field">
+                            <label>Kasb yoki kodi</label>
+                            <i class="i-dropdown"></i>
+                            <select>
+                                <option value="">Kasb yoki kodi</option>
+                                <option value="dev">Dasturchi</option>
+                                <option value="eng">Muhandis</option>
+                            </select>
+                        </div>
+                        <div class="filter-panel__field">
+                            <label>Malaka turi</label>
+                            <i class="i-dropdown"></i>
+                            <select>
+                                <option value="">Malaka turi</option>
+                                <option value="kasbiy">Kasbiy</option>
+                                <option value="umumiy">Umumiy</option>
+                            </select>
+                        </div>
+                        <div class="filter-panel__field">
+                            <label>O'qish davomiyligi</label>
+                            <i class="i-dropdown"></i>
+                            <select>
+                                <option value="">O'qish davomiyligi</option>
+                                <option value="qisqa">Qisqa muddatli</option>
+                                <option value="uzoq">Uzoq muddatli</option>
+                            </select>
+                        </div>
+                        <div class="filter-panel__field">
+                            <label>EQF darajasi</label>
+                            <i class="i-dropdown"></i>
+                            <select>
+                                <option value="">EQF darajasi</option>
+                                <option value="3">3-daraja</option>
+                                <option value="5">5-daraja</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="filter-panel__footer">
+                        <button type="button" class="filter-panel__apply" id="applyPanel">Qo'llash</button>
+                    </div>
+                </div>
+
+
+                <div class="filter-tabs">
+                    <div class="filter-tabs-content">
+                        <div class="filter-tabs-content-subtitle">
+                            <p class="body5"><span class="subtitle3">1402</span> ta malaka</p>
+                        </div>
+                        <div class="tab-navigation ms-0 mb-3" data-tab-system="1">
+                            <button class="tab-button" data-tab-system="1">
+                                <img src="@/images/grid.svg" alt="">
+                            </button>
+                            <button class="tab-button" data-tab-system="1">
+                                <img src="./images/flex.svg" alt="">
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="tab-panels">
+                        <div class="tab-panel" data-tab-system="1">
+                            <div class="filter-main-cards">
+                                <div class="filter-main-cards-item">
+                                    <div class="filter-main-cards-item-subtitle">
+                                        <div class="filter-main-cards-item-subtitle-image">
+                                            <img src="/images/filter-img-1.svg" alt="">
+                                            <h5 class="body2">Sun'iy intellekt mutaxassisi analitigi</h5>
+                                        </div>
+                                        <div class="filter-main-cards-item-subtitle-text">
+                                            <p class="active">NQF 4</p>
+                                            <p class="nofaol">NQF 4</p>
+                                        </div>
+                                    </div>
+                                    <div class="filter-main-cards-item-nav">
+                                        <div class="filter-main-cards-item-nav-line">
+                                            <i class="i-briefcase"></i>
+                                            <a href="#">Qishloq, o‘rmon va baliqchilik xo‘jaligi</a>
+                                        </div>
+                                        <div class="filter-main-cards-item-nav-line">
+                                            <i class="i-badge"></i>
+                                            <a href="#">UZQ-ICT-0613-L4-004</a>
+                                        </div>
+                                        <div class="filter-main-cards-item-nav-line">
+                                            <i class="i-hash"></i>
+                                            <a href="#">Kasbiy malaka</a>
+                                        </div>
+                                    </div>
+                                    <div class="filter-main-cards-item-link">
+                                        <p><i class="i-calendar"></i>16.03.2026</p>
+                                        <a href="@/qualification.html">Ko’rish <i class="i-next"></i></a>
+                                    </div>
+                                </div>
+                                <div class="filter-main-cards-item">
+                                    <div class="filter-main-cards-item-subtitle">
+                                        <div class="filter-main-cards-item-subtitle-image">
+                                            <img src="/images/filter-img-1.svg" alt="">
+                                            <h5 class="body2">Sun'iy intellekt mutaxassisi analitigi</h5>
+                                        </div>
+                                        <div class="filter-main-cards-item-subtitle-text">
+                                            <p class="active">NQF 4</p>
+                                            <p class="nofaol">NQF 4</p>
+                                        </div>
+                                    </div>
+                                    <div class="filter-main-cards-item-nav">
+                                        <div class="filter-main-cards-item-nav-line">
+                                            <i class="i-briefcase"></i>
+                                            <a href="#">Qishloq, o‘rmon va baliqchilik xo‘jaligi</a>
+                                        </div>
+                                        <div class="filter-main-cards-item-nav-line">
+                                            <i class="i-badge"></i>
+                                            <a href="#">UZQ-ICT-0613-L4-004</a>
+                                        </div>
+                                        <div class="filter-main-cards-item-nav-line">
+                                            <i class="i-hash"></i>
+                                            <a href="#">Kasbiy malaka</a>
+                                        </div>
+                                    </div>
+                                    <div class="filter-main-cards-item-link">
+                                        <p><i class="i-calendar"></i>16.03.2026</p>
+                                        <a href="@/qualification.html">Ko’rish <i class="i-next"></i></a>
+                                    </div>
+                                </div>
+                                <div class="filter-main-cards-item">
+                                    <div class="filter-main-cards-item-subtitle">
+                                        <div class="filter-main-cards-item-subtitle-image">
+                                            <img src="/images/filter-img-1.svg" alt="">
+                                            <h5 class="body2">Sun'iy intellekt mutaxassisi analitigi</h5>
+                                        </div>
+                                        <div class="filter-main-cards-item-subtitle-text">
+                                            <p class="active">NQF 4</p>
+                                            <p class="nofaol">NQF 4</p>
+                                        </div>
+                                    </div>
+                                    <div class="filter-main-cards-item-nav">
+                                        <div class="filter-main-cards-item-nav-line">
+                                            <i class="i-briefcase"></i>
+                                            <a href="#">Qishloq, o‘rmon va baliqchilik xo‘jaligi</a>
+                                        </div>
+                                        <div class="filter-main-cards-item-nav-line">
+                                            <i class="i-badge"></i>
+                                            <a href="#">UZQ-ICT-0613-L4-004</a>
+                                        </div>
+                                        <div class="filter-main-cards-item-nav-line">
+                                            <i class="i-hash"></i>
+                                            <a href="#">Kasbiy malaka</a>
+                                        </div>
+                                    </div>
+                                    <div class="filter-main-cards-item-link">
+                                        <p><i class="i-calendar"></i>16.03.2026</p>
+                                        <a href="@/qualification.html">Ko’rish <i class="i-next"></i></a>
+                                    </div>
+                                </div>
+                                <div class="filter-main-cards-item">
+                                    <div class="filter-main-cards-item-subtitle">
+                                        <div class="filter-main-cards-item-subtitle-image">
+                                            <img src="/images/filter-img-1.svg" alt="">
+                                            <h5 class="body2">Sun'iy intellekt mutaxassisi analitigi</h5>
+                                        </div>
+                                        <div class="filter-main-cards-item-subtitle-text">
+                                            <p class="active">NQF 4</p>
+                                            <p class="nofaol">NQF 4</p>
+                                        </div>
+                                    </div>
+                                    <div class="filter-main-cards-item-nav">
+                                        <div class="filter-main-cards-item-nav-line">
+                                            <i class="i-briefcase"></i>
+                                            <a href="#">Qishloq, o‘rmon va baliqchilik xo‘jaligi</a>
+                                        </div>
+                                        <div class="filter-main-cards-item-nav-line">
+                                            <i class="i-badge"></i>
+                                            <a href="#">UZQ-ICT-0613-L4-004</a>
+                                        </div>
+                                        <div class="filter-main-cards-item-nav-line">
+                                            <i class="i-hash"></i>
+                                            <a href="#">Kasbiy malaka</a>
+                                        </div>
+                                    </div>
+                                    <div class="filter-main-cards-item-link">
+                                        <p><i class="i-calendar"></i>16.03.2026</p>
+                                        <a href="@/qualification.html">Ko’rish <i class="i-next"></i></a>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                        <div class="tab-panel" data-tab-system="1">
+                            <div class="filter-top">
+                                <div class="filter-top-map">
+                                    <a href="#">Malaka nomi</a>
+                                    <a href="#">Reyestr kodi</a>
+                                    <a href="#">Daraja</a>
+                                    <a href="#">Holati</a>
+                                    <a href="#">Amallar</a>
+                                </div>
+                                <div class="filter-top-item">
+                                    <div class="filter-top-item-row">
+                                        <p class="body7">Burg‘ilash qurilmasi operatori</p>
+                                        <p class="body7">UZQ-B-4-8113-003</p>
+                                        <div class="filter-top-item-row-level">
+                                            <p class="body7">4-daraja</p>
+                                        </div>
+                                        <div class="filter-top-item-row-active">
+                                            <p class="body7">Faol</p>
+                                        </div>
+                                        <div class="filter-top-item-row-link">
+                                            <a href="#">Ko’rish <im class="i-next"></im></a>
+                                        </div>
+                                    </div>
+                                    <div class="filter-top-item-row">
+                                        <p class="body7">Foydali qazilmalarni boyitish operatori</p>
+                                        <p class="body7">UZQ-B-4-8113-003</p>
+                                        <div class="filter-top-item-row-level">
+                                            <p class="body7">4-daraja</p>
+                                        </div>
+                                        <div class="filter-top-item-row-active">
+                                            <p class="body7">Faol</p>
+                                        </div>
+                                        <div class="filter-top-item-row-link">
+                                            <a href="#">Ko’rish <im class="i-next"></im></a>
+                                        </div>
+                                    </div>
+                                    <div class="filter-top-item-row">
+                                        <p class="body7">Kon-geologiya texnigi</p>
+                                        <p class="body7">UZQ-B-4-8113-003</p>
+                                        <div class="filter-top-item-row-level">
+                                            <p class="body7">4-daraja</p>
+                                        </div>
+                                        <div class="filter-top-item-row-active">
+                                            <p class="body7">Faol</p>
+                                        </div>
+                                        <div class="filter-top-item-row-link">
+                                            <a href="#">Ko’rish <im class="i-next"></im></a>
+                                        </div>
+                                    </div>
+                                    <div class="filter-top-item-row">
+                                        <p class="body7">Ochiq kon ekskavatori mashinisti</p>
+                                        <p class="body7">UZQ-B-4-8113-003</p>
+                                        <div class="filter-top-item-row-level">
+                                            <p class="body7">4-daraja</p>
+                                        </div>
+                                        <div class="filter-top-item-row-active">
+                                            <p class="body7">Faol</p>
+                                        </div>
+                                        <div class="filter-top-item-row-link">
+                                            <a href="#">Ko’rish <im class="i-next"></im></a>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            @@include('components/layout/pagination.html')
+
+
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            const state = {};              // { selectKey: {value, label} }
+            const selects = document.querySelectorAll('.filter-controls__select');
+            const activeWrap = document.getElementById('activeFilters');
+            const chipsWrap = document.getElementById('activeChips');
+            const advancedToggle = document.getElementById('advancedToggle');
+            const advancedPanel = document.getElementById('advancedPanel');
+            const closePanel = document.getElementById('closePanel');
+            const resetPanel = document.getElementById('resetPanel');
+            const clearAll = document.getElementById('clearAll');
+            const applyPanel = document.getElementById('applyPanel');
+
+            selects.forEach(select => {
+                const key = select.dataset.select;
+                const toggle = select.querySelector('.filter-controls__select-toggle');
+                const label = toggle.querySelector('[data-label]');
+                const defaultLabel = label.textContent;
+                const options = select.querySelectorAll('.filter-controls__select-option');
+
+                toggle.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    closeAllSelects(select);
+                    select.classList.toggle('is-open');
+                });
+
+                options.forEach(opt => {
+                    opt.addEventListener('click', () => {
+                        options.forEach(o => o.classList.remove('is-selected'));
+                        opt.classList.add('is-selected');
+                        label.textContent = opt.textContent;
+                        state[key] = { value: opt.dataset.value, label: opt.textContent, defaultLabel };
+                        select.classList.remove('is-open');
+                        renderChips();
+                    });
+                });
+            });
+
+            function closeAllSelects(except) {
+                selects.forEach(s => { if (s !== except) s.classList.remove('is-open'); });
+            }
+
+            document.addEventListener('click', () => closeAllSelects());
+
+            // ---- active filter chips ---------------------------------------------
+            function renderChips() {
+                const keys = Object.keys(state);
+                chipsWrap.innerHTML = '';
+
+                keys.forEach(key => {
+                    const chip = document.createElement('div');
+                    chip.className = 'filter-active__chip';
+                    chip.innerHTML = `<span>${state[key].label}</span>`;
+
+                    const removeBtn = document.createElement('button');
+                    removeBtn.type = 'button';
+                    removeBtn.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+                    removeBtn.addEventListener('click', () => removeFilter(key));
+
+                    chip.appendChild(removeBtn);
+                    chipsWrap.appendChild(chip);
+                });
+
+                activeWrap.hidden = keys.length === 0;
+            }
+
+            function removeFilter(key) {
+                const select = document.querySelector(`.filter-controls__select[data-select="${key}"]`);
+                const toggleLabel = select.querySelector('[data-label]');
+                toggleLabel.textContent = state[key].defaultLabel;
+                select.querySelectorAll('.filter-controls__select-option').forEach(o => o.classList.remove('is-selected'));
+                delete state[key];
+                renderChips();
+            }
+
+            clearAll.addEventListener('click', () => {
+                Object.keys(state).forEach(removeFilter);
+            });
+
+            // ---- advanced panel ---------------------------------------------------
+            advancedToggle.addEventListener('click', () => {
+                const isHidden = advancedPanel.hidden;
+                advancedPanel.hidden = !isHidden;
+                advancedToggle.classList.toggle('is-active', isHidden);
+            });
+
+            closePanel.addEventListener('click', () => {
+                advancedPanel.hidden = true;
+                advancedToggle.classList.remove('is-active');
+            });
+
+            resetPanel.addEventListener('click', () => {
+                advancedPanel.querySelectorAll('input').forEach(i => i.value = '');
+                advancedPanel.querySelectorAll('select').forEach(s => s.selectedIndex = 0);
+            });
+
+            applyPanel.addEventListener('click', () => {
+                advancedPanel.hidden = true;
+                advancedToggle.classList.remove('is-active');
+                // Hook: read advancedPanel field values here and merge into your query/state
+            });
+
+        });
+    </script>
+
+    @@include('components/layout/footer.html')
+    @@include('components/layout/comparison.html')
+
+</body>
+
+</html>
+
+<script>
+
+</script>

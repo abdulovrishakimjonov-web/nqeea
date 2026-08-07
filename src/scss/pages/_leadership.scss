@@ -1,0 +1,463 @@
+@use '../config/mixins' as *;
+
+.leadership {
+
+    &-departments {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+
+        @include devices(xl) {
+            grid-template-columns: 1fr;
+        }
+
+        @include devices(lg) {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        @include devices(xs) {
+            grid-template-columns: 1fr;
+
+        }
+
+
+        &-item {
+            display: flex;
+            flex-direction: row;
+            border-radius: 16px;
+            overflow: hidden;
+            max-height: 300px;
+            background: #fff;
+            padding: 12px;
+            align-items: stretch;
+            position: relative;
+
+            &::after {
+                content: '';
+                position: absolute;
+                bottom: 0;
+                right: 0;
+                width: 200px;
+                height: 200px;
+                background: url("../images/radial-gradient.png") no-repeat;
+                background-size: contain;
+                background-position: 100% 100%;
+                z-index: 0;
+            }
+
+            @include devices(lg) {
+                flex-direction: column;
+                max-height: unset;
+            }
+
+            .img {
+                width: 100%;
+                max-width: 240px;
+                flex: 0 0 auto;
+
+                @include devices(lg) {
+                    border-radius: 12px;
+                    overflow: hidden;
+                    width: 100%;
+                    max-width: unset;
+                    height: auto;
+                    aspect-ratio: 1/1;
+                    border-radius: 0;
+                }
+
+                @include devices(sm) {
+                    max-width: 100%;
+                    margin-bottom: 0;
+                }
+
+                img {
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                    object-position: top;
+                }
+            }
+
+            .content {
+                padding: 6px;
+                color: var(--black1);
+                display: flex;
+                flex-direction: column;
+                flex: 1 1 auto;
+                width: auto;
+                position: relative;
+                overflow: hidden;
+
+                @include devices(lg) {
+                    flex: 1 1 auto;
+                    width: 100%;
+                }
+
+                @include devices(sm) {
+                    border-radius: unset;
+                }
+
+
+                .title {
+                    padding-bottom: 6px;
+                    position: relative;
+                    margin-bottom: 12px;
+
+                    &::after {
+                        content: '';
+                        position: absolute;
+                        bottom: 0;
+                        left: 0;
+                        width: 30px;
+                        height: 2px;
+                        background: var(--red1);
+                        z-index: 0;
+                    }
+                }
+
+                .name {
+                    margin-bottom: 12px;
+                }
+
+                .position {
+                    margin-bottom: 16px;
+                }
+
+                .contacts {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 12px;
+                    margin-top: auto;
+
+                    @include devices(sm) {
+                        font-size: 15px;
+                    }
+
+                    &-item {
+                        display: flex;
+                        flex-direction: row;
+                        align-items: center;
+                        gap: 6px;
+                        color: var(--black2);
+
+                        i {
+                            color: var(--blue5);
+                        }
+                    }
+                }
+
+            }
+        }
+    }
+
+
+    &-view {
+        display: flex;
+        flex-direction: row;
+        gap: 16px;
+
+        @include devices(md) {
+            flex-direction: column;
+        }
+
+        &-img {
+            width: 240px;
+            flex: 0 0 auto;
+            position: relative;
+
+            @include devices(md) {
+                aspect-ratio: 1/1;
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                max-width: 300px;
+                flex: unset;
+            }
+
+            @include devices(sm) {
+                max-width: 100%;
+            }
+
+            &-wrapper {
+                width: 100%;
+                height: auto;
+                overflow: hidden;
+                position: sticky;
+                top: calc(var(--height-header) + 20px);
+                border-radius: 16px;
+            }
+
+            img {
+                width: 100%;
+                object-fit: cover;
+                object-position: top;
+                aspect-ratio: 1/1;
+            }
+        }
+
+        &-info {
+            flex: 1 1 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        &-name {
+            margin: 0 0 4px 0;
+        }
+
+        &-position {
+            margin: 0 0 16px 0;
+        }
+
+
+        &-contacts {
+            display: flex;
+            flex-direction: row;
+            gap: 32px;
+
+            &:not(:last-child) {
+                margin-bottom: 16px;
+            }
+
+            @include devices(xl) {
+                gap: 20px;
+            }
+
+            @include devices(lg) {
+                flex-direction: column;
+                gap: 12px;
+            }
+        }
+
+        &-wrapper {
+
+            &:not(:last-child) {
+                margin-bottom: 16px;
+            }
+
+
+        }
+
+        .badges {
+            display: flex;
+            flex-direction: row;
+            gap: 8px;
+            align-items: center;
+            margin-bottom: 12px;
+
+            .badge {
+                color: var(--blue2);
+                padding: 0;
+            }
+
+            .vl {
+                height: 22px;
+                width: 1px;
+                border: 1px solid var(--black6);
+                background: var(--black2);
+                display: block;
+            }
+        }
+
+        &-link {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            color: var(--black2);
+
+            i {
+                font-size: 20px;
+                color: #3C878C;
+            }
+
+            img {
+                width: 44px;
+                height: 44px;
+                padding: 10px;
+                background: var(--blue7);
+                border-radius: 12px;
+            }
+        }
+
+
+        .card {
+            border: 0;
+            padding: 16px;
+            border-radius: 12px;
+            align-items: flex-start;
+
+            &-title {
+                display: flex;
+                gap: 6px;
+                align-items: center;
+                margin-bottom: 8px;
+
+                @include devices(md) {
+                    font-size: 20px;
+                }
+
+                @include devices(sm) {
+                    font-size: 18px;
+                }
+
+                span {
+
+                    @include devices(md) {
+                        font-size: 20px;
+                    }
+
+                    @include devices(sm) {
+                        font-size: 18px;
+                    }
+                }
+
+                img {
+                    width: 22px;
+                    height: 24px;
+                }
+            }
+
+            &-content {
+                line-height: 1.4;
+                overflow: hidden;
+                position: relative;
+
+
+
+                &-vazifalar {
+                    p {
+                        &:not(:last-child) {
+                            margin-bottom: 6px;
+                        }
+                    }
+
+                    ul {
+                        display: flex;
+                        flex-direction: column;
+                        gap: 8px;
+                        padding: 4px;
+
+                        &::before {
+                            content: unset;
+                        }
+
+                        li {
+                            position: relative;
+                            padding-left: 32px;
+
+                            &::before {
+                                content: '';
+                                position: absolute;
+                                top: 50%;
+                                left: 0;
+                                transform: translateY(-50%);
+                                width: 24px;
+                                height: 24px;
+                                border-radius: 50px;
+                                background: url("../images/tick-dark.svg") no-repeat;
+                                background-size: contain;
+                                border: none;
+                            }
+
+                            &:after {
+                                content: unset;
+                            }
+                        }
+                    }
+
+                    p {
+                        position: relative;
+                        padding-left: 32px;
+
+                        &::before {
+                            content: '';
+                            position: absolute;
+                            top: 50%;
+                            left: 0;
+                            transform: translateY(-50%);
+                            width: 24px;
+                            height: 24px;
+                            border-radius: 50px;
+                            background: url("../images/tick-dark.svg") no-repeat;
+                            background-size: contain;
+                            border: none;
+                        }
+
+                        &:after {
+                            content: unset;
+                        }
+                    }
+                }
+
+                &-biography {
+                    p {
+                        display: flex;
+                        flex-direction: column;
+                    }
+
+                    strong {
+                        width: 100%;
+                    }
+
+                    ul {
+                        li {
+                            &::before {
+                                background: #3e7bb6;
+                            }
+                        }
+                    }
+                }
+
+                &-experience {
+
+                    ul,
+                    ol {
+                        position: relative;
+                        overflow: hidden;
+                        margin: 0;
+                        padding: 0;
+
+                        li {
+                            position: relative;
+                            padding-bottom: 10px;
+                            overflow: hidden;
+                            z-index: 23;
+                            padding-left: 28px;
+
+                            &::before {
+                                content: '';
+                                position: absolute;
+                                top: 0;
+                                left: 0;
+                                width: 22px;
+                                border-radius: 555px;
+                                height: 22px;
+                                margin-top: 2px;
+                                margin-right: 4px;
+                                background: #fff;
+                                flex-shrink: 0;
+                                border: 5px solid #3e7bb6;
+
+                            }
+
+                            &:not(:last-child)::after {
+                                content: '';
+                                position: absolute;
+                                top: 24px;
+                                width: 2px;
+                                height: calc(100% - 20px);
+                                background: repeating-linear-gradient(to bottom,
+                                        #3e7bb6 0 6px,
+                                        white 6px 10px);
+                                left: 10px;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

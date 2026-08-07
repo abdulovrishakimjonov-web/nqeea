@@ -1,0 +1,248 @@
+<footer class="footer">
+    <div class="footer-overlay">
+        <img class="footer-overlay-image" src="@/images/footer-bg.png" alt="">
+        <!--- <video class="footer-overlay-video" src="@/images/hero.mp4" muted autoplay playinline loop> -->
+    </div>
+    <div class="footer-top">
+        <div class="container">
+            <div class="footer-top-item">
+                <div class="footer-top-item-logo">
+                    <img src="@/images/logo-light.svg" alt="Logo">
+                </div>
+                <div class="footer-top-item-socials">
+                    <a href="#"><i class="i-telegram"></i></a>
+                    <a href="#"><i class="i-instagram"></i></a>
+                    <a href="#"><i class="i-facebook"></i></a>
+                    <a href="#"><i class="i-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-top-item">
+                <h5 class="body2 text-white mb-3">Bo’limlar</h5>
+                <a class="body3 text-white mb-2" href="qidiruv.html">Qidiruv</a>
+                <a class="body3 text-white mb-2" href="ochiq-malumot.html">Ochiq maʼlumot</a>
+                <a class="body3 text-white mb-2" href="tashkilotlar.html">Tashkilotlar</a>
+                <a class="body3 text-white mb-2" href="mmr-darajalari.html">MMR darajalar</a>
+                <a class="body3 text-white mb-2" href="tekshirish.html">Tekshirish</a>
+            </div>
+            <div class="footer-top-item">
+                <h5 class="body2 text-white mb-3">Boshqaruv</h5>
+                <a class="body3 text-white mb-2" href="sohalar-va-tarmoqlar.html">Sohalar va tarmoqlar</a>
+                <a class="body3 text-white mb-2" href="kasblar.html">Kasblar</a>
+                <a class="body3 text-white mb-2" href="statistika.html">Statistika</a>
+            </div>
+            <div class="footer-top-item">
+                <h5 class="body2 text-white mb-3">Yangliklardan xabardor bo’ling</h5>
+                <!-- <form class="footer-top-item-form mb-3">
+                    <input type="email" class="form-control" placeholder="Elektron pochtangizni kiriting">
+                    <button type="submit" class="button">Qidirish</button>
+                </form> -->
+                <p class="body3 text-white ">Muhim yangiliklar va platforma yangilanishlarini elektron pochtangizga
+                    oling.</p>
+            </div>
+            <div class="footer-top-item">
+
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <div class="container">
+            <p class="footer-bottom-item">© <span id="y"></span> NQAAE</p>
+            <script>y.textContent = new Date().getFullYear()</script>
+            <a href="https://proend.uz" target="_blank" class="footer-bottom-item ">
+                Sayt ishlab chiquvchisi:
+                <img src="@/static/proend.svg" width="100" alt="">
+            </a>
+        </div>
+    </div>
+</footer>
+<script src="@/assets/libs/aos/main.min.js"></script>
+<script src="@/assets/libs/bootstrap/bootstrap.bundle.min.js"></script>
+<script src="@/assets/libs/jquery.min.js"></script>
+<script src="@/assets/libs/owl-carousel/owl.carousel.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+<script src="@/assets/js/lenis.js"></script>
+<script src="@/assets/js/imask.js"></script>
+<script src="@/assets/js/main.js"></script>
+
+
+
+<script>
+    $(function () {
+        const $partnersCarousel = $('.partners-section-wrapper').owlCarousel({
+            loop: true,
+            autoplay: true,
+            autoplayTimeout: 3000,
+            autoplayHoverPause: true,
+            nav: false,
+            dots: false,
+            margin: 16,
+            responsive: {
+                0: {
+                    items: 1
+                },
+                480: {
+                    items: 2
+                },
+                768: {
+                    items: 3
+                },
+                1200: {
+                    items: 4
+                }
+            }
+        });
+
+        $('.partners-section-header-nav-btn-prev').on('click', function () {
+            $partnersCarousel.trigger('prev.owl.carousel');
+        });
+
+        $('.partners-section-header-nav-btn-next').on('click', function () {
+            $partnersCarousel.trigger('next.owl.carousel');
+        });
+    });
+    $(function () {
+        $('.news-view-carousel').owlCarousel({
+            loop: true,
+            autoplay: false,
+            nav: false,
+            dots: false,
+            center: false,
+            margin: 16,
+            responsive: {
+                0: {
+                    items: 1
+                },
+                360: {
+                    items: 2
+                },
+                600: {
+                    items: 3
+                },
+                856: {
+                    items: 4
+                },
+            }
+        });
+    });
+    $(function () {
+        $('.partners-section-wrapper-reverse').owlCarousel({
+            loop: true,
+            autoplay: false,
+            nav: false,
+            dots: false,
+            center: true,
+            rtl: true,
+            margin: 16,
+            responsive: {
+                0: {
+                    items: 1
+                },
+                360: {
+                    items: 2
+                },
+                600: {
+                    items: 3
+                },
+                856: {
+                    items: 4
+                },
+                1092: {
+                    items: 5
+                },
+                1350: {
+                    items: 6
+                },
+                1590: {
+                    items: 7
+                },
+                1820: {
+                    items: 8
+                }
+            }
+        });
+    });
+
+
+    $('.news-view-main-slider').owlCarousel({
+        items: 1,
+        loop: true,
+        nav: false,
+        dots: true,
+        margin: 0,
+        autoplay: false,
+        smartSpeed: 700
+    });
+
+    // Bar Chart
+    var optionsBar = {
+        series: [{
+            name: 'Soni',
+            data: [120, 312, 234, 123, 142, 167, 167, 234]
+        }],
+        chart: {
+            type: 'bar',
+            height: 280,
+            toolbar: { show: false }
+        },
+        colors: ['#60A5FA'],
+        plotOptions: {
+            bar: {
+                borderRadius: 6,
+                columnWidth: '40%',
+                distributed: false,
+                dataLabels: {
+                    position: 'top'
+                }
+            }
+        },
+        dataLabels: {
+            enabled: true,
+            offsetY: -20,
+            style: {
+                fontSize: '12px',
+                colors: ['#374151']
+            }
+        },
+        legend: { show: false },
+        grid: {
+            borderColor: '#F3F4F6',
+            strokeDashArray: 0,
+            xaxis: { lines: { show: false } },
+            yaxis: { lines: { show: true } }
+        },
+        xaxis: {
+            categories: [
+                '1-daraja',
+                '2-daraja',
+                '3-daraja',
+                '4-daraja',
+                '5-daraja',
+                '6-daraja',
+                '7-daraja',
+                '8-daraja'
+            ],
+            axisBorder: { show: false },
+            axisTicks: { show: false },
+            labels: {
+                style: {
+                    colors: '#6B7280',
+                    fontSize: '12px'
+                }
+            }
+        },
+        yaxis: {
+            min: 0,
+            max: 300,
+            tickAmount: 5,
+            labels: {
+                style: {
+                    colors: '#9CA3AF',
+                    fontSize: '12px'
+                }
+            }
+        }
+    };
+
+    new ApexCharts(document.querySelector("#barChart"), optionsBar).render();
+
+</script>

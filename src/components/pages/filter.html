@@ -1,0 +1,436 @@
+<form class="filter" action="#" id="filterForm">
+    <input type="hidden" name="scroll" id="filterScroll" value="0">
+    <div class="filter-groups" id="filterGroups">
+        <div class="filter-group-title body2">NFQ darajasi</div>
+        <div class="filter-range">
+            <input type="hidden" name="range-1">
+            <input type="hidden" name="range-2">
+            <div class="range-1">
+            </div>
+            <div class="range-2">
+            </div>
+            <div class="range-background">
+                <div class="range-active">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="filter-actions">
+        <button type="button" id="filterReset">Filterni tozalash</button>
+    </div>
+</form>
+
+<script>
+    (function () {
+        var filterData = [
+            {
+                title: "Kategoriyalar",
+                name: "category1",
+                items: [
+                    { key: "1", label: "Ta'lim va pedagogika", count: 1 },
+                    { key: "2", label: "Tabiatshunoslik fanlari", count: 1 },
+                    { key: "3", label: "Texnika va muhandislik", count: 1 },
+                    { key: "4", label: "San'at va madaniyat", count: 1 },
+                    { key: "5", label: "Tarix va arxeologiya", count: 1 },
+                    { key: "6", label: "Falsafa va dinshunoslik", count: 1 },
+                    { key: "7", label: "Qishloq xo'jaligi fanlari", count: 1 }
+                ]
+            },
+            {
+                title: "ISCED-F · AKT (06)",
+                name: "isced",
+                items: [
+                    { key: "1", label: "Ta'lim va pedagogika", count: 1 },
+                    { key: "2", label: "Tabiatshunoslik fanlari", count: 1 },
+                    { key: "3", label: "Texnika va muhandislik", count: 1 },
+                    { key: "4", label: "San'at va madaniyat", count: 1 },
+                    { key: "5", label: "Tarix va arxeologiya", count: 1 },
+                    { key: "6", label: "Falsafa va dinshunoslik", count: 1 },
+                    { key: "7", label: "Qishloq xo'jaligi fanlari", count: 12 }
+                ]
+            },
+            {
+                title: "Maqom",
+                name: "status",
+                items: [
+                    { key: "8", label: "Eʼlon qilingan", count: 12 },
+                    { key: "9", label: "Monitoring ostida", count: 12 },
+                    { key: "10", label: "Qayta koʻrib chiqilmoqda", count: 12 },
+                    { key: "11", label: "Toʻxtatilgan", count: 12 },
+                    { key: "12", label: "Muddati tugagan", count: 12 },
+                    { key: "13", label: "Bekor qilingan", count: 12 }
+                ]
+            }
+        ];
+
+        var container = document.getElementById('filterGroups');
+        if (!container) return;
+
+        // Sort each group's items alphabetically by label before rendering.
+        filterData.forEach(function (group) {
+            group.items.sort(function (a, b) {
+                return a.label.localeCompare(b.label, 'uz');
+            });
+        });
+
+        filterData.forEach(function (group) {
+            var groupEl = document.createElement('div');
+            groupEl.className = 'filter-group';
+
+            var titleEl = document.createElement('div');
+            titleEl.className = 'filter-group-title body2';
+            titleEl.textContent = group.title;
+            groupEl.appendChild(titleEl);
+
+            var listEl = document.createElement('div');
+            listEl.className = 'filter-group-list';
+
+            group.items.forEach(function (item, idx) {
+                var id = group.name + '_' + idx;
+
+                var row = document.createElement('label');
+                row.className = 'filter-item';
+                row.setAttribute('for', id);
+
+                var checkbox = document.createElement('input');
+                checkbox.type = 'checkbox';
+                checkbox.name = group.name + '[]';
+                checkbox.value = item.key;
+                checkbox.id = id;
+                row.appendChild(checkbox);
+
+                var box = document.createElement('span');
+                box.className = 'filter-checkbox';
+                row.appendChild(box);
+
+                var labelText = document.createElement('span');
+                labelText.className = 'filter-item-label';
+                labelText.textContent = item.label;
+                row.appendChild(labelText);
+
+                var count = document.createElement('span');
+                count.className = 'filter-item-count';
+                count.textContent = item.count;
+                row.appendChild(count);
+
+                listEl.appendChild(row);
+            });
+
+            groupEl.appendChild(listEl);
+            container.appendChild(groupEl);
+        });
+
+        // Auto-check boxes based on URL query params.
+        // URL format: ?<groupName>=key1,key2,key3 (comma-separated keys).
+        // e.g. ?category=education,arts&status=published
+        var params = new URLSearchParams(window.location.search);
+        var checkboxGroups = {};
+        container.querySelectorAll('input[type="checkbox"]').forEach(function (cb) {
+            // cb.name is like "category[]" — strip the trailing "[]" to get
+            // the group name used as the URL key.
+            var groupName = cb.name.replace(/\[\]$/, '');
+            if (!checkboxGroups[groupName]) checkboxGroups[groupName] = [];
+            checkboxGroups[groupName].push(cb);
+        });
+        Object.keys(checkboxGroups).forEach(function (groupName) {
+            var raw = params.get(groupName);
+            if (!raw) return;
+            var keys = raw.split(',').map(function (k) { return k.trim(); }).filter(Boolean);
+            checkboxGroups[groupName].forEach(function (cb) {
+                if (keys.indexOf(cb.value) !== -1) cb.checked = true;
+            });
+        });
+
+        // Restore scroll position from ?scroll=
+        var scrollY = parseInt(params.get('scroll'), 10);
+        if (!isNaN(scrollY) && scrollY > 0) {
+            window.scrollTo({ top: scrollY, left: 0, behavior: 'instant' });
+        }
+
+        var form = document.getElementById('filterForm');
+        var scrollField = document.getElementById('filterScroll');
+        var searchInput = null;
+
+        // Build the filter URL from the current filter state.
+        // URL structure:
+        //   range=<min>,<max>              (e.g. range=1,5)
+        //   <groupName>=<key>,<key>,...   (e.g. category=education,arts)
+        //   q=<search query>               (if a search input is present)
+        //   scroll=<scrollY>               (for scroll restoration)
+        function buildFilterUrl() {
+            var queryParts = [];
+
+            // Range slider: range=min,max
+            var r1 = container.querySelector('input[name="range-1"]');
+            var r2 = container.querySelector('input[name="range-2"]');
+            if (r1 && r2) {
+                queryParts.push('range=' + encodeURIComponent(r1.value) + ',' + encodeURIComponent(r2.value));
+            }
+
+            // Checkboxes: one param per group, comma-separated keys.
+            // e.g. category=education,arts&status=published
+            var groupValues = {};
+            container.querySelectorAll('input[type="checkbox"]:checked').forEach(function (cb) {
+                var groupName = cb.name.replace(/\[\]$/, '');
+                if (!groupValues[groupName]) groupValues[groupName] = [];
+                groupValues[groupName].push(cb.value);
+            });
+            Object.keys(groupValues).forEach(function (groupName) {
+                queryParts.push(
+                    encodeURIComponent(groupName) + '=' +
+                    groupValues[groupName].map(encodeURIComponent).join(',')
+                );
+            });
+
+            // Search query: q=term
+            if (searchInput && searchInput.value.trim()) {
+                queryParts.push('q=' + encodeURIComponent(searchInput.value.trim()));
+            }
+
+            // Scroll position: scroll=Y
+            if (scrollField) {
+                queryParts.push('scroll=' + encodeURIComponent(window.scrollY || window.pageYOffset || 0));
+            }
+
+            return queryParts.length ? '?' + queryParts.join('&') : window.location.pathname;
+        }
+
+        // Submit the filter form (server-side filtering).
+        // Rebuilds the URL from the current filter state and navigates to it
+        // so the server can return the filtered results.
+        function saveScrollAndSubmit() {
+            window.location.href = buildFilterUrl();
+        }
+
+        // Debounced autosubmit — same pattern as the search input.
+        // Used by checkboxes (on change) and the range slider (on drag end)
+        // so the filter form submits automatically without a submit button.
+        // `delay` controls the debounce latency per caller:
+        //   - checkboxes: 100ms
+        //   - range slider: 1000ms (1s)
+        //   - search input: 1000ms (handled in setupSearchInput)
+        var autosubmitTimer;
+        function autosubmit(delay) {
+            clearTimeout(autosubmitTimer);
+            autosubmitTimer = setTimeout(function () {
+                saveScrollAndSubmit();
+            }, typeof delay === 'number' ? delay : 100);
+        }
+
+        // Auto-submit the filter form whenever a checkbox changes,
+        // mirroring the search input's debounced autosubmit behavior.
+        if (form) {
+            form.addEventListener('change', function (e) {
+                // Only react to checkbox changes inside the filter form.
+                if (e.target && e.target.type === 'checkbox') {
+                    autosubmit();
+                }
+            });
+        }
+
+        // Clear filter button: uncheck all checkboxes, clear search input,
+        // then submit the form so the server returns the unfiltered list.
+        var resetBtn = document.getElementById('filterReset');
+        if (resetBtn) {
+            resetBtn.addEventListener('click', function () {
+                var boxes = container.querySelectorAll('input[type="checkbox"]');
+                for (var i = 0; i < boxes.length; i++) {
+                    boxes[i].checked = false;
+                }
+                if (searchInput) searchInput.value = '';
+                if (scrollField) scrollField.value = 0;
+                if (form) form.submit();
+            });
+        }
+
+        function setupSearchInput() {
+            searchInput = document.getElementById('filterSearchInput');
+            if (!searchInput) return;
+
+            // Fill search field from ?q=
+            searchInput.value = params.get('q') || '';
+
+            var outerForm = searchInput.closest('form');
+            if (outerForm && outerForm !== form) {
+                outerForm.addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    saveScrollAndSubmit();
+                });
+            }
+            // Submit filterForm on Enter
+            searchInput.addEventListener('keydown', function (e) {
+                if (e.key === 'Enter' || e.keyCode === 13) {
+                    e.preventDefault();
+                    saveScrollAndSubmit();
+                }
+            });
+
+            // Auto-submit on typing (debounced, 1000ms latency)
+            var debounceTimer;
+            searchInput.addEventListener('input', function () {
+                clearTimeout(debounceTimer);
+                debounceTimer = setTimeout(function () {
+                    saveScrollAndSubmit();
+                }, 1000);
+            });
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', setupSearchInput);
+        } else {
+            setupSearchInput();
+        }
+
+        // Dual-handle range slider for NFQ darajasi
+        // Uses Pointer Events for smooth 60fps dragging, touch-friendly.
+        (function setupRangeSlider() {
+            var rangeWrap = container.querySelector('.filter-range');
+            if (!rangeWrap) return;
+
+            var handle1 = rangeWrap.querySelector('.range-1');
+            var handle2 = rangeWrap.querySelector('.range-2');
+            var track = rangeWrap.querySelector('.range-background');
+            var active = rangeWrap.querySelector('.range-active');
+            var input1 = rangeWrap.querySelector('input[name="range-1"]');
+            var input2 = rangeWrap.querySelector('input[name="range-2"]');
+
+            if (!handle1 || !handle2 || !track || !active) return;
+
+            var MIN = 1;
+            var MAX = 8; // NFQ levels 1..8
+            var STEP = 1;
+            // Retrieve initial range values from URL (?range=min,max),
+            // falling back to defaults (1 and 5) when not present or invalid.
+            var urlRange = (params.get('range') || '').split(',');
+            var urlRange1 = parseInt(urlRange[0], 10);
+            var urlRange2 = parseInt(urlRange[1], 10);
+            var value1 = !isNaN(urlRange1) ? Math.max(MIN, Math.min(MAX, urlRange1)) : 1;
+            var value2 = !isNaN(urlRange2) ? Math.max(MIN, Math.min(MAX, urlRange2)) : 5;
+            // Ensure value1 <= value2 so handles don't cross.
+            if (value1 > value2) {
+                var tmp = value1;
+                value1 = value2;
+                value2 = tmp;
+            }
+
+            function valueToPercent(v) {
+                return (v - MIN) / (MAX - MIN);
+            }
+
+            function percentToValue(p) {
+                var v = MIN + p * (MAX - MIN);
+                v = Math.round(v / STEP) * STEP;
+                return Math.max(MIN, Math.min(MAX, v));
+            }
+
+            function getTrackRect() {
+                return track.getBoundingClientRect();
+            }
+
+            function setHandlePosition(handle, value) {
+                var p = valueToPercent(value);
+                var wrapRect = rangeWrap.getBoundingClientRect();
+                var rect = getTrackRect();
+                if (!rect.width) return;
+                // Handles are absolutely positioned within .filter-range,
+                // which has padding 0 28px. The track sits inside that padding,
+                // so offset the handle by the track's left position relative
+                // to the wrapper, and span only the track's width.
+                var trackOffset = rect.left - wrapRect.left;
+                var x = trackOffset + p * rect.width;
+                handle.style.left = x + 'px';
+            }
+
+            function updateUI() {
+                setHandlePosition(handle1, value1);
+                setHandlePosition(handle2, value2);
+
+                var p1 = valueToPercent(value1);
+                var p2 = valueToPercent(value2);
+                active.style.left = (p1 * 100) + '%';
+                active.style.width = ((p2 - p1) * 100) + '%';
+
+                handle1.setAttribute('data-value', value1);
+                handle2.setAttribute('data-value', value2);
+
+                if (input1) input1.value = value1;
+                if (input2) input2.value = value2;
+            }
+
+            function pointerValueToHandleValue(clientX) {
+                var rect = getTrackRect();
+                if (!rect.width) return MIN;
+                var p = (clientX - rect.left) / rect.width;
+                p = Math.max(0, Math.min(1, p));
+                return percentToValue(p);
+            }
+
+            function startDrag(handle, e) {
+                e.preventDefault();
+                handle.setPointerCapture(e.pointerId);
+                handle.classList.add('is-dragging');
+
+                var isHandle1 = (handle === handle1);
+
+                function onMove(ev) {
+                    var v = pointerValueToHandleValue(ev.clientX);
+                    if (isHandle1) {
+                        value1 = Math.min(v, value2 - STEP);
+                    } else {
+                        value2 = Math.max(v, value1 + STEP);
+                    }
+                    updateUI();
+                }
+
+                function onEnd(ev) {
+                    handle.classList.remove('is-dragging');
+                    handle.releasePointerCapture(e.pointerId);
+                    handle.removeEventListener('pointermove', onMove);
+                    handle.removeEventListener('pointerup', onEnd);
+                    handle.removeEventListener('pointercancel', onEnd);
+                    // Auto-submit the filter form when a drag ends,
+                    // debounced at 1s (1000ms) for the range slider.
+                    autosubmit(1000);
+                }
+
+                handle.addEventListener('pointermove', onMove);
+                handle.addEventListener('pointerup', onEnd);
+                handle.addEventListener('pointercancel', onEnd);
+            }
+
+            handle1.addEventListener('pointerdown', function (e) { startDrag(handle1, e); });
+            handle2.addEventListener('pointerdown', function (e) { startDrag(handle2, e); });
+
+            // Click on track to move nearest handle
+            track.addEventListener('pointerdown', function (e) {
+                if (e.target === handle1 || e.target === handle2) return;
+                var v = pointerValueToHandleValue(e.clientX);
+                var d1 = Math.abs(v - value1);
+                var d2 = Math.abs(v - value2);
+                if (d1 <= d2) {
+                    value1 = Math.min(v, value2 - STEP);
+                } else {
+                    value2 = Math.max(v, value1 + STEP);
+                }
+                updateUI();
+                // Auto-submit the filter form after a track click,
+                // debounced at 1s (1000ms) for the range slider.
+                autosubmit(1000);
+            });
+
+            // Recompute positions on resize
+            var resizeTimer;
+            window.addEventListener('resize', function () {
+                clearTimeout(resizeTimer);
+                resizeTimer = setTimeout(updateUI, 100);
+            });
+
+            // Initial render
+            if (input1) input1.value = value1;
+            if (input2) input2.value = value2;
+            // Wait one frame so layout is ready
+            requestAnimationFrame(updateUI);
+        })();
+    })();
+</script>

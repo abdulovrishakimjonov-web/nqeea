@@ -1,0 +1,59 @@
+@use '../config/mixins' as *;
+
+.grid {
+   display: grid;
+   grid-template-columns: repeat(1, 1fr);
+   gap: 16px;
+
+   &._2 {
+      grid-template-columns: repeat(2, 1fr);
+
+      @include devices(sm) {
+         grid-template-columns: repeat(1, 1fr);
+      }
+   }
+
+   &._3 {
+      grid-template-columns: repeat(3, 1fr);
+
+      @include devices(md) {
+         grid-template-columns: repeat(2, 1fr);
+      }
+
+      @include devices(sm) {
+         grid-template-columns: repeat(1, 1fr);
+      }
+   }
+
+   &._4 {
+      grid-template-columns: repeat(4, 1fr);
+
+      @include devices(lg) {
+         grid-template-columns: repeat(3, 1fr);
+      }
+
+      @include devices(md) {
+         grid-template-columns: repeat(2, 1fr);
+      }
+
+      @include devices(sm) {
+         grid-template-columns: repeat(1, 1fr);
+      }
+   }
+
+   &._5 {
+      grid-template-columns: repeat(5, 1fr);
+
+      @include devices(lg) {
+         grid-template-columns: repeat(4, 1fr);
+      }
+
+      @include devices(md) {
+         grid-template-columns: repeat(2, 1fr);
+      }
+
+      @include devices(sm) {
+         grid-template-columns: repeat(1, 1fr);
+      }
+   }
+}

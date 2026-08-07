@@ -1,0 +1,549 @@
+@use '../config/mixins' as *;
+
+.comparison {
+   --c-bg: #FFFFFF;
+   --c-surface: #F9FAFB;
+   --c-surface-2: #F3F4F6;
+   --c-border: #E5E7EB;
+   --c-divider: #F3F4F6;
+   --c-primary: #2563EB;
+   --c-primary-hover: #1D4ED8;
+   --c-success: #16A34A;
+   --c-success-bg: #DCFCE7;
+   --c-warning: #B45309;
+   --c-warning-bg: #FEF3C7;
+   --c-danger: #B91C1C;
+   --c-danger-bg: #FEE2E2;
+   --c-text: #111827;
+   --c-text-sec: #6B7280;
+   --c-text-mute: #9CA3AF;
+   --c-radius: 24px;
+   --c-radius-sm: 12px;
+   --c-pad: 24px;
+   --c-col-w: 300px;
+   --c-label-w: 240px;
+   --c-row-h: 56px;
+   --c-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 16px rgba(17, 24, 39, 0.04);
+
+   width: 100%;
+
+   // ---- Header ----------------------------------------------------------
+   &-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+   }
+
+   &-header-info {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+   }
+
+   &-title {
+      margin: 0;
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      color: var(--c-text);
+   }
+
+   &-subtitle {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 400;
+      color: var(--c-text-sec);
+   }
+
+   &-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+   }
+
+   &-capsule {
+      &-item {
+         display: flex;
+         flex-direction: row;
+         align-items: center;
+         justify-content: space-between;
+         gap: 16px;
+      }
+   }
+
+   &-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 150ms ease;
+
+      i {
+         font-size: 18px;
+      }
+
+      &-ghost {
+         background: var(--c-bg);
+         border-color: var(--c-border);
+         color: var(--c-text);
+
+         &:hover {
+            background: var(--c-surface);
+            border-color: var(--c-text-mute);
+         }
+      }
+
+      &-primary {
+         background: var(--c-primary);
+         color: #fff;
+
+         &:hover {
+            background: var(--c-primary-hover);
+         }
+      }
+   }
+
+   // ---- Empty state -----------------------------------------------------
+   &-empty {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 72px 24px;
+      text-align: center;
+      background: var(--c-bg);
+      border: 1px solid var(--c-border);
+      border-radius: var(--c-radius);
+      box-shadow: var(--c-shadow);
+
+      i {
+         font-size: 44px;
+         color: var(--c-text-mute);
+      }
+
+      &-title {
+         margin: 0;
+         font-size: 18px;
+         font-weight: 600;
+         color: var(--c-text);
+      }
+
+      &-text {
+         margin: 0;
+         font-size: 15px;
+         color: var(--c-text-sec);
+      }
+   }
+
+   // ---- Board (main container) -----------------------------------------
+   &-board {
+      position: relative;
+      background: var(--c-bg);
+      border: 1px solid var(--c-border);
+      border-radius: var(--c-radius);
+      box-shadow: var(--c-shadow);
+      padding-top: 8px;
+   }
+
+   // ---- Count badge ----------------------------------------------------
+   &-count {
+      position: absolute;
+      top: -16px;
+      left: 32px;
+      z-index: 3;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 36px;
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 999px;
+      background: var(--c-primary);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+   }
+
+   // ---- Scroll container ------------------------------------------------
+   &-scroll {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border-radius: var(--c-radius);
+   }
+
+   // ---- Grid: indicators + cards ---------------------------------------
+   &-grid {
+      display: flex;
+      align-items: stretch;
+      min-width: max-content;
+      padding: 24px;
+   }
+
+   // ---- Indicators sidebar ---------------------------------------------
+   &-indicators {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      flex: 0 0 var(--c-label-w);
+      width: var(--c-label-w);
+      display: flex;
+      flex-direction: column;
+      background: var(--c-bg);
+      border-right: 1px solid var(--c-border);
+      padding-right: 8px;
+   }
+
+   &-indicator-head {
+      display: flex;
+      align-items: center;
+      min-height: 132px;
+      padding: 0 16px 16px;
+
+      span {
+         font-size: 13px;
+         font-weight: 600;
+         text-transform: uppercase;
+         letter-spacing: 0.06em;
+         color: var(--c-text-mute);
+      }
+   }
+
+   &-indicator {
+      display: flex;
+      align-items: center;
+      min-height: var(--c-row-h);
+      padding: 12px 16px;
+      border-top: 1px solid var(--c-divider);
+      transition: background 150ms ease;
+
+      &:first-of-type {
+         border-top: none;
+      }
+
+      &.is-row-hover,
+      &.is-hover {
+         background: var(--c-surface);
+         border-radius: 8px;
+      }
+
+      span {
+         font-size: 14px;
+         font-weight: 500;
+         line-height: 1.4;
+         color: var(--c-text);
+         word-break: break-word;
+         overflow-wrap: anywhere;
+      }
+   }
+
+   // ---- Cards row ------------------------------------------------------
+   &-cards {
+      display: flex;
+      align-items: stretch;
+      flex: 1 1 0;
+      min-width: 0;
+      gap: 16px;
+      padding-left: 16px;
+   }
+
+   // ---- Qualification card ---------------------------------------------
+   &-card {
+      display: flex;
+      flex-direction: column;
+      flex: 1 1 0;
+      min-width: var(--c-col-w);
+      max-width: calc(var(--c-col-w) * 2.5);
+      background: var(--c-bg);
+      border: 1px solid var(--c-border);
+      border-radius: 20px;
+      overflow: hidden;
+      transition: box-shadow 200ms ease, border-color 200ms ease;
+
+      &.is-hover {
+         border-color: var(--c-primary);
+         box-shadow: 0 8px 24px rgba(37, 99, 235, 0.12);
+      }
+
+      &-head {
+         display: flex;
+         align-items: flex-start;
+         justify-content: space-between;
+         gap: 12px;
+         padding: 20px 20px 0;
+      }
+
+      &-head-info {
+         display: flex;
+         flex-direction: column;
+         gap: 4px;
+         min-width: 0;
+      }
+
+      &-title {
+         margin: 0;
+         font-size: 20px;
+         font-weight: 600;
+         line-height: 1.3;
+         color: var(--c-primary);
+      }
+
+      &-subtitle {
+         font-size: 13px;
+         font-weight: 400;
+         color: var(--c-text-sec);
+      }
+
+      &-link {
+         display: inline-flex;
+         align-items: center;
+         justify-content: center;
+         flex-shrink: 0;
+         width: 34px;
+         height: 34px;
+         border-radius: 10px;
+         color: var(--c-text-sec);
+         text-decoration: none;
+         transition: all 150ms ease;
+
+         i {
+            font-size: 18px;
+         }
+
+         &:hover {
+            background: var(--c-surface);
+            color: var(--c-primary);
+         }
+      }
+
+      &-badges {
+         display: flex;
+         flex-wrap: wrap;
+         gap: 8px;
+         padding: 14px 20px 16px;
+         border-bottom: 1px solid var(--c-divider);
+      }
+
+      &-rows {
+         display: flex;
+         flex-direction: column;
+         flex: 1 1 auto;
+      }
+   }
+
+   // ---- Cells -----------------------------------------------------------
+   &-cell {
+      display: flex;
+      align-items: center;
+      min-height: var(--c-row-h);
+      padding: 12px 20px;
+      border-top: 1px solid var(--c-divider);
+      transition: background 150ms ease;
+
+      &:first-child {
+         border-top: none;
+      }
+
+      &.is-row-hover,
+      &.is-hover {
+         background: var(--c-surface);
+      }
+
+      // Allow long text to wrap onto multiple lines instead of overflowing.
+      > span {
+         word-break: break-word;
+         overflow-wrap: anywhere;
+         line-height: 1.45;
+      }
+   }
+
+   // ---- Values ----------------------------------------------------------
+   &-value {
+      font-size: 15px;
+      font-weight: 400;
+      line-height: 1.45;
+      color: var(--c-text);
+   }
+
+   &-value-strong {
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.45;
+      color: var(--c-text);
+   }
+
+   &-value-sec {
+      font-size: 15px;
+      font-weight: 400;
+      line-height: 1.45;
+      color: var(--c-text-sec);
+   }
+
+   // ---- Pills -----------------------------------------------------------
+   &-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: var(--c-surface-2);
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.4;
+      color: var(--c-text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      word-break: break-all;
+      overflow-wrap: anywhere;
+   }
+
+   // ---- Boolean indicators ---------------------------------------------
+   &-bool {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 15px;
+      font-weight: 500;
+
+      i {
+         font-size: 18px;
+      }
+
+      &-yes {
+         color: var(--c-success);
+
+         i {
+            color: var(--c-success);
+         }
+      }
+
+      &-no {
+         color: var(--c-text-sec);
+
+         i {
+            color: var(--c-text-sec);
+         }
+      }
+   }
+
+   // ---- Digital / Green flags ------------------------------------------
+   &-flag {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      margin-right: 6px;
+
+      i {
+         font-size: 16px;
+      }
+
+      &.is-on {
+         background: var(--c-success-bg);
+         color: var(--c-success);
+
+         i {
+            color: var(--c-success);
+         }
+      }
+
+      &.is-off {
+         background: var(--c-danger-bg);
+         color: var(--c-danger);
+
+         i {
+            color: var(--c-danger);
+         }
+      }
+   }
+
+   // ---- Status chips ----------------------------------------------------
+   &-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.3;
+      white-space: normal;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+      max-width: 100%;
+
+      &-primary {
+         background: #DBEAFE;
+         color: #1D4ED8;
+      }
+
+      &-success {
+         background: var(--c-success-bg);
+         color: #15803D;
+      }
+
+      &-warning {
+         background: var(--c-warning-bg);
+         color: var(--c-warning);
+      }
+
+      &-danger {
+         background: var(--c-danger-bg);
+         color: var(--c-danger);
+      }
+
+      &-neutral {
+         background: var(--c-surface-2);
+         color: #4B5563;
+      }
+   }
+
+   // ---- Responsive ------------------------------------------------------
+   @include devices(md) {
+      --c-pad: 16px;
+      --c-col-w: 260px;
+      --c-label-w: 200px;
+      --c-row-h: 52px;
+
+      &-title {
+         font-size: 26px;
+      }
+
+      &-card-title {
+         font-size: 18px;
+      }
+
+      &-grid {
+         padding: 16px;
+      }
+   }
+
+   @include devices(xs) {
+      --c-col-w: 240px;
+      --c-label-w: 160px;
+
+      &-header {
+         flex-direction: column;
+      }
+
+      &-title {
+         font-size: 22px;
+      }
+
+      &-count {
+         left: 16px;
+      }
+   }
+}

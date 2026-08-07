@@ -1,0 +1,271 @@
+<div class="comparison-capsule container" aria-hidden="true">
+   <div class="comparison-capsule-inner">
+      <span class="comparison-capsule-label subtitle7">Solishtirish:</span>
+      <div class="comparison-capsule-list"></div>
+      <span class="comparison-capsule-count">+0</span>
+      <div class="comparison-capsule-actions">
+         <button type="button" class="button body7 button-white" data-capsule-action="clear">Bekor qilish</button>
+         <button type="button" class="button body7 button-liquid" data-capsule-action="compare">Solishtirish</button>
+      </div>
+   </div>
+</div>
+
+<script>
+   (function () {
+      var STORAGE_KEY = 'comparisonItems';
+      var MAX_ITEMS = 3;
+
+      function getStoredItems() {
+         try {
+            var raw = localStorage.getItem(STORAGE_KEY);
+            return raw ? JSON.parse(raw) : [];
+         } catch (e) {
+            return [];
+         }
+      }
+
+      function setStoredItems(items) {
+         localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+      }
+
+      function ensureModal() {
+         var existing = document.getElementById('comparisonLimitModal');
+         if (existing) return existing;
+
+         var modalHtml =
+            '<div class="modal fade" id="comparisonLimitModal" tabindex="-1" aria-hidden="true">' +
+            '  <div class="modal-dialog modal-dialog-centered">' +
+            '    <div class="modal-content">' +
+            '      <div class="modal-header">' +
+            '        <h5 class="modal-title">Ogohlantirish</h5>' +
+            '        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>' +
+            '      </div>' +
+            '      <div class="modal-body">' +
+            '        <p class="mb-0">Solishtirish uchun eng ko‘pi bilan ' + MAX_ITEMS + ' ta elementni tanlashingiz mumkin.</p>' +
+            '      </div>' +
+            '      <div class="modal-footer">' +
+            '        <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Tushunarli</button>' +
+            '      </div>' +
+            '    </div>' +
+            '  </div>' +
+            '</div>';
+
+         var wrapper = document.createElement('div');
+         wrapper.innerHTML = modalHtml;
+         document.body.appendChild(wrapper.firstElementChild);
+         return document.getElementById('comparisonLimitModal');
+      }
+
+      function showModal() {
+         var modalEl = ensureModal();
+         if (window.bootstrap && bootstrap.Modal) {
+            var modal = bootstrap.Modal.getInstance(modalEl) || new bootstrap.Modal(modalEl);
+            modal.show();
+         } else {
+            alert('Solishtirish uchun eng ko‘pi bilan ' + MAX_ITEMS + ' ta elementni tanlashingiz mumkin.');
+         }
+      }
+
+      function findItemIndex(items, id) {
+         for (var i = 0; i < items.length; i++) {
+            if (items[i] && items[i].id === id) return i;
+         }
+         return -1;
+      }
+
+      // Resolve the title for a given id from the DOM.
+      // Supports two layouts:
+      //   1. filter page:  .filter-results-item[data-id="..."] .filter-results-title p
+      //   2. qualification page: .qualification-hero h3 (single item page)
+      //   3. fallback:     any element with [data-comparison][data-id="..."] —
+      //                    uses the closest heading/title found nearby.
+      function getCardTitleFromDom(id) {
+         var card = document.querySelector('.filter-results-item[data-id="' + id + '"]');
+         if (card) {
+            var titleEl = card.querySelector('.filter-results-title p');
+            if (titleEl) return titleEl.textContent.trim();
+         }
+
+         var btn = document.querySelector('[data-comparison][data-id="' + id + '"]');
+         if (btn) {
+            var hero = btn.closest('.qualification-hero');
+            if (hero) {
+               var h3 = hero.querySelector('h3');
+               if (h3) return h3.textContent.trim();
+            }
+         }
+
+         return '';
+      }
+
+      // Collect every [data-comparison] button on the page, regardless of
+      // whether it lives inside a .filter-results-item card or stands
+      // alone (e.g. on the qualification page).
+      function getAllComparisonButtons() {
+         return Array.prototype.slice.call(document.querySelectorAll('[data-comparison]'));
+      }
+
+      // Resolve the id for a given button. Cards store id on the card
+      // element (.filter-results-item[data-id]); standalone buttons store
+      // it directly on the button via data-id.
+      function getButtonId(btn) {
+         if (!btn) return '';
+         if (btn.getAttribute('data-id')) return btn.getAttribute('data-id');
+         var card = btn.closest('.filter-results-item');
+         return card ? (card.getAttribute('data-id') || '') : '';
+      }
+
+      function setButtonState(btn, isActive) {
+         if (!btn) return;
+         btn.classList.toggle('active', isActive);
+         var label = btn.querySelector('span:last-child');
+         if (label) {
+            label.textContent = isActive ? 'Solishtirildi' : 'Solishtirish';
+         }
+      }
+
+      function syncButtons() {
+         var items = getStoredItems();
+         getAllComparisonButtons().forEach(function (btn) {
+            var id = getButtonId(btn);
+            if (!id) return;
+            setButtonState(btn, findItemIndex(items, id) !== -1);
+         });
+      }
+
+      function initComparison() {
+         syncButtons();
+
+         // Delegate clicks on any [data-comparison] button. Using document-level
+         // delegation so dynamically added buttons also work without re-binding.
+         document.addEventListener('click', function (e) {
+            var btn = e.target.closest('[data-comparison]');
+            if (!btn) return;
+            e.preventDefault();
+
+            var id = getButtonId(btn);
+            if (!id) return;
+
+            var items = getStoredItems();
+            var index = findItemIndex(items, id);
+
+            if (index !== -1) {
+               items.splice(index, 1);
+               setStoredItems(items);
+               setButtonState(btn, false);
+               renderCapsule();
+            } else {
+               if (items.length >= MAX_ITEMS) {
+                  showModal();
+                  return;
+               }
+               var title = getCardTitleFromDom(id) || id;
+               items.push({ id: id, title: title });
+               setStoredItems(items);
+               setButtonState(btn, true);
+               renderCapsule();
+            }
+         });
+      }
+
+      function getItemTitle(item) {
+         if (!item) return '';
+         if (item.title) return item.title;
+         var domTitle = getCardTitleFromDom(item.id);
+         return domTitle || item.id;
+      }
+
+      function renderCapsule() {
+         var capsule = document.querySelector('.comparison-capsule');
+         if (!capsule) return;
+         var items = getStoredItems();
+         var list = capsule.querySelector('.comparison-capsule-list');
+         var count = capsule.querySelector('.comparison-capsule-count');
+         var compareBtn = capsule.querySelector('[data-capsule-action="compare"]');
+
+         list.innerHTML = '';
+         items.slice(0, 3).forEach(function (entry) {
+            var title = getItemTitle(entry);
+            var chip = document.createElement('div');
+            chip.className = 'comparison-capsule-item';
+            chip.innerHTML =
+               '<span class="comparison-capsule-item-title body2">' + title + '</span>' +
+               '<button type="button" class="comparison-capsule-item-remove " data-remove="' + entry.id + '">' +
+               '<i class="i-plus " style="transform:rotate(45deg)"></i></button>';
+            list.appendChild(chip);
+         });
+
+         if (count) {
+            if (items.length > 3) {
+               count.textContent = '+' + (items.length - 3);
+               count.style.display = 'inline-flex';
+            } else {
+               count.style.display = 'none';
+            }
+         }
+
+         capsule.classList.toggle('is-visible', items.length > 0);
+
+         if (compareBtn) compareBtn.disabled = items.length < 2;
+      }
+
+      function initCapsule() {
+         var capsule = document.querySelector('.comparison-capsule');
+         if (!capsule) return;
+
+         capsule.addEventListener('click', function (e) {
+            var removeBtn = e.target.closest('[data-remove]');
+            if (removeBtn) {
+               var id = removeBtn.getAttribute('data-remove');
+               var items = getStoredItems();
+               var idx = findItemIndex(items, id);
+               if (idx !== -1) {
+                  items.splice(idx, 1);
+                  setStoredItems(items);
+                  syncButtons();
+                  renderCapsule();
+               }
+               return;
+            }
+
+            var action = e.target.closest('[data-capsule-action]');
+            if (!action) return;
+            var type = action.getAttribute('data-capsule-action');
+            if (type === 'clear') {
+               setStoredItems([]);
+               syncButtons();
+               renderCapsule();
+            } else if (type === 'search') {
+               var input = document.getElementById('filterSearchInput');
+               if (input) input.focus();
+            } else if (type === 'compare') {
+               var items = getStoredItems();
+               if (items.length >= 2) {
+                  var ids = items.map(function (it) { return it.id; });
+                  window.location.href = 'comparison.html?compare=' + ids.join(',');
+               }
+            }
+         });
+      }
+
+      function refresh() {
+         syncButtons();
+         renderCapsule();
+      }
+
+      // expose refresh for external calls
+      window.refreshComparison = refresh;
+
+      function init() {
+         initComparison();
+         initCapsule();
+         renderCapsule();
+      }
+
+      if (document.readyState === 'loading') {
+         document.addEventListener('DOMContentLoaded', init);
+      } else {
+         init();
+      }
+   })();
+</script>

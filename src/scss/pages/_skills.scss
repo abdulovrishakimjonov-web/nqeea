@@ -1,0 +1,108 @@
+@use '../config/mixins' as *;
+
+.skills {
+
+    &-section {
+        padding: 0 0 32px;
+        display: none;
+
+        &-main {
+            background: #FFFFFF;
+            border: 1px solid var(--gray-100, #F3F4F6);
+            box-shadow: 0px 1px 2px 0px #0A0D120D;
+            padding: 20px;
+            border-radius: 24px;
+
+            &-title {
+                margin-bottom: 16px;
+
+                h4 {
+                    color: #111827;
+                }
+            }
+
+
+            &-cards {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+
+                &-item {
+                    background: var(--gray-50, #F9FAFB);
+                    border: 1px solid var(--gray-100, #F3F4F6);
+                    box-shadow: 0px 1px 2px 0px #0A0D120D;
+                    padding: 16px;
+                    border-radius: 16px;
+
+                    &-subtitle {
+                        display: flex;
+                        align-items: center;
+                        gap: 10px;
+                        justify-content: space-between;
+                        margin-bottom: 12px;
+
+                        h5 {
+                            color: #111827;
+                        }
+
+                        p {
+                            padding: 5px 12px;
+                            background: #EFF6FF;
+                            border: 1px solid var(--blue-200, #BFDBFE);
+                            border-radius: 11px;                            @include font(#2563EB, 16px, 500);
+
+                        }
+                    }
+
+                    &-line {
+                        padding: 4px 12px;
+                        border-radius: 12px;
+                        border: 1px solid #E5E7EB;
+                        width: fit-content;
+                        margin-bottom: 17px;
+
+                        a {
+                            @include font(#4B5563, 16px, 500);
+                        }
+                    }
+
+                    &-link {
+                        display: flex;
+                        align-items: center;
+                        justify-content: space-between;
+                        gap: 10px;
+
+                        p {
+                            display: flex;
+                            align-items: center;
+                            gap: 4px;
+
+                            @include font(#000000, 16px, 500);
+
+                            i {
+                                font-size: 20px;
+                                color: #0891B2;
+                            }
+                        }
+
+                        a {
+                            display: flex;
+                            align-items: center;
+                            gap: 4px;
+
+                            @include font(#3B82F6, 18px, 400);
+
+                            i {
+                                font-size: 16px;
+                                color: #3B82F6;
+                            }
+                        }
+                    }
+                }
+            }
+
+        }
+    }
+
+    
+}

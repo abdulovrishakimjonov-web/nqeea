@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    @@include('components/layout/head.html')
+</head>
+
+<body>
+    @@include('components/layout/header.html')
+    @@include('components/layout/menu.html')
+    @@include('components/layout/breadcrumb.html')
+    <div class="layout">
+        <div class="container">
+            <div class="layout-content">
+                <div class="tab-navigation ms-0 mb-3" data-tab-system="1">
+                    <button class="tab-button" data-tab-system="1">
+                        Autumn Term
+                    </button>
+                    <button class="tab-button" data-tab-system="1">
+                        Spring Term
+                    </button>
+                    <button class="tab-button" data-tab-system="1">
+                        Summer Term
+                    </button>
+                </div>
+                <div class="tab-panels">
+                    <div class="tab-panel" data-tab-system="1">
+                        <div class="content-section">
+                            <div class="calendar">
+                                <div class="calendar-item">
+                                    <div class="dot"> </div>
+                                    <div class="calendar-item-content flex-column gap-2 p-3 flex-grow-1">
+                                        <p class="body1 blue2">
+                                            05 - 16 August 2024
+                                        </p>
+                                        <p class="body3">Applications for external transfer</p>
+                                    </div>
+                                </div>
+                                <div class="calendar-item">
+                                    <div class="dot"> </div>
+                                    <div class="calendar-item-content flex-column gap-2 p-3 flex-grow-1">
+                                        <p class="body1 blue2">
+                                            05 - 16 August 2024
+                                        </p>
+                                        <p class="body3">Applications for external transfer</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-panel" data-tab-system="1">
+                        <div class="content-section">
+                            <div class="calendar">
+
+                                <div class="calendar-item">
+                                    <div class="dot"> </div>
+                                    <div class="calendar-item-content flex-column gap-2 p-3 flex-grow-1">
+                                        <p class="body1 blue2">
+                                            24 - 23 August 2024
+                                        </p>
+                                        <p class="body3">Applications for external transfer</p>
+                                    </div>
+                                </div>
+                                <div class="calendar-item">
+                                    <div class="dot"> </div>
+                                    <div class="calendar-item-content flex-column gap-2 p-3 flex-grow-1">
+                                        <p class="body1 blue2">
+                                            32 - 13 August 2024
+                                        </p>
+                                        <p class="body3">Applications for internal transfer</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <div class="layout-sidebar">
+                @@include('components/layout/sidebar.html')
+            </div>
+
+        </div>
+    </div>
+
+
+    @@include('components/layout/footer.html')
+
+</body>
+
+</html>

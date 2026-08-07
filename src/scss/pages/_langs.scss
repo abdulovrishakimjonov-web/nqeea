@@ -1,0 +1,32 @@
+@use '../config/mixins' as *;
+
+.langs {
+
+    &-wrapper {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 16px;
+
+        @include devices(md) {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        @include devices(xs) {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        &-item {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            border: 1px solid var(--black7);
+            border-radius: 12px;
+            background: var(--white);
+
+            p {
+                padding: 10px;
+            }
+        }
+    }
+}

@@ -1,0 +1,258 @@
+@use '../config/mixins' as *;
+
+.faq {
+    &-item {
+        display: flex;
+        align-items: center;
+        flex-direction: column;
+        padding: 16px;
+        border-radius: 16px;
+        background-color: white;
+        border: 1px solid var(--gray200);
+        width: 100%;
+        cursor: pointer;
+        box-sizing: border-box;
+        transition: all 0.4s;
+
+
+        &:not(:last-child) {
+            margin-bottom: 12px;
+        }
+
+        &:hover {
+            opacity: 0.9;
+        }
+
+        .question {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            transition: all 0.4s ease;
+            text-align: start;
+            margin-bottom: 0;
+            padding-bottom: 0;
+            line-height: 28px;
+
+
+
+
+            i {
+                width: 40px;
+                height: 40px;
+                border-radius: 12px;
+                font-size: 24px;
+                color: #4B5563;
+                padding: 8px;
+                background: #F3F4F6;
+            }
+
+        }
+
+        hr {
+            margin: 0;
+            border-top: 0 solid var(--white);
+            transition: all 0.4s ease;
+            width: 0;
+            border: 0;
+        }
+
+        .answer {
+            color: #080E1B;
+            text-align: start;
+            transition: all 0.4s ease;
+            max-height: 0;
+            opacity: 0;
+            // overflow: hidden;
+            padding: 0;
+            margin: 0;
+            width: 100%;
+            counter-reset: item;
+            // display: flex;
+            // flex-direction: column;
+            gap: 18px;
+
+            p {
+                margin: 0;
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                font-size: 20px;
+                line-height: 1.6;
+
+                &::before {
+                    // counter-increment: item;
+                    // content: counter(item);
+                    flex-shrink: 0;
+                    width: 32px;
+                    height: 32px;
+                    border-radius: 50%;
+                    display: grid;
+                    place-items: center;
+                    font-size: 16px;
+                    font-weight: 500;
+                    line-height: 1;
+                }
+            }
+            // a{
+                
+            // }
+        }
+
+
+        &.active {
+            background-color: white;
+
+
+            &:hover {
+                opacity: .8;
+            }
+
+            hr {
+                width: 100%;
+                opacity: 0.2;
+                border-top: 1px solid var(--black);
+            }
+
+            .question {
+                color: var(--black);
+                margin-bottom: 16px;
+
+                i {
+                    &::before {
+                        transform: rotate(45deg);
+                    }
+                }
+            }
+
+            .answer {
+                color: var(--black);
+                opacity: 1;
+                // display: flex;
+                // flex-direction: column;
+                gap: 12px;
+            }
+        }
+    }
+}
+
+
+// .faq {
+
+//     &-item {
+//         display: flex;
+//         align-items: center;
+//         flex-direction: column;
+//         padding: 16px;
+//         border-radius: 16px;
+//         background-color: white;
+
+//         border: 1px solid var(--black7);
+//         width: 100%;
+//         cursor: pointer;
+//         box-sizing: border-box;
+//         transition: all 0.4s;
+
+
+//         &:not(:last-child) {
+//             margin-bottom: 12px;
+//         }
+
+//         &:hover {
+//             opacity: 0.9;
+//         }
+
+//         .question {
+//             display: flex;
+//             justify-content: space-between;
+//             align-items: center;
+//             gap: 12px;
+//             width: 100%;
+//             transition: all 0.4s ease;
+//             text-align: start;
+//             margin-bottom: 0;
+//             padding-bottom: 0;
+//             line-height: 28px;
+
+
+//             .toggle-btn,
+//             i {
+//                 transition: all 0.4s ease;
+//                 margin-bottom: auto;
+//                 flex: 0 0 auto;
+//                 display: flex;
+//                 justify-content: center;
+//                 align-items: center;
+//                 border-radius: 8px;
+//                 font-size: 28px;
+//                 color: var(--blue2);
+//                 opacity: 1;
+//                 padding: 4px;
+//                 background: var(--black7);
+
+//                 &::before {
+//                     transition: all 0.4s ease;
+//                     z-index: 0;
+//                 }
+//             }
+//         }
+
+//         hr {
+//             margin: 0;
+//             border-top: 0 solid var(--white);
+//             transition: all 0.4s ease;
+//             width: 0;
+//             border: 0;
+//         }
+
+//         .answer {
+//             color: #080E1B;
+//             text-align: start;
+//             transition: all 0.4s ease;
+//             max-height: 0;
+//             opacity: 0;
+//             overflow: hidden;
+//             padding: 0;
+//             margin: 0;
+//             width: 100%;
+//         }
+
+
+//         &.active {
+//             background-color: white;
+
+
+//             &:hover {
+//                 opacity: 1;
+//             }
+
+//             hr {
+//                 width: 100%;
+//                 opacity: 0.2;
+//                 border-top: 1px solid var(--black);
+//             }
+
+//             .question {
+//                 color: var(--black);
+//                 margin-bottom: 16px;
+
+
+//                 .toggle-btn,
+//                 i {
+//                     background: var(--red6);
+//                     color: var(--red1);
+
+//                     &::before {
+//                         transform: rotate(-45deg);
+//                     }
+//                 }
+//             }
+
+//             .answer {
+//                 color: var(--black);
+//                 opacity: 0.8;
+//             }
+//         }
+//     }
+// }
