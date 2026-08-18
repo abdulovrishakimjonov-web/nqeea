@@ -1,0 +1,136 @@
+.atlas {
+   padding: 50px 0;
+}
+
+.atlas-grid {
+   position: relative;
+   width: 100%;
+   background-color: #f8fafc;
+   padding: 8px;
+   box-sizing: border-box;
+   overflow: hidden;
+}
+
+.atlas-card {
+   position: relative;
+   box-sizing: border-box;
+   background-color: var(--card-color);
+   border-radius: 12px;
+   padding: 12px;
+   color: #ffffff;
+   display: flex;
+   flex-direction: column;
+   justify-content: space-between;
+   align-items: flex-start;
+   overflow: hidden;
+   transition: all .3s ease-in-out;
+   cursor: pointer;
+}
+
+.atlas-card:hover {
+   transform: scale(1.05);
+   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+   z-index: 10;
+}
+
+/* Header Layout */
+.atlas-card-head {
+   width: 100%;
+   display: flex;
+   align-items: flex-start;
+   gap: 8px;
+   z-index: 2;
+}
+
+/* Narrow cards (last 4 / smallest): stack icon above title */
+.atlas-card--narrow .atlas-card-head {
+   flex-direction: column;
+   align-items: flex-start;
+   gap: 6px;
+}
+
+/* Smallest cards: hide the icon entirely so the title has room */
+.atlas-card--no-icon .atlas-card-icon-wrapper {
+   display: none !important;
+}
+
+.atlas-card-icon-wrapper {
+   background: #ffffff2d;
+   border-radius: 8px;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   flex-shrink: 0;
+   color: var(--card-color);
+   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.atlas-card-icon {
+   width: 32px;
+   height: 32px;
+}
+
+/* Title typography specs */
+.atlas-card-title {
+   margin: 0;
+   font-weight: 500;
+   line-height: 1.3;
+   letter-spacing: 0;
+   color: #ffffff;
+   word-break: break-word;
+   overflow-wrap: anywhere;
+}
+
+/* Footer Layout */
+.atlas-card-footer {
+   width: 100%;
+   z-index: 2;
+   margin-top: auto;
+}
+
+.atlas-card-subtitle {
+   margin: 0;
+   color: #ffffff;
+   white-space: nowrap;
+   display: flex;
+   align-items: baseline;
+   gap: 6px;
+   line-height: 1.3;
+   letter-spacing: 0;
+   flex-wrap: wrap;
+}
+
+/* Value typography specs */
+.atlas-card-value {
+   font-weight: 600;
+   line-height: 1.3;
+   letter-spacing: 0;
+}
+
+/* Unit typography specs */
+.atlas-card-unit {
+   font-weight: 500;
+   line-height: 1.3;
+   letter-spacing: 0;
+   opacity: 0.95;
+}
+
+/* Watermark Layout using <i class="i-badge"></i> */
+.atlas-card-watermark {
+   position: absolute;
+   right: -5%;
+   bottom: -15%;
+   color: #ffffff;
+   opacity: 0.15;
+   z-index: 1;
+   pointer-events: none;
+   display: flex;
+   align-items: flex-end;
+   justify-content: flex-end;
+   line-height: 1;
+}
+
+.atlas-card-watermark i {
+   display: inline-block;
+   line-height: 1;
+}

@@ -1,86 +1,107 @@
-@use "../config/mixins" as *;
+@use '../config/mixins' as *;
 
 .pagination {
     display: flex;
+    flex-direction: row;
     justify-content: center;
     align-items: center;
-    gap: 8px;
-    padding-top: 50px;
-    flex-wrap: wrap;
+    gap: 6px;
     width: 100%;
+    padding: 32px 0 0;
+    max-width: 100%;
+    list-style: none;
+    margin: 0;
 
-    a {
-        width: 40px;
-        height: 40px;
-        border-radius: 12px;
-        border: 1px solid #E5E7EB;
-        background: #FFFFFF;
+    &-container {
+        width: 100%;
+    }
+
+    .page-item {
         display: flex;
-        justify-content: center;
-        align-items: center;
-        text-decoration: none;
-        transition: .3s ease;
 
-        @include font(#6B7280, 15px, 500);
 
-        i {
-            font-size: 16px;
-            color: #9CA3AF;
-            transition: .3s;
+        &.disabled {
+            display: none;
+
+            .page-link {
+                opacity: 0.5;
+                pointer-events: none;
+                cursor: default;
+            }
         }
 
-        &:hover {
-            border-color: #2563EB;
-            color: #2563EB;
-
-            i {
-                color: #2563EB;
+        &.active {
+            .page-link {
+                border: 1px solid #002266;
+                color: #002266;
+                font-weight: 600;
             }
         }
     }
 
-    &-item {
-
-        &.active {
-            background: #2563EB;
-            border-color: #2563EB;
-            color: #FFFFFF;
-            font-weight: 600;
-        }
-    }
-
-    .disabled,
-    a.disabled {
-        pointer-events: none;
-        opacity: .45;
-    }
-
-    .dots {
-        width: 40px;
-        height: 40px;
-        border: 1px solid #E5E7EB;
-        border-radius: 12px;
-        background: #FFFFFF;
+    .page-link {
         display: flex;
         justify-content: center;
         align-items: center;
+        min-width: 48px;
+        height: 48px;
+        padding: 0 12px;
+        background: #fff;
+        border-radius: 12px;
+        transition: all 0.2s ease;
+        border: 1px solid transparent;
+        backdrop-filter: blur(8px);
+        text-decoration: none;
+        cursor: pointer;
+        border: 1px solid var(--gray-200, #e5e7eb);
+        background-color: transparent;
+        @include font(#667085, 16px, 500);
 
-        @include font(#9CA3AF, 16px, 500);
-    }
-
-    @include devices(sm) {
-        gap: 6px;
-
-        a,
-        .dots {
-            width: 36px;
-            height: 36px;
-            border-radius: 10px;
-            font-size: 14px;
+        @include devices(sm) {
+            min-width: 40px;
+            height: 40px;
+            padding: 0 8px;
         }
 
-        a i {
-            font-size: 14px;
+        &:hover {
+            border: 1px solid #002266;
+            color: #002266;
+        }
+    }
+
+    // Backwards compatibility: bare <a> children (non-Laravel markup)
+    > a {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-width: 48px;
+        height: 48px;
+        padding: 0 12px;
+        background: #fff;
+        border-radius: 12px;
+        transition: all 0.2s ease;
+        border: 1px solid transparent;
+        backdrop-filter: blur(8px);
+        text-decoration: none;
+
+        @include font(#667085, 16px, 500);
+
+        i {
+            font-size: 20px;
+            color: #667085;
+        }
+
+        @include devices(sm) {
+            min-width: 40px;
+            height: 40px;
+        }
+
+        &:hover {
+            border: 1px solid #002266;
+        }
+
+        &.active {
+            border: 1px solid #002266;
         }
     }
 }

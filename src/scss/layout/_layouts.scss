@@ -1,12 +1,15 @@
 @use '../config/mixins' as *;
 
 .layout {
+    width: 100%;
+
     .container {
         display: flex;
         flex-flow: row wrap;
         padding: 16px 16px 0;
         margin-bottom: 100px;
         gap: 16px;
+        width: 100%;
 
         @include devices(md) {
             margin-bottom: 60px;

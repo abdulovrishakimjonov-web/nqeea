@@ -1,0 +1,348 @@
+<div class="atlas">
+   <div class="container">
+      <div class="section-top">
+         <p class="subtitle3">Malakalar atlasi</p>
+      </div>
+      <div class="atlas-grid" id="atlasTreechart"></div>
+   </div>
+
+   <template id="atlasCardTemplate">
+      <a href="#" class="atlas-card" style="--card-color: #3B82F6;">
+         <div class="atlas-card-head">
+            <div class="atlas-card-icon-wrapper">
+               <i class="i-calendar"></i>
+            </div>
+            <h3 class="atlas-card-title"></h3>
+         </div>
+
+         <div class="atlas-card-footer">
+            <p class="atlas-card-subtitle">
+               <span class="atlas-card-value"></span>
+               <span class="atlas-card-unit">ta mutaxassis</span>
+            </p>
+         </div>
+
+         <div class="atlas-card-watermark">
+            <i class="i-calendar"></i>
+         </div>
+      </a>
+   </template>
+
+   <style>
+      .atlas-card {
+         opacity: 0;
+         animation: atlasFadeIn 0.4s ease forwards;
+      }
+
+      @keyframes atlasFadeIn {
+         from {
+            opacity: 0;
+            transform: translateY(8px);
+         }
+
+         to {
+            opacity: 1;
+            transform: translateY(0);
+         }
+      }
+   </style>
+
+   <script>
+      (() => {
+         const grid = document.querySelector("#atlasTreechart");
+         const cardTemplate = document.querySelector("#atlasCardTemplate");
+
+         const data = [{
+            value: 3132000,
+            name: "Qishloq, o'rmon va baliq xo'jaligi",
+            color: '#2563EB'
+         },
+         {
+            value: 2661000,
+            name: "Boshqa turdagi xizmatlar ko'rsatish",
+            color: '#10B981'
+         },
+         {
+            value: 1699000,
+            name: "Ishlab chiqarish sanoati",
+            color: '#0284C7'
+         },
+         {
+            value: 1507000,
+            name: "Ulgurji va chakana savdo; motorli transport vositalari va mototsikllarni ta'mirlash",
+            color: '#65A30D'
+         },
+         {
+            value: 1450000,
+            name: "Qurilish",
+            color: '#16A34A'
+         },
+         {
+            value: 1367000,
+            name: "Ta'lim",
+            color: '#4F46E5'
+         },
+         {
+            value: 719000,
+            name: "Sog'liqni saqlash va ijtimoiy xizmatlar ko'rsatish",
+            color: '#3B82F6'
+         },
+         {
+            value: 637000,
+            name: "Davlat boshqaruvi va mudofaa; majburiy ijtimoiy ta'minot",
+            color: '#7C3AED'
+         },
+         {
+            value: 584000,
+            name: "Tashish va saqlash",
+            color: '#CA8A04'
+         },
+         {
+            value: 389000,
+            name: "Yashash va ovqatlanish bo'yicha xizmatlar",
+            color: '#D97706'
+         },
+         {
+            value: 152000,
+            name: "Professional, ilmiy va texnik faoliyat",
+            color: '#BE185D'
+         },
+         {
+            value: 114000,
+            name: "Boshqarish bo'yicha faoliyat va yordamchi xizmatlar ko'rsatish",
+            color: '#9333EA'
+         },
+         {
+            value: 108000,
+            name: "Axborot va aloqa",
+            color: '#EA580C'
+         },
+         {
+            value: 82000,
+            name: "Moliyaviy va sug'urta faoliyati",
+            color: '#DC2626'
+         },
+         {
+            value: 70000,
+            name: "Elektr, gaz, bug' bilan ta'minlash va havoni konditsiyalash",
+            color: '#0D9488'
+         },
+         {
+            value: 67000,
+            name: "Ko'chmas mulk bilan operatsiyalar",
+            color: '#E11D48'
+         },
+         {
+            value: 66000,
+            name: "Tog'-kon sanoati va ochiq konlarni ishlash",
+            color: '#1D4ED8'
+         },
+         {
+            value: 66000,
+            name: "San'at, ko'ngil ochish va dam olish",
+            color: '#06B6D4'
+         },
+         {
+            value: 52000,
+            name: "Suv bilan ta'minlash; kanalizatsiya tizimi, chiqindilarni yig'ish va utilizatsiya qilish",
+            color: '#059669'
+         }
+         ];
+
+         const gridSpans = [{
+            col: "1 / span 8",
+            row: "1 / span 5"
+         }, // 40 area (3.13M)
+         {
+            col: "1 / span 8",
+            row: "6 / span 4"
+         }, // 32 area (2.66M)
+         {
+            col: "9 / span 5",
+            row: "1 / span 6"
+         }, // 30 area (1.70M)
+         {
+            col: "14 / span 5",
+            row: "1 / span 3"
+         }, // 15 area (1.51M)
+         {
+            col: "14 / span 5",
+            row: "4 / span 3"
+         }, // 15 area (1.45M)
+         {
+            col: "19 / span 6",
+            row: "1 / span 3"
+         }, // 18 area (1.37M)
+         {
+            col: "19 / span 6",
+            row: "4 / span 3"
+         }, // 18 area (719k)
+         {
+            col: "1 / span 4",
+            row: "10 / span 3"
+         }, // 16 area (637k) — moved from row 7
+         {
+            col: "5 / span 4",
+            row: "10 / span 3"
+         }, // 16 area (584k)
+         {
+            col: "9 / span 4",
+            row: "10 / span 3"
+         }, // 16 area (389k)
+         {
+            col: "13 / span 4",
+            row: "10 / span 3"
+         }, // 16 area (152k)
+         {
+            col: "9 / span 5",
+            row: "7 / span 3"
+         }, // 15 area  (114k)
+         {
+            col: "14 / span 4",
+            row: "7 / span 3"
+         }, // 12 area  (108k)
+         {
+            col: "18 / span 4",
+            row: "7 / span 3"
+         }, // 12 area  (82k)
+         {
+            col: "22 / span 3",
+            row: "7 / span 3"
+         }, // 9 area   (70k)
+         {
+            col: "17 / span 2",
+            row: "10 / span 3"
+         }, // 6 area   (67k)
+         {
+            col: "19 / span 2",
+            row: "10 / span 3"
+         }, // 6 area   (66k)
+         {
+            col: "21 / span 2",
+            row: "10 / span 3"
+         }, // 6 area   (66k)
+         {
+            col: "23 / span 2",
+            row: "10 / span 3"
+         } // 6 area   (52k)
+         ];
+
+         function formatValue(num) {
+            if (num >= 1000000) {
+               const mln = num / 1000000;
+               const rounded = Math.round(mln * 10) / 10;
+               const str = Number.isInteger(rounded) ? rounded.toString() : rounded.toFixed(1);
+               return `${str} mln`;
+            }
+            if (num >= 1000) {
+               return `${Math.round(num / 1000)} ming`;
+            }
+            return num.toString();
+         }
+
+         function autoScaleCardContent(card) {
+            const w = card.clientWidth;
+            const h = card.clientHeight;
+
+            if (w === 0 || h === 0) return;
+
+            const iconWrap = card.querySelector('.atlas-card-icon-wrapper');
+            const iconBadge = iconWrap.querySelector('i');
+            const bgBadge = card.querySelector('.atlas-card-watermark i');
+            const title = card.querySelector('.atlas-card-title');
+            const val = card.querySelector('.atlas-card-value');
+            const unit = card.querySelector('.atlas-card-unit');
+
+            const boxRatio = Math.sqrt(w * h);
+
+            const titleSize = Math.max(10, Math.min(22, boxRatio * 0.075));
+            const valSize = Math.max(12, Math.min(26, boxRatio * 0.088));
+            const unitSize = Math.max(7, Math.min(20, boxRatio * 0.060));
+            const badgeSize = Math.max(12, Math.min(24, boxRatio * 0.09));
+            const wrapDim = Math.max(22, Math.min(44, boxRatio * 0.16));
+            const bgIconSize = Math.max(50, Math.min(160, boxRatio * 0.55));
+            const padding = Math.max(6, Math.min(16, boxRatio * 0.05));
+
+            card.style.padding = `${padding}px`;
+
+            iconWrap.style.width = `${wrapDim}px`;
+            iconWrap.style.height = `${wrapDim}px`;
+            iconWrap.style.minWidth = `${wrapDim}px`;
+            iconBadge.style.fontSize = `${badgeSize}px`;
+
+            if (bgBadge) {
+               bgBadge.style.fontSize = `${bgIconSize}px`;
+            }
+
+            title.style.fontSize = `${titleSize}px`;
+            val.style.fontSize = `${valSize}px`;
+            unit.style.fontSize = `${unitSize}px`;
+
+            if (w < 110 || h < 75) {
+               unit.style.display = 'none';
+            } else {
+               unit.style.display = 'inline';
+            }
+
+            if (w < 80 || h < 55) {
+               iconWrap.style.display = 'none';
+            } else {
+               iconWrap.style.display = 'flex';
+            }
+         }
+
+         function render() {
+            grid.innerHTML = '';
+            const sortedData = [...data].sort((a, b) => b.value - a.value);
+
+            sortedData.forEach((item, index) => {
+               const clone = cardTemplate.content.cloneNode(true);
+               const card = clone.querySelector(".atlas-card");
+
+               const color = item.color;
+
+               const span = gridSpans[index] || {
+                  col: "auto",
+                  row: "auto"
+               };
+               card.style.gridColumn = span.col;
+               card.style.gridRow = span.row;
+               card.style.setProperty('--card-color', color);
+               card.style.animationDelay = `${index * 30}ms`;
+
+               // Mark the last 4 (smallest, narrow span-2) cards so their
+               // inner layout can switch to a vertical column arrangement.
+               if (index >= sortedData.length - 4) {
+                  card.classList.add('atlas-card--narrow');
+               }
+
+               card.setAttribute('title', `${item.name}: ${formatValue(item.value)} ta mutaxassis`);
+
+               const title = clone.querySelector(".atlas-card-title");
+               const value = clone.querySelector(".atlas-card-value");
+
+               title.textContent = item.name;
+               value.textContent = formatValue(item.value);
+
+               grid.appendChild(clone);
+            });
+
+            requestAnimationFrame(() => {
+               document.querySelectorAll('.atlas-card').forEach(autoScaleCardContent);
+            });
+         }
+
+         render();
+
+         const resizeObserver = new ResizeObserver(entries => {
+            for (let entry of entries) {
+               autoScaleCardContent(entry.target);
+            }
+         });
+
+         setTimeout(() => {
+            document.querySelectorAll('.atlas-card').forEach(card => resizeObserver.observe(card));
+         }, 50);
+      })();
+   </script>
+</div>

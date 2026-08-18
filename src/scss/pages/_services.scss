@@ -3,7 +3,11 @@
 .services {
 
     &-section {
-        padding: 0 0 16px;
+        padding: 30px 0;
+
+        @include devices(sm) {
+            padding: 20px 0;
+        }
 
         &-item {
             background: #FFFFFF;
@@ -13,39 +17,83 @@
             background-size: cover;
             border-radius: 24px;
 
+            @include devices(sm) {
+                padding: 16px;
+                border-radius: 16px;
+            }
+
             &-title {
                 margin-bottom: 16px;
 
                 h3 {
                     color: #FFFFFF;
+
+                    @include devices(md) {
+                        font-size: 20px;
+                    }
+
+                    @include devices(sm) {
+                        font-size: 18px;
+                    }
                 }
             }
-
 
             &-wrapper {
                 display: grid;
                 grid-template-columns: repeat(4, 1fr);
                 gap: 16px;
 
+                @include devices(lg) {
+                    grid-template-columns: repeat(3, 1fr);
+                }
+
+                @include devices(md) {
+                    grid-template-columns: repeat(2, 1fr);
+                    gap: 12px;
+                }
+
+                @include devices(sm) {
+                    grid-template-columns: repeat(1, 1fr);
+                }
+
                 &-card {
-                    background: #FFFFFF26;
-                    border: 1px solid #FFFFFF26;
-                    backdrop-filter: blur(10px);
+                    position: relative;
+                    overflow: hidden;
+                    display: flex;
+                    flex-direction: column;
+                    justify-content: space-between;
+                    align-items: stretch;
+                    background: rgba(255, 255, 255, 0.15);
                     border-radius: 16px;
                     padding: 16px;
+
+                    @include devices(sm) {
+                        padding: 12px;
+                        border-radius: 12px;
+                    }
 
                     &-link {
                         display: flex;
                         align-items: center;
                         gap: 10px;
+                        flex-direction: row;
                         justify-content: space-between;
                         margin-bottom: 16px;
+
+                        @include devices(sm) {
+                            margin-bottom: 12px;
+                        }
 
                         &-image {
                             img {
                                 width: 38px;
                                 height: 38px;
                                 object-fit: contain;
+
+                                @include devices(sm) {
+                                    width: 32px;
+                                    height: 32px;
+                                }
                             }
                         }
 
@@ -56,13 +104,24 @@
                             height: 42px;
                             border-radius: 52px;
                             padding: 10px;
+
                             display: flex;
                             align-items: center;
                             justify-content: center;
 
+                            @include devices(sm) {
+                                width: 36px;
+                                height: 36px;
+                                padding: 8px;
+                            }
+
                             i {
                                 font-size: 24px;
                                 color: #FFFFFF;
+
+                                @include devices(sm) {
+                                    font-size: 20px;
+                                }
                             }
                         }
                     }
@@ -74,14 +133,23 @@
 
                         h5 {
                             color: #FFFFFF;
+
+                            @include devices(md) {
+                                font-size: 16px;
+                            }
                         }
 
                         p {
                             @include font(#FFFFFFCC, 16px, 400);
+
+                            @include devices(md) {
+                                font-size: 14px;
+                            }
                         }
                     }
                 }
             }
+
         }
     }
 }

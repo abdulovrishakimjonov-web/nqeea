@@ -207,7 +207,6 @@
         }
 
         #chart {
-            width: 450px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -255,8 +254,8 @@
             width: 100%;
             padding: 12px 14px;
             border-radius: 16px;
-            background: var(--blue-50, #EFF6FF);
-            border: 1px solid var(--blue-100, #DBEAFE);
+            background: var(--blue50, #EFF6FF);
+            border: 1px solid var(--blue100, #DBEAFE);
             display: grid;
             grid-template-columns: 3fr 2.5fr 2fr;
             margin-bottom: 10px;

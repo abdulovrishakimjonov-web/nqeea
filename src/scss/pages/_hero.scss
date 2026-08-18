@@ -2,45 +2,16 @@
 
 .hero {
     position: relative;
-    // min-height: 100svh;
-    // overflow: hidden;
     margin-bottom: 32px;
     max-height: 600px;
 
-    // &::before {
-    //     content: '';
-    //     position: absolute;
-    //     bottom: 0;
-    //     left: 0;
-    //     width: 260px;
-    //     height: 350px;
-    //     max-width: 40vw;
-    //     max-height: 40vh;
-    //     background: url("../images/hero-pattern.svg");
-    //     background-size: contain;
-    //     background-repeat: no-repeat;
-    //     transform: rotate(180deg);
-    //     opacity: 0.5;
+    @include devices(lg) {
+        max-height: none; 
+    }
 
-    // }
-
-    // &::after {
-    //     content: '';
-    //     position: absolute;
-    //     top: 0;
-    //     right: 0;
-    //     width: 260px;
-    //     height: 350px;
-    //     max-width: 40vw;
-    //     max-height: 40vh;
-    //     background: url("../images/hero-pattern.svg");
-    //     background-size: contain;
-    //     background-repeat: no-repeat;
-    //     background-position: right;
-    //     opacity: 0.5;
-
-
-    // }
+    @include devices(sm) {
+        margin-bottom: 24px;
+    }
 
     .container {
         display: flex;
@@ -48,7 +19,6 @@
         flex-direction: column;
         align-items: center;
         text-align: center;
-        // min-height: 100svh;
         padding-top: 32px;
         padding-bottom: 64px;
         gap: 40px;
@@ -57,16 +27,17 @@
 
         .placeholder {
             min-height: var(--height-header);
-        }
+
+            @include devices(md) {
+                display: none;
+            }
+        } 
 
         @include devices(md) {
             padding: 20px;
             padding-top: calc(var(--height-header) + 32px);
-
             gap: 24px;
-
         }
-
     }
 
     &-overlay {
@@ -80,7 +51,6 @@
             inset: 0;
             z-index: -2;
             background: #404c5718;
-
         }
 
         &-video,
@@ -125,30 +95,6 @@
             h1 {
                 color: #FFFFFF;
                 text-align: center;
-                // color: #ffffff43;
-
-                // span {
-                //     display: inline-block;
-                //     color: #FFFFFF;
-                //     opacity: .08;
-                //     transform: translateY(-14px);
-                //     filter: blur(6px);
-                //     animation: letter .7s cubic-bezier(.22, 1, .36, 1) forwards;
-                // }
-
-                // @keyframes letter {
-                //     from {
-                //         opacity: .08;
-                //         transform: translateY(-14px);
-                //         filter: blur(6px);
-                //     }
-
-                //     to {
-                //         opacity: 1;
-                //         transform: translateY(0);
-                //         filter: blur(0);
-                //     }
-                // }
 
                 span {
                     background: linear-gradient(90deg, #00E5FF 0%, #1FD8FC 18%, #38BDF8 36%, #CFFAFE 50%, #38BDF8 64%, #1FD8FC 82%, #00E5FF 100%);
@@ -156,10 +102,8 @@
                     background-position: 120% 0;
                     background-clip: text;
                     -webkit-background-clip: text;
-
                     color: transparent;
                     -webkit-text-fill-color: transparent;
-
                     animation: shimmer 3s linear infinite;
                 }
 
@@ -172,22 +116,20 @@
                         background-position: -20% 0;
                     }
                 }
-            }
 
-            @keyframes slideUp {
-                0% {
-                    transform: rotateY(-90deg);
-                }
-
-                100% {
-                    transform: rotate(0);
+                @include devices(sm) {
+                    font-size: 24px;
                 }
             }
 
             p {
                 color: white;
-
                 max-width: 900px;
+
+                @include devices(md) {
+                    font-size: 14px; 
+                    line-height: 1.4;
+                }
             }
 
             .badge {
@@ -200,8 +142,11 @@
                     width: 24px;
                     height: 24px;
                 }
-            }
 
+                @include devices(md) {
+                    font-size: 14px;
+                }
+            }
         }
 
         &-form {
@@ -212,6 +157,12 @@
             max-width: 65vw;
             position: relative;
             z-index: 5;
+            background: transparent;
+
+            @include devices(lg) {
+                min-width: 100%;
+                max-width: 100%;
+            }
 
             &-top {
                 position: relative;
@@ -243,7 +194,8 @@
                 justify-content: center;
                 color: white;
 
-                a {
+                select {
+                    max-width: 260px;
                     background: #FFFFFF1A;
                     border: 1px solid #FFFFFF26;
                     box-shadow:
@@ -251,212 +203,48 @@
                         inset 1.5px 1.5px 0 rgba(255, 255, 255, 0),
                         inset 0 0 12px rgba(255, 255, 255, 0),
                         0 8px 32px rgba(0, 0, 0, 0.2);
-                }
-            }
+                    color: white;
 
-            /* --- Qo'shimcha Dropdown va Modal stillari --- */
-
-            .dropdown-wrapper {
-                position: relative;
-                display: inline-block;
-                position: relative;
-                z-index: 10;
-            }
-
-            /* Dropdown menyu (1-rasmdagi dizayn) */
-            .custom-dropdown-menu {
-                display: none;
-                position: absolute;
-                top: calc(100% + 8px);
-                left: 0;
-                width: 240px;
-                max-height: 280px;
-                overflow-y: auto;
-                background: #ffffff;
-                border-radius: 12px;
-                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
-                z-index: 1000;
-                padding: 8px 0;
-
-                &.show {
-                    display: block;
-                }
-
-                ul {
-                    list-style: none;
-                    margin: 0;
-                    padding: 0;
-
-                    li {
-                        display: flex;
-                        align-items: center;
-                        padding: 10px 16px;
-                        color: #333333;
-                        font-size: 15px;
-                        cursor: pointer;
-                        transition: background 0.2s ease;
-
-                        &:hover {
-                            background-color: #f4f7fe;
-                            color: #2563eb;
-                        }
-
-                        .badge {
-                            display: flex;
-                            align-items: center;
-                            justify-content: center;
-                            width: 26px;
-                            height: 26px;
-                            background-color: #3b82f6;
-                            color: white;
-                            border-radius: 50%;
-                            font-size: 13px;
-                            font-weight: bold;
-                            margin-right: 12px;
-                        }
-                    }
-                }
-            }
-
-            /* Modalka stili (2-rasmdagi "Kengaytirilgan qidiruv") */
-            .modal-overlay {
-                display: none;
-                position: fixed;
-                inset: 0;
-                background: rgba(0, 0, 0, 0.5);
-                z-index: 9999;
-                align-items: center;
-                justify-content: center;
-
-                &.open {
-                    display: flex;
-                }
-            }
-
-            .modal-content {
-                background: #ffffff;
-                border-radius: 16px;
-                width: 90%;
-                max-width: 1000px;
-                padding: 24px;
-                color: #333;
-                box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
-
-                .modal-header {
-                    display: flex;
-                    justify-content: space-between;
-                    align-items: center;
-                    margin-bottom: 20px;
-
-                    h3 {
-                        margin: 0;
-                        font-size: 18px;
-                        font-weight: 700;
+                    option {
+                        color: black;
                     }
 
-                    .close-modal {
-                        font-size: 24px;
-                        cursor: pointer;
-                        color: #888;
+                    @include devices(md) {
+                        font-size: 14px;
                     }
-                }
-            }
 
-            .adv-search-form {
-                .form-row {
-                    display: grid;
-                    grid-template-columns: repeat(4, 1fr);
-                    gap: 15px;
-                    margin-bottom: 15px;
-
-                    @media (max-width: 768px) {
-                        grid-template-columns: 1fr;
+                    @include devices(sm) {
+                        max-width: 100%;
+                        width: 100%;
                     }
                 }
 
-                .form-group {
-                    display: flex;
+                a {
+                    background: #FFFFFF1A;
+                    border: 1px solid #FFFFFF26;
+                    border-radius: 99px;
+                    box-shadow:
+                        inset 0 0 0 1px rgba(255, 255, 255, 0),
+                        inset 1.5px 1.5px 0 rgba(255, 255, 255, 0),
+                        inset 0 0 12px rgba(255, 255, 255, 0),
+                        0 8px 32px rgba(0, 0, 0, 0.2);
+
+                    @include devices(md) {
+                        font-size: 14px;
+                    }
+                }
+
+                @include devices(md) {
+                    flex-wrap: wrap;
+                }
+
+                @include devices(sm) {
                     flex-direction: column;
-
-                    label {
-                        font-size: 12px;
-                        font-weight: 600;
-                        margin-bottom: 6px;
-                        color: #444;
-                    }
-
-                    input,
-                    select {
-                        padding: 10px 12px;
-                        border: 1px solid #e2e8f0;
-                        border-radius: 8px;
-                        font-size: 13px;
-                        outline: none;
-
-                        &:focus {
-                            border-color: #2563eb;
-                        }
-                    }
-                }
-
-                .checkbox-grid {
-                    display: grid;
-                    grid-template-columns: repeat(5, 1fr);
-                    gap: 10px;
-                    margin: 20px 0;
-
-                    .checkbox-card {
-                        border: 1px solid #e2e8f0;
-                        border-radius: 8px;
-                        padding: 12px;
-                        text-align: center;
-                        font-size: 12px;
-                        cursor: pointer;
-                        display: flex;
-                        align-items: center;
-                        justify-content: center;
-
-                        input {
-                            display: none;
-                        }
-
-                        &.active {
-                            border-color: #2563eb;
-                            background-color: #eff6ff;
-                            color: #2563eb;
-                            font-weight: 600;
-                        }
-                    }
-                }
-
-                .modal-footer {
-                    display: flex;
-                    justify-content: flex-end;
-                    gap: 12px;
-
-                    .btn-clear {
-                        background: #fff;
-                        border: 1px solid #e2e8f0;
-                        padding: 10px 24px;
-                        border-radius: 8px;
-                        cursor: pointer;
-                        font-weight: 600;
-                    }
-
-                    .btn-search {
-                        background: #2563eb;
-                        color: white;
-                        border: none;
-                        padding: 10px 24px;
-                        border-radius: 8px;
-                        cursor: pointer;
-                        font-weight: 600;
-                    }
+                    width: 100%;
                 }
             }
         }
     }
-
 
     &-stats {
         background: var(--bluegradient);
@@ -473,7 +261,6 @@
         @include devices(sm) {
             grid-template-columns: repeat(1, 1fr);
         }
-
 
         &-item {
             color: white;
@@ -495,6 +282,9 @@
                 height: 100%;
                 background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.5) 50%, rgba(255, 255, 255, 0) 100%);
 
+                @include devices(sm) {
+                    display: none;
+                }
             }
 
             &:hover {
@@ -507,14 +297,6 @@
                 }
             }
 
-            @include devices(md) {
-                padding: 16px;
-            }
-
-            @include devices(sm) {
-                padding: 12px;
-            }
-
             &::after {
                 content: '';
                 position: absolute;
@@ -522,6 +304,15 @@
                 background: url("@/images/hero-stats-pattern.svg");
                 width: 100%;
                 height: 100%;
+            }
+
+            @include devices(md) {
+                padding: 16px;
+                font-size: 14px;
+            }
+
+            @include devices(sm) {
+                padding: 12px;
             }
 
             &-img {
@@ -532,7 +323,6 @@
                 padding: 10px;
                 background: linear-gradient(180deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0) 100%);
                 border-radius: 8px;
-
                 border: 1px solid rgba(255, 255, 255, 0.1);
 
                 @include devices(md) {
@@ -544,7 +334,6 @@
                     width: 28px;
                     height: 28px;
                 }
-
 
                 img {
                     width: 100%;

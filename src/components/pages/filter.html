@@ -1,7 +1,7 @@
 <form class="filter" action="#" id="filterForm">
     <input type="hidden" name="scroll" id="filterScroll" value="0">
     <div class="filter-groups" id="filterGroups">
-        <div class="filter-group-title body2">NFQ darajasi</div>
+        <div class="filter-group-title body2">NQF darajasi</div>
         <div class="filter-range">
             <input type="hidden" name="range-1">
             <input type="hidden" name="range-2">
@@ -282,7 +282,7 @@
             setupSearchInput();
         }
 
-        // Dual-handle range slider for NFQ darajasi
+        // Dual-handle range slider for NQF darajasi
         // Uses Pointer Events for smooth 60fps dragging, touch-friendly.
         (function setupRangeSlider() {
             var rangeWrap = container.querySelector('.filter-range');
@@ -298,7 +298,7 @@
             if (!handle1 || !handle2 || !track || !active) return;
 
             var MIN = 1;
-            var MAX = 8; // NFQ levels 1..8
+            var MAX = 8; // NQF levels 1..8
             var STEP = 1;
             // Retrieve initial range values from URL (?range=min,max),
             // falling back to defaults (1 and 5) when not present or invalid.

@@ -24,5 +24,17 @@
 
     .modal-body {
         padding-top: 16px;
+        background: white;
+        border-radius: 16px;
+        overflow: hidden;
+
+        .text {
+
+            margin-bottom: 16px;
+        }
+
+        .button {
+            @extend .button-blue !optional;
+        }
     }
 }

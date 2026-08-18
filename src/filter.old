@@ -1,0 +1,656 @@
+<div class="layout-sidebar">
+    <form class="filter" action="#" id="filterForm">
+        <input type="hidden" name="scroll" id="filterScroll" value="0">
+        <div class="filter-groups" id="filterGroups">
+            <div class="filter-group-title body2">NQF darajasi</div>
+            <div class="filter-range">
+                <input type="hidden" name="range-1">
+                <input type="hidden" name="range-2">
+                <div class="range-1">
+                </div>
+                <div class="range-2">
+                </div>
+                <div class="range-background">
+                    <div class="range-active">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="filter-actions">
+            <button class="red600" type="button" id="filterReset">Filterni tozalash</button>
+        </div>
+    </form>
+
+    <script>
+        // Image fallback with memoization: once a kasb_<code>.jpg is known to
+        // 404, skip the network request for every other card with the same
+        // missing URL and jump straight to the fallback. Also caches which
+        // fallbacks have already loaded so the browser cache is reused.
+        window.__missingKasb = new Set();
+        window.__loadedFallback = {};   // url -> true (loaded ok)
+
+        window.tryImgFallback = function (img) {
+            var raw = img.getAttribute('data-fallbacks');
+            var list = raw ? JSON.parse(raw) : [];
+            // Skip URLs already known to be missing.
+            while (list.length && window.__missingKasb.has(list[0])) {
+                list.shift();
+            }
+            if (!list.length) { img.onerror = null; return; }
+            img.onerror = null;
+            var next = list.shift();
+            img.setAttribute('data-fallbacks', JSON.stringify(list));
+            img.onerror = function () {
+                window.__missingKasb.add(next);
+                window.tryImgFallback(img);
+            };
+            img.src = next;
+        };
+
+        (function () {
+            var filterData = [
+                {
+                    title: "Ta'lim dasturlari",
+                    name: "category",
+                    items: [
+                            @foreach($fields as $field)
+                        {
+                            key: "{{ $field->id}}",
+                            label: "{{ _lang($field->title) }}",
+                            count: {{ $field->qualifications_count }}
+                        },
+                        @endforeach
+
+                    ]
+                }
+                // {
+                //     title: "ISCED-F",
+                //     name: "isced",
+                //     items: [
+                //             @foreach($codes as $code)
+                //         {
+                //             key: "{{ $code->id}}",
+                //             label: "{{ _lang($code->title) }}",
+                //             count: {{ $code->qualifications_count }}
+                //         },
+                //         @endforeach
+
+                //     ]
+                // },
+
+            ];
+
+            var container = document.getElementById('filterGroups');
+            if (!container) return;
+
+            // Parse URL params first so we know which items are selected
+            // before rendering — selected items get sorted to the top.
+            var params = new URLSearchParams(window.location.search);
+            var selectedKeys = {};
+            filterData.forEach(function (group) {
+                var raw = params.get(group.name);
+                if (!raw) {
+                    selectedKeys[group.name] = {};
+                    return;
+                }
+                var map = {};
+                raw.split(',').forEach(function (k) {
+                    map[k.trim()] = true;
+                });
+                selectedKeys[group.name] = map;
+            });
+
+            // Sort each group's items: selected first, then alphabetically by label.
+            filterData.forEach(function (group) {
+                var sel = selectedKeys[group.name] || {};
+                group.items.sort(function (a, b) {
+                    var aSel = sel[a.key] ? 0 : 1;
+                    var bSel = sel[b.key] ? 0 : 1;
+                    if (aSel !== bSel) return aSel - bSel;
+                    return a.label.localeCompare(b.label, 'uz');
+                });
+            });
+
+            filterData.forEach(function (group) {
+                var groupEl = document.createElement('div');
+                groupEl.className = 'filter-group';
+
+                var titleEl = document.createElement('div');
+                titleEl.className = 'filter-group-title body2';
+                titleEl.textContent = group.title;
+                groupEl.appendChild(titleEl);
+
+                var listEl = document.createElement('div');
+                listEl.className = 'filter-group-list';
+
+                group.items.forEach(function (item, idx) {
+                    var id = group.name + '_' + idx;
+
+                    var row = document.createElement('label');
+                    row.className = 'filter-item';
+                    row.setAttribute('for', id);
+
+                    var checkbox = document.createElement('input');
+                    checkbox.type = 'checkbox';
+                    checkbox.name = group.name + '[]';
+                    checkbox.value = item.key;
+                    checkbox.id = id;
+                    if (selectedKeys[group.name] && selectedKeys[group.name][item.key]) {
+                        checkbox.checked = true;
+                    }
+                    row.appendChild(checkbox);
+
+                    var box = document.createElement('span');
+                    box.className = 'filter-checkbox';
+                    row.appendChild(box);
+
+                    var labelText = document.createElement('span');
+                    labelText.className = 'filter-item-label';
+                    labelText.textContent = item.label;
+                    row.appendChild(labelText);
+
+                    var count = document.createElement('span');
+                    count.className = 'filter-item-count';
+                    count.textContent = item.count;
+                    row.appendChild(count);
+
+                    listEl.appendChild(row);
+                });
+
+                groupEl.appendChild(listEl);
+                container.appendChild(groupEl);
+            });
+
+            // Auto-check boxes based on URL query params.
+            // URL format: ?<groupName>=key1,key2,key3 (comma-separated keys).
+            // e.g. ?category=education,arts&status=published
+            var checkboxGroups = {};
+            container.querySelectorAll('input[type="checkbox"]').forEach(function (cb) {
+                // cb.name is like "category[]" — strip the trailing "[]" to get
+                // the group name used as the URL key.
+                var groupName = cb.name.replace(/\[\]$/, '');
+                if (!checkboxGroups[groupName]) checkboxGroups[groupName] = [];
+                checkboxGroups[groupName].push(cb);
+            });
+            Object.keys(checkboxGroups).forEach(function (groupName) {
+                var raw = params.get(groupName);
+                if (!raw) return;
+                var keys = raw.split(',').map(function (k) {
+                    return k.trim();
+                }).filter(Boolean);
+                checkboxGroups[groupName].forEach(function (cb) {
+                    if (keys.indexOf(cb.value) !== -1) cb.checked = true;
+                });
+            });
+
+            // Restore scroll position from ?scroll=
+            var scrollY = parseInt(params.get('scroll'), 10);
+            if (!isNaN(scrollY) && scrollY > 0) {
+                window.scrollTo({top: scrollY, left: 0, behavior: 'instant'});
+            }
+
+            var form = document.getElementById('filterForm');
+            var scrollField = document.getElementById('filterScroll');
+            var searchInput = null;
+
+            // Build the filter URL from the current filter state.
+            // URL structure:
+            //   range=<min>,<max>              (e.g. range=1,5)
+            //   <groupName>=<key>,<key>,...   (e.g. category=education,arts)
+            //   q=<search query>               (if a search input is present)
+            //   scroll=<scrollY>               (for scroll restoration)
+            function buildFilterUrl() {
+                var queryParts = [];
+
+                // Range slider: range=min,max
+                var r1 = container.querySelector('input[name="range-1"]');
+                var r2 = container.querySelector('input[name="range-2"]');
+                if (r1 && r2) {
+                    queryParts.push('range=' + encodeURIComponent(r1.value) + ',' + encodeURIComponent(r2.value));
+                }
+
+                // Checkboxes: one param per group, comma-separated keys.
+                // e.g. category=education,arts&status=published
+                var groupValues = {};
+                container.querySelectorAll('input[type="checkbox"]:checked').forEach(function (cb) {
+                    var groupName = cb.name.replace(/\[\]$/, '');
+                    if (!groupValues[groupName]) groupValues[groupName] = [];
+                    groupValues[groupName].push(cb.value);
+                });
+                Object.keys(groupValues).forEach(function (groupName) {
+                    queryParts.push(
+                        encodeURIComponent(groupName) + '=' +
+                        groupValues[groupName].map(encodeURIComponent).join(',')
+                    );
+                });
+
+                // Search query: q=term
+                if (searchInput && searchInput.value.trim()) {
+                    queryParts.push('q=' + encodeURIComponent(searchInput.value.trim()));
+                }
+
+                // Sort: sort=value
+                var sortSelect = document.getElementById('sort');
+                if (sortSelect && sortSelect.value) {
+                    queryParts.push('sort=' + encodeURIComponent(sortSelect.value));
+                }
+
+                // Scroll position: scroll=Y
+                if (scrollField) {
+                    queryParts.push('scroll=' + encodeURIComponent(window.scrollY || window.pageYOffset || 0));
+                }
+
+                return queryParts.length ? '?' + queryParts.join('&') : window.location.pathname;
+            }
+
+            // Submit the filter form (server-side filtering).
+            // Rebuilds the URL from the current filter state and navigates to it
+            // so the server can return the filtered results.
+            function saveScrollAndSubmit() {
+                window.location.href = buildFilterUrl();
+            }
+
+            // Debounced autosubmit — same pattern as the search input.
+            // Used by checkboxes (on change) and the range slider (on drag end)
+            // so the filter form submits automatically without a submit button.
+            // `delay` controls the debounce latency per caller:
+            //   - checkboxes: 100ms
+            //   - range slider: 1000ms (1s)
+            //   - search input: 1000ms (handled in setupSearchInput)
+            var autosubmitTimer;
+
+            function autosubmit(delay) {
+                clearTimeout(autosubmitTimer);
+                autosubmitTimer = setTimeout(function () {
+                    saveScrollAndSubmit();
+                }, typeof delay === 'number' ? delay : 100);
+            }
+
+            // Auto-submit the filter form whenever a checkbox changes,
+            // mirroring the search input's debounced autosubmit behavior.
+            if (form) {
+                form.addEventListener('change', function (e) {
+                    // Only react to checkbox changes inside the filter form.
+                    if (e.target && e.target.type === 'checkbox') {
+                        autosubmit();
+                    }
+                });
+            }
+
+            // Auto-submit the filter form when the sort select changes.
+            // The select lives in a separate form (.filter-search) rendered
+            // after this script, so wait for DOM ready before binding.
+            function setupSortSelect() {
+                var sortSelect = document.getElementById('sort');
+                if (!sortSelect) return;
+
+                // Restore selected sort from ?sort=
+                var sortParam = params.get('sort');
+                if (sortParam) sortSelect.value = sortParam;
+
+                sortSelect.addEventListener('change', function () {
+                    autosubmit();
+                });
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', setupSortSelect);
+            } else {
+                setupSortSelect();
+            }
+
+            // Clear filter button: uncheck all checkboxes, clear search input,
+            // then submit the form so the server returns the unfiltered list.
+            var resetBtn = document.getElementById('filterReset');
+            if (resetBtn) {
+                resetBtn.addEventListener('click', function () {
+                    var boxes = container.querySelectorAll('input[type="checkbox"]');
+                    for (var i = 0; i < boxes.length; i++) {
+                        boxes[i].checked = false;
+                    }
+                    if (searchInput) searchInput.value = '';
+                    if (scrollField) scrollField.value = 0;
+                    if (form) form.submit();
+                });
+            }
+
+            function setupSearchInput() {
+                searchInput = document.getElementById('filterSearchInput');
+                if (!searchInput) return;
+
+                // Fill search field from ?q=
+                searchInput.value = params.get('q') || '';
+
+
+                var outerForm = searchInput.closest('form');
+                if (outerForm && outerForm !== form) {
+                    outerForm.addEventListener('submit', function (e) {
+                        e.preventDefault();
+                        saveScrollAndSubmit();
+                    });
+                }
+                // Submit filterForm on Enter
+                searchInput.addEventListener('keydown', function (e) {
+                    if (e.key === 'Enter' || e.keyCode === 13) {
+                        e.preventDefault();
+                        saveScrollAndSubmit();
+                    }
+                });
+
+                // Auto-submit on typing (debounced, 1000ms latency)
+                var debounceTimer;
+                searchInput.addEventListener('input', function () {
+                    clearTimeout(debounceTimer);
+                    debounceTimer = setTimeout(function () {
+                        saveScrollAndSubmit();
+                    }, 1000);
+                });
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', setupSearchInput);
+            } else {
+                setupSearchInput();
+            }
+
+            // Dual-handle range slider for nqf darajasi
+            // Uses Pointer Events for smooth 60fps dragging, touch-friendly.
+            (function setupRangeSlider() {
+                var rangeWrap = container.querySelector('.filter-range');
+                if (!rangeWrap) return;
+
+                var handle1 = rangeWrap.querySelector('.range-1');
+                var handle2 = rangeWrap.querySelector('.range-2');
+                var track = rangeWrap.querySelector('.range-background');
+                var active = rangeWrap.querySelector('.range-active');
+                var input1 = rangeWrap.querySelector('input[name="range-1"]');
+                var input2 = rangeWrap.querySelector('input[name="range-2"]');
+
+                if (!handle1 || !handle2 || !track || !active) return;
+
+                var MIN = 1;
+                var MAX = 8; // nqf levels 1..8
+                var STEP = 1;
+                // Retrieve initial range values from URL (?range=min,max),
+                // falling back to defaults (1 and 5) when not present or invalid.
+                var urlRange = (params.get('range') || '').split(',');
+                var urlRange1 = parseInt(urlRange[0], 10);
+                var urlRange2 = parseInt(urlRange[1], 10);
+                var value1 = !isNaN(urlRange1) ? Math.max(MIN, Math.min(MAX, urlRange1)) : 1;
+                var value2 = !isNaN(urlRange2) ? Math.max(MIN, Math.min(MAX, urlRange2)) : 8;
+                // Ensure value1 <= value2 so handles don't cross.
+                if (value1 > value2) {
+                    var tmp = value1;
+                    value1 = value2;
+                    value2 = tmp;
+                }
+
+                function valueToPercent(v) {
+                    return (v - MIN) / (MAX - MIN);
+                }
+
+                function percentToValue(p) {
+                    var v = MIN + p * (MAX - MIN);
+                    v = Math.round(v / STEP) * STEP;
+                    return Math.max(MIN, Math.min(MAX, v));
+                }
+
+                function getTrackRect() {
+                    return track.getBoundingClientRect();
+                }
+
+                function setHandlePosition(handle, value) {
+                    var p = valueToPercent(value);
+                    var wrapRect = rangeWrap.getBoundingClientRect();
+                    var rect = getTrackRect();
+                    if (!rect.width) return;
+                    // Handles are absolutely positioned within .filter-range,
+                    // which has padding 0 28px. The track sits inside that padding,
+                    // so offset the handle by the track's left position relative
+                    // to the wrapper, and span only the track's width.
+                    var trackOffset = rect.left - wrapRect.left;
+                    var x = trackOffset + p * rect.width;
+                    handle.style.left = x + 'px';
+                }
+
+                function updateUI() {
+                    setHandlePosition(handle1, value1);
+                    setHandlePosition(handle2, value2);
+
+                    var p1 = valueToPercent(value1);
+                    var p2 = valueToPercent(value2);
+                    var minActiveWidth = 0.02; // 2% minimum so the active line stays visible when handles overlap
+                    var left = Math.min(p1, p2);
+                    var width = Math.max(Math.abs(p2 - p1), minActiveWidth);
+                    active.style.left = (left * 100) + '%';
+                    active.style.width = (width * 100) + '%';
+
+                    handle1.setAttribute('data-value', value1);
+                    handle2.setAttribute('data-value', value2);
+
+                    if (input1) input1.value = value1;
+                    if (input2) input2.value = value2;
+                }
+
+                function pointerValueToHandleValue(clientX) {
+                    var rect = getTrackRect();
+                    if (!rect.width) return MIN;
+                    var p = (clientX - rect.left) / rect.width;
+                    p = Math.max(0, Math.min(1, p));
+                    return percentToValue(p);
+                }
+
+                function startDrag(handle, e) {
+                    e.preventDefault();
+                    handle.setPointerCapture(e.pointerId);
+                    handle.classList.add('is-dragging');
+
+                    var isHandle1 = (handle === handle1);
+
+                    function onMove(ev) {
+                        var v = pointerValueToHandleValue(ev.clientX);
+                        if (isHandle1) {
+                            value1 = v;
+                        } else {
+                            value2 = v;
+                        }
+                        updateUI();
+                    }
+
+                    function onEnd(ev) {
+                        handle.classList.remove('is-dragging');
+                        handle.releasePointerCapture(e.pointerId);
+                        handle.removeEventListener('pointermove', onMove);
+                        handle.removeEventListener('pointerup', onEnd);
+                        handle.removeEventListener('pointercancel', onEnd);
+                        // Auto-submit the filter form when a drag ends,
+                        // debounced at 1s (1000ms) for the range slider.
+                        autosubmit(1000);
+                    }
+
+                    handle.addEventListener('pointermove', onMove);
+                    handle.addEventListener('pointerup', onEnd);
+                    handle.addEventListener('pointercancel', onEnd);
+                }
+
+                handle1.addEventListener('pointerdown', function (e) {
+                    startDrag(handle1, e);
+                });
+                handle2.addEventListener('pointerdown', function (e) {
+                    startDrag(handle2, e);
+                });
+
+                // Click on track to move nearest handle
+                track.addEventListener('pointerdown', function (e) {
+                    if (e.target === handle1 || e.target === handle2) return;
+                    var v = pointerValueToHandleValue(e.clientX);
+                    var d1 = Math.abs(v - value1);
+                    var d2 = Math.abs(v - value2);
+                    if (d1 <= d2) {
+                        value1 = v;
+                    } else {
+                        value2 = v;
+                    }
+                    updateUI();
+                    // Auto-submit the filter form after a track click,
+                    // debounced at 1s (1000ms) for the range slider.
+                    autosubmit(1000);
+                });
+
+                // Recompute positions on resize
+                var resizeTimer;
+                window.addEventListener('resize', function () {
+                    clearTimeout(resizeTimer);
+                    resizeTimer = setTimeout(updateUI, 100);
+                });
+
+                // Initial render
+                if (input1) input1.value = value1;
+                if (input2) input2.value = value2;
+                // Wait one frame so layout is ready
+                requestAnimationFrame(updateUI);
+            })();
+        })();
+    </script>
+
+</div>
+<div class="layout-content">
+    <form class="filter-search" action="#">
+        <input form="filterForm" type="text" name="q" placeholder="Qidirish" id="filterSearchInput">
+        <div class="select-wrapper"> 
+        <select form="filterForm" name="sort" id="sort">
+            <option value="view_desc" selected>Eng ko‘p ko‘rilganlar</option>
+            <option value="view_asc">Eng kam ko‘rilganlar</option>
+            <option value="nqf_asc">NQF darajasi - o‘sish tartibida</option>
+            <option value="nqf_desc">NQF darajasi - kamayish tartibida</option> 
+            <option value="title_asc">Malaka nomi (A—Z)</option>
+            <option value="title_desc">Malaka nomi (Z—A)</option> 
+            <option value="program_asc">Ta’lim dasturi (A—Z)</option>
+            <option value="program_desc">Ta’lim dasturi (Z—A)</option> 
+        </select>
+
+        </div>
+    </form>
+    <div class="filter-results">
+        @php
+        // Build a set of existing kasb_*.jpg filenames ONCE per request.
+        // This lets the server emit the correct src directly — no 404 round-trips.
+        $kasbDir = public_path('front/qualification_images');
+        $existingKasb = [];
+        if (is_dir($kasbDir)) {
+            foreach (glob($kasbDir . '/kasb_*.jpg') as $file) {
+                $existingKasb[basename($file)] = true;
+            }
+        }
+        @endphp
+        @foreach($qualifications as $q)
+            <a href="{{routeGenerate('search-qualifications',$q->qualification_code)}}" class="filter-results-item"
+               data-id="{{$q->qualification_code}}">
+             
+                <div style="max-width: 65%;">
+                    <p class="body1 white mb-1">{{_lang($q->title)}}</p>
+                    <div class="filter-results-type"> 
+                        <span class="body8 white"><span class="body8 white">Ta'lim dasturi: </span>{{_lang($q->qualificationEducationalProgram?->title)}}</span>
+                    </div> 
+                </div>
+                <div class="filter-results-item-overlay"> 
+                    <img class="filter-results-item-overlay-bg" src="{{ asset('front') }}/images/qualification-hero.png" alt="">
+                    @php
+                    $code = $q->qualificationEducationalProgram?->code ?? '';
+                    $kasbFile = 'kasb_' . $code . '.jpg';
+                    $kasbUrl = asset('front/qualification_images/' . $kasbFile);
+                    $fallback = $q->field?->image ? asset('storage/' . $q->field->image) : null;
+                    // Server already knows if the .jpg exists — pick the right src
+                    // directly, avoiding any 404 round-trip in the browser.
+                    if (!empty($existingKasb[$kasbFile])) {
+                        $imgSrc = $kasbUrl;
+                        $imgFallbacks = $fallback ? [$fallback] : [];
+                    } else {
+                        $imgSrc = $fallback ?? '';
+                        $imgFallbacks = [];
+                    }
+                    @endphp
+                    <img class="filter-results-item-overlay-image"
+                         src="{{ $imgSrc }}"
+                         data-fallbacks='@json($imgFallbacks)'
+                         onerror="window.tryImgFallback&&window.tryImgFallback(this)"
+                         loading="lazy"
+                         decoding="async"
+                         alt="">
+                </div> 
+   <header class="filter-results-header">
+                    <div class="filter-results-badges">
+                        <span class="badge badge-blue-dark body8">NQF {{$q->nqfLevel?->level}}</span>
+                        <span class="badge badge-yellow  body8">EQF {{$q->eqfCode?->code}}</span>
+                        <!-- <span
+                            class="badge badge-{{$q->status=='published'? 'green' :'orange'}} body8">{{$q->status=='published'? "E'lon qilingan" : "Ko'rib chiqilmoqda"}}</span> -->
+                        <span class="badge badge-gray body8">{{$q->qualification_code}}</span>
+                    </div>
+                    <button type="button" class="filter-results-request button button-blue"
+                            data-comparison>
+                        <i class="i-plus"></i>
+                        Solishtirish
+                    </button>
+                </header>  
+                <!-- <div class="filter-results-details">
+                    <div class="filter-results-group">
+                               <div class="filter-results-code">
+                            <span>Ta'lim sohasi</span>
+                            <div class="filler"></div>
+                            <strong>{{_lang($q->field?->title)}}</strong>
+                        </div>
+                            <div class="filter-results-code">
+                            <span>ESCO dagi nomi:</span>
+                            <div class="filler"></div>
+                            <strong>{{_lang($q->escoCode?->title)}}</strong>
+                        </div>
+                        <div class="filter-results-code">
+                            <span>ISCED-F kodi</span>
+                            <div class="filler"></div>
+                            <strong>
+                                @php
+                                    $isced = $q->iscedCode?->code ?? '';
+                                    if (preg_match('/^\d+$/', $isced)) {
+                                        $isced = str_pad($isced, 4, '0', STR_PAD_LEFT); 
+                                    }
+                                @endphp
+                                {{ $isced }}
+                            </strong>
+                        </div>
+                          <div class="filter-results-code">
+                            <span>ISCO kodi</span>
+                            <div class="filler"></div>
+                            <strong>{{$q->iscoCode?->code}}</strong>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="filter-results-meta">
+                    <div class="filter-results-meta-item">
+                        <span class="filter-results-meta-label body8">O'qish hajmi:</span>
+                        <span class="filter-results-meta-value body7">
+                                        <i class="i-wallet"></i> {{$q->credits}} kredit
+                                    </span>
+                    </div>
+                    <div class="filter-results-meta-item">
+                    <span class="filter-results-meta-label body8">Songgi yangilanish:</span>
+                        <span class="filter-results-meta-value body7">
+                                        <i class="i-calendar-tick"></i> {{\Carbon\Carbon::parse($q->updated_at)->format('d.m.y')}}
+                                    </span>
+                    </div>
+                </div> -->
+            </a>
+
+        @endforeach
+
+    </div>
+    {{-- Pagination Links Container --}}
+    <div class="pagination-container mt-4 d-flex justify-content-center">
+        {{ $qualifications->appends(request()->query())->links('pagination::bootstrap-4') }}
+    </div>
+</div>
+
+
+@include('front.pages.search_qualifications.components.comparison')

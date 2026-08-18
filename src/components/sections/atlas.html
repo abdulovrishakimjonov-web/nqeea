@@ -1,0 +1,795 @@
+<div class="atlas">
+   <div class="container">
+      <div class="section-top">
+         <p class="subtitle3">Malakalar atlasi</p>
+      </div>
+      <div class="tab-navigation ms-0 mb-3 atlas-tabs">
+         <button class="tab-button is-active" data-view="employed">
+            2025 yilda faoliyat yuritganlar
+         </button>
+         <button class="tab-button" data-view="students">
+            Jami o'qiyotganlar
+         </button>
+         <button class="tab-button" data-view="graduates">
+            2026 OTM bitiruvchilari
+         </button>
+         <button class="tab-button" data-view="jobs">
+            Ish o‘rinlari
+         </button>
+      </div>
+      <div class="atlas-grid" id="atlasTreechart" data-unit="employed_count"></div>
+   </div>
+</div>
+
+<template id="atlasCardTemplate">
+   <a href="#" class="atlas-card" style="--card-color: #3B82F6;">
+      <div class="atlas-card-head">
+         <div class="atlas-card-icon-wrapper">
+            <img class="atlas-card-icon" src="" alt="">
+         </div>
+         <h3 class="atlas-card-title"></h3>
+      </div>
+
+      <div class="atlas-card-footer">
+         <p class="atlas-card-subtitle">
+            <span class="atlas-card-value"></span>
+            <span class="atlas-card-unit">ta mutaxassis</span>
+         </p>
+      </div>
+
+      <div class="atlas-card-watermark">
+         <img class="atlas-card-watermark-icon" src="" alt="">
+      </div>
+   </a>
+</template>
+
+<!-- Hover popup: shows full details table for the hovered field across all 4 tabs -->
+<div class="atlas-popup" id="atlasPopup" role="tooltip" aria-hidden="true">
+   <div class="atlas-popup-head">
+      <span class="atlas-popup-color-dot"></span>
+      <h4 class="atlas-popup-title"></h4>
+   </div>
+   <table class="atlas-popup-table">
+      <thead>
+         <tr>
+            <th>Ko‘rsatkich</th>
+            <th class="atlas-popup-table-num">Qiymat</th>
+         </tr>
+      </thead>
+      <tbody>
+         <tr data-metric="employed">
+            <td>Faoliyat yuritganlar</td>
+            <td class="atlas-popup-table-num"></td>
+         </tr>
+         <tr data-metric="students">
+            <td>Jami o‘qiyotganlar</td>
+            <td class="atlas-popup-table-num"></td>
+         </tr>
+         <tr data-metric="graduates">
+            <td>2026 OTM bitiruvchilari</td>
+            <td class="atlas-popup-table-num"></td>
+         </tr>
+         <tr data-metric="jobs">
+            <td>Ish o‘rinlari</td>
+            <td class="atlas-popup-table-num"></td>
+         </tr>
+         <tr data-metric="saturation" class="atlas-popup-table-saturation">
+            <td>To‘yinganlik koeffitsienti</td>
+            <td class="atlas-popup-table-num"></td>
+         </tr>
+      </tbody>
+   </table>
+</div>
+<style>
+   .atlas-card {
+      opacity: 0;
+      animation: atlasFadeIn 0.4s ease forwards;
+   }
+
+   .button {
+      cursor: pointer;
+   }
+
+   .tab-button.is-active {
+      background: #3B82F6;
+      color: #FFFFFF;
+      box-shadow: 0px 1px 2px 0px #1018280D;
+   }
+
+   .atlas-card-icon {
+      object-fit: contain;
+      display: block;
+      width: 32px;
+      height: 32px;
+   }
+
+   .atlas-card-watermark-icon {
+      object-fit: contain;
+      display: block;
+   }
+
+   @keyframes atlasFadeIn {
+      from {
+         opacity: 0;
+         transform: translate(-12px, -12px) scale(0.96);
+      }
+
+      to {
+         opacity: 1;
+         transform: translate(0, 0) scale(1);
+      }
+   }
+
+   /* ===== Hover popup: full details table ===== */
+   .atlas-popup {
+      position: fixed;
+      z-index: 1000;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity .18s ease, transform .18s ease;
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 12px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.18);
+      border: 1px solid #e2e8f0;
+      padding: 12px 14px;
+      min-width: 260px;
+      max-width: 340px;
+      font-family: inherit;
+   }
+
+   .atlas-popup.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+   }
+
+   .atlas-popup-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+   }
+
+   .atlas-popup-color-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 4px;
+      background: var(--card-color, #3B82F6);
+      flex-shrink: 0;
+   }
+
+   .atlas-popup-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.3;
+      color: #0f172a;
+      word-break: break-word;
+   }
+
+   .atlas-popup-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+   }
+
+   .atlas-popup-table th,
+   .atlas-popup-table td {
+      padding: 6px 8px;
+      text-align: left;
+      border-bottom: 1px solid #eef2f7;
+   }
+
+   .atlas-popup-table thead th {
+      font-weight: 600;
+      color: #475569;
+      background: #f8fafc;
+      font-size: 12px;
+      text-transform: none;
+   }
+
+   .atlas-popup-table tbody tr:last-child td {
+      border-bottom: none;
+   }
+
+   .atlas-popup-table tbody tr.is-active {
+      background: #eff6ff;
+      font-weight: 600;
+   }
+
+   /* Saturation row: emphasised as a derived metric, never highlighted as active. */
+   .atlas-popup-table tbody tr.atlas-popup-table-saturation td {
+      border-top: 2px solid #e2e8f0;
+      font-weight: 600;
+      color: #0f172a;
+   }
+
+   .atlas-popup-table-num {
+      text-align: right;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+   }
+</style>
+
+<script>
+   (() => {
+      const grid = document.querySelector("#atlasTreechart");
+      const cardTemplate = document.querySelector("#atlasCardTemplate");
+      const tabButtons = document.querySelectorAll('.atlas-tabs [data-view]');
+      const popup = document.querySelector('#atlasPopup');
+      const popupTitle = popup.querySelector('.atlas-popup-title');
+      const popupDot = popup.querySelector('.atlas-popup-color-dot');
+      const popupRows = popup.querySelectorAll('tbody tr');
+
+      // Metric labels for the popup table (matches the 4 tabs + saturation).
+      const metricLabels = {
+         employed: "ta mutaxassis",
+         students: "ta o'quvchi",
+         graduates: "ta bitiruvchi",
+         jobs: "ta ish o'rni",
+         saturation: ""
+      };
+
+      // rowsByName is built later, after `rows` is declared.
+      let rowsByName = {};
+
+      // Track the latest mouse position so the popup can follow the cursor.
+      let lastMouseX = 0;
+      let lastMouseY = 0;
+      let activeCard = null;
+      let activeName = '';
+
+      function formatPlain(num) {
+         return num.toLocaleString('en-US').replace(/,/g, ' ');
+      }
+
+      function fillPopup(itemName) {
+         const data = rowsByName[itemName];
+         if (!data) return false;
+
+         popupTitle.textContent = data.name;
+         popupDot.style.background = data.color || '#3B82F6';
+
+         popupRows.forEach(row => {
+            const metric = row.dataset.metric;
+            const cell = row.querySelector('.atlas-popup-table-num');
+            if (metric === 'saturation') {
+               // Coefficient: show as plain number with 2 decimals.
+               cell.textContent = Number(data[metric]).toFixed(2);
+            } else {
+               cell.textContent = `${formatPlain(data[metric])} ${metricLabels[metric]}`;
+            }
+            // Only the 4 tab metrics get highlighted; saturation is never "active".
+            row.classList.toggle('is-active',
+               metric !== 'saturation' && metric === currentView);
+         });
+         return true;
+      }
+
+      // Position the popup next to the cursor, clamped to the viewport.
+      function positionPopup() {
+         const pw = popup.offsetWidth;
+         const ph = popup.offsetHeight;
+         const margin = 12;
+         const offset = 16; // distance from cursor
+
+         // Default: place to the bottom-right of the cursor.
+         let left = lastMouseX + offset;
+         let top = lastMouseY + offset;
+
+         // Flip to the left if it would overflow the right edge.
+         if (left + pw > window.innerWidth - margin) {
+            left = lastMouseX - pw - offset;
+         }
+         // Flip above if it would overflow the bottom edge.
+         if (top + ph > window.innerHeight - margin) {
+            top = lastMouseY - ph - offset;
+         }
+
+         // Final clamp so it never goes off-screen.
+         left = Math.max(margin, Math.min(left, window.innerWidth - pw - margin));
+         top = Math.max(margin, Math.min(top, window.innerHeight - ph - margin));
+
+         popup.style.left = `${left}px`;
+         popup.style.top = `${top}px`;
+      }
+
+      function showPopup(card, itemName) {
+         if (!fillPopup(itemName)) return;
+         activeCard = card;
+         activeName = itemName;
+         positionPopup();
+         popup.classList.add('is-visible');
+         popup.setAttribute('aria-hidden', 'false');
+      }
+
+      function hidePopup() {
+         activeCard = null;
+         activeName = '';
+         popup.classList.remove('is-visible');
+         popup.setAttribute('aria-hidden', 'true');
+      }
+
+      // NOTE: In the Blade view this array is generated server-side via:
+      //   @php
+      //   $atlasRows = [];
+      //   foreach($fields as $s) {
+      //       $atlasRows[] = [
+      //           'name'      => _lang(data_get($s, 'title')),
+      //           'employed'  => (int) data_get($s, 'employed_count', 0),
+      //           'students'  => (int) data_get($s, 'students_count', 0),
+      //           'graduates' => (int) data_get($s, 'graduates_count', 0),
+      //           'jobs'      => (int) data_get($s, 'jobs_count', 0),
+      //           'color'     => data_get($s, 'color'),
+      //           'icon'      => data_get($s, 'icon') ? asset('storage/'.data_get($s, 'icon')) : '',
+      //           'url'       => routeGenerate('search-qualifications').'?category='.data_get($s, 'id'),
+      //       ];
+      //   }
+      //   @endphp
+      //   const rows = @json($atlasRows);
+      // The static fallback below is used only for standalone HTML preview.
+      const rows = [
+         { name: "Qishloq, o'rmon va baliq xo'jaligi", employed: 3132600, students: 51092, graduates: 90844, jobs: 44089, profStudents: 39752, profGraduates: 15861, saturation: 0.59, color: '#2563EB', icon: '', url: '#' },
+         { name: "Tog'-kon sanoati va ochiq konlarni ishlash", employed: 66700, students: 6947, graduates: 10742, jobs: 10654, profStudents: 3795, profGraduates: 1440, saturation: 0.26, color: '#1D4ED8', icon: '', url: '#' },
+         { name: "Ishlab chiqarish sanoati", employed: 1699600, students: 106612, graduates: 207589, jobs: 149754, profStudents: 100977, profGraduates: 26454, saturation: 0.32, color: '#0284C7', icon: '', url: '#' },
+         { name: "Elektr, gaz, bug' bilan ta'minlash va havoni konditsiyalash", employed: 70700, students: 6587, graduates: 7737, jobs: 3228, profStudents: 1150, profGraduates: 738, saturation: 0.63, color: '#0D9488', icon: '', url: '#' },
+         { name: "Suv bilan ta'minlash; kanalizatsiya, chiqindilarni yig'ish va utilizatsiya", employed: 52800, students: 8923, graduates: 12082, jobs: 6810, profStudents: 3159, profGraduates: 1924, saturation: 0.54, color: '#059669', icon: '', url: '#' },
+         { name: "Qurilish", employed: 1450500, students: 68058, graduates: 113300, jobs: 104375, profStudents: 45242, profGraduates: 1663, saturation: 0.14, color: '#16A34A', icon: '', url: '#' },
+         { name: "Ulgurji va chakana savdo; transport vositalarini ta'mirlash", employed: 1507900, students: 127719, graduates: 146513, jobs: 126734, profStudents: 18794, profGraduates: 41528, saturation: 0.53, color: '#65A30D', icon: '', url: '#' },
+         { name: "Tashish va saqlash", employed: 584600, students: 42632, graduates: 61835, jobs: 40918, profStudents: 19203, profGraduates: 2224, saturation: 0.26, color: '#CA8A04', icon: '', url: '#' },
+         { name: "Yashash va ovqatlanish bo'yicha xizmatlar", employed: 389500, students: 16061, graduates: 20535, jobs: 41200, profStudents: 4474, profGraduates: 2754, saturation: 0.14, color: '#D97706', icon: '', url: '#' },
+         { name: "Axborot va aloqa", employed: 108800, students: 70223, graduates: 131042, jobs: 32597, profStudents: 60819, profGraduates: 19200, saturation: 1.01, color: '#EA580C', icon: '', url: '#' },
+         { name: "Moliyaviy va sug'urta faoliyati", employed: 82900, students: 14282, graduates: 14911, jobs: 15859, profStudents: 629, profGraduates: 1723, saturation: 0.29, color: '#DC2626', icon: '', url: '#' },
+         { name: "Ko'chmas mulk bilan operatsiyalar", employed: 67800, students: 5604, graduates: 5964, jobs: 9069, profStudents: 360, profGraduates: 0, saturation: 0.12, color: '#E11D48', icon: '', url: '#' },
+         { name: "Professional, ilmiy va texnik faoliyat", employed: 152600, students: 126375, graduates: 128941, jobs: 18501, profStudents: 2566, profGraduates: 2889, saturation: 1.50, color: '#BE185D', icon: '', url: '#' },
+         { name: "Boshqarish bo'yicha faoliyat va yordamchi xizmatlar", employed: 114200, students: 14525, graduates: 17212, jobs: 14413, profStudents: 2687, profGraduates: 241, saturation: 0.22, color: '#9333EA', icon: '', url: '#' },
+         { name: "Davlat boshqaruvi va mudofaa; majburiy ijtimoiy ta'minot", employed: 637000, students: 73917, graduates: 77582, jobs: 18491, profStudents: 3665, profGraduates: 2022, saturation: 0.90, color: '#7C3AED', icon: '', url: '#' },
+         { name: "Ta'lim", employed: 1367600, students: 644026, graduates: 652086, jobs: 52922, profStudents: 8060, profGraduates: 5758, saturation: 2.50, color: '#4F46E5', icon: '', url: '#' },
+         { name: "Sog'liqni saqlash va ijtimoiy xizmatlar", employed: 719400, students: 157900, graduates: 208460, jobs: 29395, profStudents: 50560, profGraduates: 21838, saturation: 1.80, color: '#3B82F6', icon: '', url: '#' },
+         { name: "San'at, ko'ngil ochish va dam olish", employed: 66900, students: 65396, graduates: 66129, jobs: 4985, profStudents: 733, profGraduates: 1023, saturation: 2.79, color: '#06B6D4', icon: '', url: '#' },
+         { name: "Boshqa turdagi xizmatlar ko'rsatish", employed: 2661800, students: 18650, graduates: 19318, jobs: 6146, profStudents: 668, profGraduates: 1439, saturation: 0.83, color: '#10B981', icon: '', url: '#' }
+      ];
+
+      // Lookup a field's full data by name (used by the hover popup).
+      // Must be built AFTER `rows` is declared above.
+      rowsByName = {};
+      rows.forEach(r => { rowsByName[r.name] = r; });
+
+      // Map each view to its value key and a unit label.
+      const views = {
+         employed: { key: 'employed', unit: "ta mutaxassis" },
+         students: { key: 'students', unit: "ta o'quvchi" },
+         graduates: { key: 'graduates', unit: "ta bitiruvchi" },
+         jobs: { key: 'jobs', unit: "ta ish o'rni" }
+      };
+
+      // Build per-view datasets keyed by name (so colors stay stable per field).
+      const datasets = {};
+      Object.keys(views).forEach(view => {
+         const { key } = views[view];
+         datasets[view] = rows.map(r => ({
+            name: r.name,
+            value: r[key],
+            color: r.color,
+            icon: r.icon,
+            url: r.url
+         }));
+      });
+
+      let currentView = 'employed';
+
+      const CARD_GAP = 4;
+
+      // Visual balance: compress the value range so the biggest items
+      // don't dominate and the smallest ones stay visible.
+      //   POWER < 1  => floors big values, grows small ones (more uniform).
+      //   POWER = 1  => raw proportional treemap (no compression).
+      //   POWER > 1  => exaggerates differences.
+      const VALUE_POWER = 0.45;
+
+      /**
+       * Apply a sub-linear transform to values for visual balance.
+       * Big values are floored, small values are grown relative to the max.
+       */
+      function balanceValues(items) {
+         const max = Math.max(...items.map(it => it.value)) || 1;
+         return items.map(it => ({
+            ...it,
+            // Normalise to [0,1], apply power, scale back up.
+            value: Math.pow(it.value / max, VALUE_POWER) * max
+         }));
+      }
+
+      /**
+       * Squarified treemap (Bruls et al.) using absolute pixel rects.
+       * Returns an array of { x, y, w, h } in the SAME order as items,
+       * plus the total canvas width/height used.
+       */
+      function squarify(items, canvasW, canvasH) {
+         // Compress values for visual balance before laying out.
+         const balanced = balanceValues(items);
+         const total = balanced.reduce((s, it) => s + it.value, 0) || 1;
+         const rects = new Array(items.length);
+
+         // Sort desc by value, keeping the original index on each entry.
+         const sorted = balanced
+            .map((it, i) => ({ idx: i, value: it.value }))
+            .sort((a, b) => b.value - a.value);
+
+         // Each item's area in px^2 (canvas is canvasW x canvasH).
+         const children = sorted.map(s => ({
+            idx: s.idx,
+            area: (s.value / total) * (canvasW * canvasH)
+         }));
+
+         // Worst aspect ratio of a row laid along a side of length `side`.
+         const worst = (rowArr, side) => {
+            const sum = rowArr.reduce((s, a) => s + a.area, 0);
+            const max = Math.max(...rowArr.map(a => a.area));
+            const min = Math.min(...rowArr.map(a => a.area));
+            const s2 = side * side;
+            const sum2 = sum * sum;
+            return Math.max((s2 * max) / sum2, sum2 / (s2 * min));
+         };
+
+         // Recursive squarify. `children` are the remaining items (sorted),
+         // `rect` is the sub-rectangle to fill.
+         const rec = (children, rect) => {
+            if (children.length === 0 || rect.w <= 0 || rect.h <= 0) return;
+
+            const side = Math.min(rect.w, rect.h);
+            const row = [children[0]];
+            let i = 1;
+
+            // Add items to the row while it improves the worst aspect ratio.
+            while (i < children.length &&
+               worst(row, side) >= worst([...row, children[i]], side)) {
+               row.push(children[i]);
+               i++;
+            }
+
+            const sum = row.reduce((s, a) => s + a.area, 0);
+
+            if (rect.w >= rect.h) {
+               // Lay row as a vertical strip on the left of `rect`.
+               const rowW = sum / rect.h;
+               let yy = rect.y;
+               for (const a of row) {
+                  const hh = a.area / rowW;
+                  rects[a.idx] = { x: rect.x, y: yy, w: rowW, h: hh };
+                  yy += hh;
+               }
+               rec(children.slice(i),
+                  { x: rect.x + rowW, y: rect.y, w: rect.w - rowW, h: rect.h });
+            } else {
+               // Lay row as a horizontal strip on top of `rect`.
+               const rowH = sum / rect.w;
+               let xx = rect.x;
+               for (const a of row) {
+                  const ww = a.area / rowH;
+                  rects[a.idx] = { x: xx, y: rect.y, w: ww, h: rowH };
+                  xx += ww;
+               }
+               rec(children.slice(i),
+                  { x: rect.x, y: rect.y + rowH, w: rect.w, h: rect.h - rowH });
+            }
+         };
+
+         rec(children, { x: 0, y: 0, w: canvasW, h: canvasH });
+
+         // Clamp every rect to stay within the canvas bounds.
+         // (Don't force MIN sizes that would push rects outside — instead
+         // let small rects stay small rather than overflow.)
+         for (let i = 0; i < rects.length; i++) {
+            if (!rects[i]) rects[i] = { x: 0, y: 0, w: 0, h: 0 };
+            const r = rects[i];
+            // Keep inside [0, canvasW] x [0, canvasH].
+            r.x = Math.max(0, Math.min(r.x, canvasW - 1));
+            r.y = Math.max(0, Math.min(r.y, canvasH - 1));
+            r.w = Math.max(0, Math.min(r.w, canvasW - r.x));
+            r.h = Math.max(0, Math.min(r.h, canvasH - r.y));
+         }
+
+         return rects;
+      }
+
+      // Abbreviate only when the current dataset contains at least one
+      // 7-digit value (>= 1,000,000). Otherwise show plain numbers.
+      function formatValue(num, abbreviate) {
+         if (!abbreviate) return num.toLocaleString('en-US').replace(/,/g, ' ');
+         if (num >= 1000000) {
+            const mln = num / 1000000;
+            const rounded = Math.round(mln * 10) / 10;
+            const str = Number.isInteger(rounded) ? rounded.toString() : rounded.toFixed(1);
+            return `${str} mln`;
+         }
+         if (num >= 1000) {
+            return `${Math.round(num / 1000)} ming`;
+         }
+         return num.toString();
+      }
+
+      function autoScaleCardContent(card) {
+         const w = card.clientWidth;
+         const h = card.clientHeight;
+
+         if (w === 0 || h === 0) return;
+
+         const iconWrap = card.querySelector('.atlas-card-icon-wrapper');
+         const iconBadge = iconWrap.querySelector('img');
+         const bgBadge = card.querySelector('.atlas-card-watermark img');
+         const title = card.querySelector('.atlas-card-title');
+         const val = card.querySelector('.atlas-card-value');
+         const unit = card.querySelector('.atlas-card-unit');
+
+         const boxRatio = Math.sqrt(w * h);
+
+         const titleSize = Math.max(10, Math.min(22, boxRatio * 0.075));
+         const valSize = Math.max(12, Math.min(26, boxRatio * 0.088));
+         const unitSize = Math.max(7, Math.min(20, boxRatio * 0.060));
+         const badgeSize = Math.max(12, Math.min(32, boxRatio * 0.09));
+         const wrapDim = Math.max(22, Math.min(44, boxRatio * 0.16));
+         const bgIconSize = Math.max(50, Math.min(160, boxRatio * 0.55));
+         const padding = Math.max(6, Math.min(16, boxRatio * 0.05));
+
+         card.style.padding = `${padding}px`;
+
+         iconWrap.style.width = `${wrapDim}px`;
+         iconWrap.style.height = `${wrapDim}px`;
+         iconWrap.style.minWidth = `${wrapDim}px`;
+         if (iconBadge) {
+            iconBadge.style.width = `${badgeSize}px`;
+            iconBadge.style.height = `${badgeSize}px`;
+         }
+
+         if (bgBadge) {
+            bgBadge.style.width = `${bgIconSize}px`;
+            bgBadge.style.height = `${bgIconSize}px`;
+         }
+
+         title.style.fontSize = `${titleSize}px`;
+         val.style.fontSize = `${valSize}px`;
+         unit.style.fontSize = `${unitSize}px`;
+
+         if (w < 110 || h < 75) {
+            unit.style.display = 'none';
+         } else {
+            unit.style.display = 'inline';
+         }
+
+         if (w < 80 || h < 55) {
+            iconWrap.style.display = 'none';
+         } else {
+            iconWrap.style.display = 'flex';
+         }
+      }
+
+      // Max canvas height for the treemap.
+      // Above 1440px: keep within one viewport (minus header/tabs reserve).
+      // 960–1440px: allow up to 150vh so cards stay readable.
+      // Below 960px: allow up to 200vh for very narrow screens.
+      function maxCanvasH() {
+         const vw = window.innerWidth;
+         const vh = window.innerHeight;
+         const reserved = 220; // section padding + tab buttons above grid
+         const fitVH = Math.max(320, vh - reserved);
+
+         let maxVH;
+         if (vw < 960) {
+            maxVH = vh * 2.0; // 200vh
+         } else if (vw < 1440) {
+            maxVH = vh * 1.5; // 150vh
+         } else {
+            maxVH = fitVH; // one viewport
+         }
+
+         return Math.max(fitVH, maxVH);
+      }
+
+      function render(view = currentView) {
+         currentView = view;
+         const data = datasets[view] || datasets.employed;
+         const unitLabel = views[view].unit;
+
+         // Abbreviate values (mln/ming) only if any item in this view
+         // has a 7-digit+ value (>= 1,000,000). Otherwise plain numbers.
+         const abbreviate = data.some(it => it.value >= 1000000);
+
+         grid.innerHTML = '';
+
+         // Measure available width; cap height to fit the viewport.
+         const canvasW = grid.clientWidth || 1000;
+         const canvasH = Math.min(canvasW, maxCanvasH());
+
+         // Compute dynamic squarified treemap from this view's values.
+         const rects = squarify(data, canvasW, canvasH);
+
+         // Size the grid to the canvas height (no layout shift).
+         grid.style.height = `${canvasH}px`;
+
+         // Compute each card's diagonal distance from the top-left corner
+         // so the reveal animates top-left -> bottom-right.
+         const maxDiag = Math.sqrt(canvasW * canvasW + canvasH * canvasH) || 1;
+         const delays = rects.map(r => {
+            const diag = Math.sqrt((r.x * r.x) + (r.y * r.y));
+            return (diag / maxDiag) * (data.length * 40);
+         });
+
+         // Find the 3 smallest items by value — their icons will be hidden
+         // so the tiny cards have room for the title.
+         const smallestIdx = new Set(
+            data.map((it, i) => ({ i, v: it.value }))
+               .sort((a, b) => a.v - b.v)
+               .slice(0, 3)
+               .map(o => o.i)
+         );
+
+         // Render in original (unsorted) order so colors stay stable.
+         data.forEach((item, index) => {
+            const clone = cardTemplate.content.cloneNode(true);
+            const card = clone.querySelector(".atlas-card");
+
+            const color = item.color;
+            const r = rects[index] || { x: 0, y: 0, w: 0, h: 0 };
+
+            // Absolute positioning instead of CSS grid spans.
+            // Inset by half the gap so cards don't touch, and clamp the
+            // final rect so it never overflows the canvas.
+            const inset = CARD_GAP / 2;
+            const cw = Math.max(0, Math.min(r.w - CARD_GAP, canvasW - r.x - CARD_GAP));
+            const ch = Math.max(0, Math.min(r.h - CARD_GAP, canvasH - r.y - CARD_GAP));
+            card.style.position = 'absolute';
+            card.style.left = `${r.x + inset}px`;
+            card.style.top = `${r.y + inset}px`;
+            card.style.width = `${cw}px`;
+            card.style.height = `${ch}px`;
+            card.style.setProperty('--card-color', color);
+            card.style.animationDelay = `${delays[index]}ms`;
+
+            // Narrow cards (small footprint) stack icon above title.
+            if (r.w < 180 || r.h < 120) {
+               card.classList.add('atlas-card--narrow');
+            }
+
+            // Hide the icon on the 2 smallest cards so the title fits.
+            if (smallestIdx.has(index)) {
+               card.classList.add('atlas-card--no-icon');
+            }
+
+            // Native tooltip removed — replaced by the hover popup.
+            card.setAttribute('data-atlas-name', item.name);
+
+            card.addEventListener('mouseenter', (e) => {
+               lastMouseX = e.clientX;
+               lastMouseY = e.clientY;
+               showPopup(card, item.name);
+            });
+            card.addEventListener('mousemove', (e) => {
+               lastMouseX = e.clientX;
+               lastMouseY = e.clientY;
+               if (popup.classList.contains('is-visible')) {
+                  positionPopup();
+               }
+            });
+            card.addEventListener('mouseleave', hidePopup);
+            card.addEventListener('focus', () => showPopup(card, item.name));
+            card.addEventListener('blur', hidePopup);
+
+            const title = clone.querySelector(".atlas-card-title");
+            const value = clone.querySelector(".atlas-card-value");
+            const unit = clone.querySelector(".atlas-card-unit");
+            const icon = clone.querySelector(".atlas-card-icon");
+            const watermarkIcon = clone.querySelector(".atlas-card-watermark-icon");
+
+            title.textContent = item.name;
+            value.textContent = formatValue(item.value, abbreviate);
+            unit.textContent = unitLabel;
+
+            if (icon && item.icon) icon.src = item.icon;
+            if (watermarkIcon && item.icon) watermarkIcon.src = item.icon;
+
+            grid.appendChild(clone);
+         });
+
+         requestAnimationFrame(() => {
+            document.querySelectorAll('.atlas-card').forEach(autoScaleCardContent);
+         });
+      }
+
+      // Preserve the grid's height before rendering so there's no layout
+      // shift while waiting for the viewport-triggered reveal.
+      function reserveHeight() {
+         const w = grid.clientWidth || 0;
+         if (w > 0) grid.style.height = `${Math.min(w, maxCanvasH())}px`;
+      }
+      requestAnimationFrame(reserveHeight);
+
+      // Initial render — wait until the grid scrolls into view, then
+      // delay 400ms before rendering so the reveal feels intentional.
+      let hasRendered = false;
+      const viewportObserver = new IntersectionObserver((entries, obs) => {
+         for (const entry of entries) {
+            if (entry.isIntersecting && !hasRendered) {
+               hasRendered = true;
+               obs.disconnect();
+               setTimeout(() => {
+                  requestAnimationFrame(() => render());
+                  observeCards();
+               }, 400);
+            }
+         }
+      }, { threshold: 0.15 });
+      viewportObserver.observe(grid);
+
+      const resizeObserver = new ResizeObserver(entries => {
+         for (let entry of entries) {
+            autoScaleCardContent(entry.target);
+         }
+      });
+
+      function observeCards() {
+         document.querySelectorAll('.atlas-card').forEach(card => resizeObserver.observe(card));
+      }
+
+      // Re-layout the whole treemap when the grid's WIDTH changes.
+      // (Height changes are ignored — we set the height ourselves in render().)
+      let lastWidth = 0;
+      let resizeTimer;
+      let firstObserved = false;
+      const gridResizeObserver = new ResizeObserver(entries => {
+         const w = entries[0].contentRect.width;
+         // Skip the initial fire (layout not stable yet).
+         if (!firstObserved) {
+            firstObserved = true;
+            lastWidth = w;
+            return;
+         }
+         // Only react to actual width changes.
+         if (Math.abs(w - lastWidth) < 2) return;
+         lastWidth = w;
+
+         clearTimeout(resizeTimer);
+         resizeTimer = setTimeout(() => {
+            render(currentView);
+            observeCards();
+         }, 150);
+      });
+      gridResizeObserver.observe(grid);
+
+      // Re-layout when the viewport height changes (affects maxCanvasH).
+      let lastVH = window.innerHeight;
+      window.addEventListener('resize', () => {
+         if (Math.abs(window.innerHeight - lastVH) < 10) return;
+         lastVH = window.innerHeight;
+         clearTimeout(resizeTimer);
+         resizeTimer = setTimeout(() => {
+            reserveHeight();
+            if (hasRendered) {
+               render(currentView);
+               observeCards();
+            }
+         }, 150);
+      });
+
+      tabButtons.forEach(btn => {
+         btn.addEventListener('click', () => {
+            tabButtons.forEach(b => b.classList.remove('is-active'));
+            btn.classList.add('is-active');
+            render(btn.dataset.view);
+            setTimeout(observeCards, 50);
+
+            // If the popup is open, refresh the highlighted row.
+            if (popup.classList.contains('is-visible')) {
+               popupRows.forEach(row => {
+                  row.classList.toggle('is-active', row.dataset.metric === currentView);
+               });
+            }
+         });
+      });
+
+      // Hide popup on scroll/resize so it never floats away from its card.
+      window.addEventListener('scroll', hidePopup, { passive: true });
+      window.addEventListener('resize', hidePopup);
+   })();
+</script>

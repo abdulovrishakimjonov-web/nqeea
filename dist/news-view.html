@@ -386,7 +386,6 @@
 <script src="./assets/libs/bootstrap/bootstrap.bundle.min.js"></script>
 <script src="./assets/libs/jquery.min.js"></script>
 <script src="./assets/libs/owl-carousel/owl.carousel.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
 <script src="./assets/js/lenis.js"></script>
 <script src="./assets/js/imask.js"></script>
 <script src="./assets/js/main.js"></script>
@@ -499,78 +498,183 @@
         autoplay: false,
         smartSpeed: 700
     });
-
-    // Bar Chart
-    var optionsBar = {
-        series: [{
-            name: 'Soni',
-            data: [120, 312, 234, 123, 142, 167, 167, 234]
-        }],
-        chart: {
-            type: 'bar',
-            height: 280,
-            toolbar: { show: false }
+    const abbreviations = [
+        {
+            "short": "EQF",
+            "full": "European Qualifications Framework",
+            "note": "Yevropa malakalar ramkasi — turli davlatlarning milliy malaka ramkalari va malaka darajalarini tushunish hamda o‘zaro taqqoslashga xizmat qiluvchi, ta’lim natijalariga asoslangan 8 darajali umumiy Yevropa ramkasi."
         },
-        colors: ['#60A5FA'],
-        plotOptions: {
-            bar: {
-                borderRadius: 6,
-                columnWidth: '40%',
-                distributed: false,
-                dataLabels: {
-                    position: 'top'
-                }
-            }
+        {
+            "short": "ESCO",
+            "full": "European Skills, Competences, Qualifications and Occupations",
+            "note": "Yevropa ko‘nikmalar, kompetensiyalar, malakalar va kasblar tasnifi. Kasblar hamda ular bilan bog‘liq bilim, ko‘nikma va kompetensiyalarni ifodalaydi."
         },
-        dataLabels: {
-            enabled: true,
-            offsetY: -20,
-            style: {
-                fontSize: '12px',
-                colors: ['#374151']
-            }
+        {
+            "short": "FAQ",
+            "full": "Frequently Asked Questions",
+            "note": "Ko‘p beriladigan savollar"
         },
-        legend: { show: false },
-        grid: {
-            borderColor: '#F3F4F6',
-            strokeDashArray: 0,
-            xaxis: { lines: { show: false } },
-            yaxis: { lines: { show: true } }
+        {
+            "short": "ISCED-F",
+            "full": "International Standard Classification of Education — Fields of Education and Training",
+            "note": "Ta’lim va tayyorgarlik sohalarining xalqaro standart tasnifi. Ta’lim dasturlari va malakalarni ta’lim sohasi bo‘yicha tasniflash uchun qo‘llanadi."
         },
-        xaxis: {
-            categories: [
-                '1-daraja',
-                '2-daraja',
-                '3-daraja',
-                '4-daraja',
-                '5-daraja',
-                '6-daraja',
-                '7-daraja',
-                '8-daraja'
-            ],
-            axisBorder: { show: false },
-            axisTicks: { show: false },
-            labels: {
-                style: {
-                    colors: '#6B7280',
-                    fontSize: '12px'
-                }
-            }
+        {
+            "short": "ISCO",
+            "full": "International Standard Classification of Occupations",
+            "note": "Mashg‘ulotlarning xalqaro standart klassifikatori. Kasb va mashg‘ulotlarni bajariladigan vazifalar mazmuniga ko‘ra tasniflaydi."
         },
-        yaxis: {
-            min: 0,
-            max: 300,
-            tickAmount: 5,
-            labels: {
-                style: {
-                    colors: '#9CA3AF',
-                    fontSize: '12px'
-                }
-            }
+        {
+            "short": "MMR",
+            "full": "Milliy malaka ramkasi",
+            "note": "O‘zbekistondagi malakalarni ularning murakkabligi, bilim, ko‘nikma, mustaqillik va javobgarlik darajasi bo‘yicha tasniflovchi ramka."
+        },
+        {
+            "short": "NQAAE",
+            "full": "National Quality Assurance Agency for Education",
+            "note": "O‘zbekiston Respublikasi Prezidenti Administratsiyasi huzuridagi Ta’lim sifatini ta’minlash milliy agentligining inglizcha qisqartirilgan nomi."
+        },
+        {
+            "short": "NQF",
+            "full": "National Qualifications Framework",
+            "note": "Milliy malaka ramkasining inglizcha nomi. Saytning o‘zbekcha talqinida MMR shakli qo‘llanadi."
+        },
+        {
+            "short": "PDF",
+            "full": "Portable Document Format",
+            "note": "Hujjatning qurilma va dasturiy ta’minotdan qat’i nazar bir xil ko‘rinishda ochilishini ta’minlaydigan elektron format."
+        },
+        {
+            "short": "URI",
+            "full": "Uniform Resource Identifier",
+            "note": "Elektron resursni internet muhitida aniqlash uchun foydalaniladigan yagona manzil yoki identifikator."
+        },
+        {
+            "short": "UUID",
+            "full": "Universally Unique Identifier",
+            "note": "Axborot tizimidagi obyektga avtomatik beriladigan universal noyob texnik identifikator."
+        },
+        {
+            "short": "UZQ",
+            "full": "Uzbekistan Qualification",
+            "note": "O‘zbekiston malakasi identifikatori uchun qo‘llanadigan shartli prefiks. Masalan: UZQ - 3-0212-001."
         }
-    };
+    ];
 
-    new ApexCharts(document.querySelector("#barChart"), optionsBar).render();
+    // ===== Abbreviation tooltips =====
+    // Scans text nodes for any known abbreviation (case-sensitive, whole-word)
+    // and inserts a small "?" badge after it. Hovering the badge shows a
+    // custom tooltip with the full name + note.
+    (function initAbbrTooltips() {
+        if (!abbreviations.length) return;
+
+        // Sort by length desc so longer keys (e.g. "ISCED-F") match before
+        // shorter substrings (e.g. "ISCO").
+        const sorted = [...abbreviations].sort((a, b) => b.short.length - a.short.length);
+        const keys = sorted.map(a => a.short);
+        // Escape regex special chars and build a whole-word, case-sensitive pattern.
+        const pattern = new RegExp(
+            '\\b(' + keys.map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')\\b',
+            'g'
+        );
+        const lookup = new Map(sorted.map(a => [a.short, a]));
+
+        // Elements whose text we should NOT scan (avoid breaking scripts, inputs, etc.)
+        const SKIP_TAGS = new Set([
+            'SCRIPT', 'STYLE', 'NOSCRIPT', 'TEXTAREA', 'INPUT', 'SELECT',
+            'OPTION', 'CODE', 'PRE', 'KBD', 'SAMP'
+        ]);
+
+        // TreeWalker to iterate only text nodes.
+        const root = document.querySelector('.qualification-sidebar');
+        if (!root) return;
+
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+            acceptNode(node) {
+                if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+                let parent = node.parentNode;
+                // Skip nodes inside .abbr-badge / .abbr-tooltip themselves.
+                if (parent.closest && parent.closest('.abbr-badge, .abbr-tooltip')) {
+                    return NodeFilter.FILTER_REJECT;
+                }
+                if (parent && SKIP_TAGS.has(parent.nodeName)) return NodeFilter.FILTER_REJECT;
+                if (!pattern.test(node.nodeValue)) return NodeFilter.FILTER_REJECT;
+                // Reset lastIndex because of the .test() above.
+                pattern.lastIndex = 0;
+                return NodeFilter.FILTER_ACCEPT;
+            }
+        });
+
+        const targets = [];
+        let n;
+        while ((n = walker.nextNode())) targets.push(n);
+
+        targets.forEach(node => {
+            const text = node.nodeValue;
+            const frag = document.createDocumentFragment();
+            let last = 0;
+            let m;
+            pattern.lastIndex = 0;
+            while ((m = pattern.exec(text)) !== null) {
+                const matched = m[1];
+                // Text before the match
+                if (m.index > last) {
+                    frag.appendChild(document.createTextNode(text.slice(last, m.index)));
+                }
+                // The abbreviation itself (keep original text)
+                frag.appendChild(document.createTextNode(matched));
+                // Badge
+                frag.appendChild(buildBadge(lookup.get(matched)));
+                last = m.index + matched.length;
+            }
+            // Trailing text
+            if (last < text.length) {
+                frag.appendChild(document.createTextNode(text.slice(last)));
+            }
+            if (frag.childNodes.length) {
+                node.parentNode.replaceChild(frag, node);
+            }
+        });
+
+        function buildBadge(abbr) {
+            const badge = document.createElement('span');
+            badge.className = 'abbr-badge';
+            badge.setAttribute('role', 'button');
+            badge.setAttribute('tabindex', '0');
+            badge.setAttribute('aria-label', abbr.short + ' — ' + abbr.full);
+            badge.textContent = '?';
+
+            const tip = document.createElement('span');
+            tip.className = 'abbr-tooltip';
+
+            const shortEl = document.createElement('span');
+            shortEl.className = 'abbr-tooltip__short';
+            shortEl.textContent = abbr.short;
+
+            const fullEl = document.createElement('span');
+            fullEl.className = 'abbr-tooltip__full';
+            fullEl.textContent = abbr.full;
+
+            const noteEl = document.createElement('span');
+            noteEl.className = 'abbr-tooltip__note';
+            noteEl.textContent = abbr.note;
+
+            tip.appendChild(shortEl);
+            tip.appendChild(fullEl);
+            tip.appendChild(noteEl);
+            badge.appendChild(tip);
+
+            // Show/hide on hover + focus (keyboard accessible).
+            const open = () => tip.classList.add('is-open');
+            const close = () => tip.classList.remove('is-open');
+            badge.addEventListener('mouseenter', open);
+            badge.addEventListener('mouseleave', close);
+            badge.addEventListener('focus', open);
+            badge.addEventListener('blur', close);
+
+            return badge;
+        }
+    })();
 
 </script>
 

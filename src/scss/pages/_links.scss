@@ -3,7 +3,11 @@
 .links {
 
     &-section {
-        padding: 16px 0;
+        padding: 30px 0;
+
+        @include devices(sm) {
+            padding: 20px 0;
+        }
 
         &-main {
             border-radius: 24px;
@@ -11,6 +15,11 @@
             background: #FFFFFF;
             border: 1px solid var(--gray-100, #F3F4F6);
             box-shadow: 0px 1px 2px 0px #0A0D120D;
+
+            @include devices(sm) {
+                padding: 16px;
+                border-radius: 16px;
+            }
 
             &-subtitle {
                 display: flex;
@@ -21,6 +30,10 @@
 
                 h5 {
                     color: #111827;
+
+                    @include devices(md) {
+                        font-size: 16px;
+                    }
                 }
 
                 a {
@@ -31,9 +44,16 @@
 
                     i {
                         font-size: 16px;
+
+                        @include devices(md) {
+                            font-size: 14px;
+                        }
+                    }
+
+                    @include devices(md) {
+                        font-size: 14px; 
                     }
                 }
-
             }
 
             &-wrapper {
@@ -41,144 +61,38 @@
                 grid-template-columns: repeat(5, 1fr);
                 gap: 16px;
 
+                @include devices(lg) {
+                    grid-template-columns: repeat(3, 1fr);
+                }
+
+                @include devices(md) {
+                    grid-template-columns: repeat(2, 1fr);
+                    gap: 12px;
+                }
+
+                @include devices(sm) {
+                    grid-template-columns: repeat(1, 1fr);
+                }
+
                 &-card {
+                    --local-border: color-mix(in srgb, var(--local-bg) 20%, #FFFFFF);
+                    --local-card-bg: color-mix(in srgb, var(--local-bg, #2563EB) 10%, #FFFFFF);
+
                     padding: 16px;
-                    background: var(--blue-50, #EFF6FF);
-                    border: 1px solid var(--blue-100, #DBEAFE);
+                    background: var(--local-card-bg);
+                    border: 1px solid var(--local-border);
                     box-shadow: 0px 1px 2px 0px #0A0D120D;
                     border-radius: 16px;
+                    flex-direction: column;
+                    align-items: flex-start;
 
-                    &:nth-child(1) {
-                        background: #EFF6FF;
-                        border-color: #DBEAFE;
-
-                        .links-section-main-wrapper-card-icons-image {
-                            background: #2563EB;
-                        }
-
-                        .links-section-main-wrapper-card-icons-number p {
-                            color: #2563EB;
-                        }
+                    @include devices(sm) {
+                        padding: 12px;
+                        border-radius: 12px;
                     }
 
-                    &:nth-child(2) {
-                        background: var(--sky-50, #F0F9FF);
-                        border-color: #E0F2FE;
-
-                        .links-section-main-wrapper-card-icons-image {
-                            background: #0284C7;
-                        }
-
-                        .links-section-main-wrapper-card-icons-number p {
-                            color: #0284C7;
-                        }
-                    }
-
-                    // 3-card
-                    &:nth-child(3) {
-                        background: #ECFEFF;
-                        border-color: #CFFAFE;
-
-                        .links-section-main-wrapper-card-icons-image {
-                            background: #0891B2;
-                        }
-
-                        .links-section-main-wrapper-card-icons-number p {
-                            color: #0891B2;
-                        }
-                    }
-
-                    // 4-card
-                    &:nth-child(4) {
-                        background: #F0FDFA;
-                        border-color: #CCFBF1;
-
-                        .links-section-main-wrapper-card-icons-image {
-                            background: #0D9488;
-                        }
-
-                        .links-section-main-wrapper-card-icons-number p {
-                            color: #0D9488;
-                        }
-                    }
-
-                    // 5-card
-                    &:nth-child(5) {
-                        background: #ECFDF5;
-                        border-color: #D1FAE5;
-
-                        .links-section-main-wrapper-card-icons-image {
-                            background: #059669;
-                        }
-
-                        .links-section-main-wrapper-card-icons-number p {
-                            color: #059669;
-                        }
-                    }
-
-                    &:nth-child(6) {
-                        background: #EEF2FF;
-                        border-color: #E0E7FF;
-
-                        .links-section-main-wrapper-card-icons-image {
-                            background: #4F46E5;
-                        }
-
-                        .links-section-main-wrapper-card-icons-number p {
-                            color: #4F46E5;
-                        }
-                    }
-
-                    &:nth-child(7) {
-                        background: #F5F3FF;
-                        border-color: #EDE9FE;
-
-                        .links-section-main-wrapper-card-icons-image {
-                            background: #7C3AED;
-                        }
-
-                        .links-section-main-wrapper-card-icons-number p {
-                            color: #7C3AED;
-                        }
-                    }
-
-                    &:nth-child(8) {
-                        background: #FAF5FF;
-                        border-color: #F3E8FF;
-
-                        .links-section-main-wrapper-card-icons-image {
-                            background: #9333EA;
-                        }
-
-                        .links-section-main-wrapper-card-icons-number p {
-                            color: #9333EA;
-                        }
-                    }
-
-                    &:nth-child(9) {
-                        background: #FFFBEB;
-                        border-color: #FEF3C7;
-
-                        .links-section-main-wrapper-card-icons-image {
-                            background: #D97706;
-                        }
-
-                        .links-section-main-wrapper-card-icons-number p {
-                            color: #D97706;
-                        }
-                    }
-
-                    &:nth-child(10) {
-                        background: #FFF1F2;
-                        border-color: #FFE4E6;
-
-                        .links-section-main-wrapper-card-icons-image {
-                            background: #E11D48;
-                        }
-
-                        .links-section-main-wrapper-card-icons-number p {
-                            color: #E11D48;
-                        }
+                    .links-section-main-wrapper-card-icons-number p {
+                        color: var(--local-bg);
                     }
 
                     &-icons {
@@ -187,17 +101,32 @@
                         justify-content: space-between;
                         gap: 10px;
                         margin-bottom: 16px;
+                        width: 100%;
+
+                        @include devices(sm) {
+                            margin-bottom: 12px;
+                        }
 
                         &-image {
-                            background: #2563EB;
                             padding: 10px;
                             border-radius: 16px;
+                            background: var(--local-bg);
 
                             img {
                                 width: 32px;
                                 height: 32px;
                                 object-fit: contain;
                                 aspect-ratio: 1/1;
+
+                                @include devices(sm) {
+                                    width: 24px;
+                                    height: 24px;
+                                }
+                            }
+
+                            @include devices(sm) {
+                                padding: 8px;
+                                border-radius: 12px;
                             }
                         }
 
@@ -207,7 +136,16 @@
                             background: #FFFFFF;
 
                             p {
-                                @include font(#2563EB, 16px, 500);
+                                @include font(gray, 16px, 500);
+
+                                @include devices(md) {
+                                    font-size: 14px;
+                                }
+                            }
+
+                            @include devices(sm) {
+                                padding: 4px 8px;
+                                border-radius: 8px;
                             }
                         }
                     }
@@ -215,10 +153,17 @@
                     &-text {
                         p {
                             @include font(#111827, 20px, 500);
+
+                            @include devices(md) {
+                                font-size: 16px;
+                            }
+
+                            @include devices(sm) {
+                                font-size: 14px;
+                            }
                         }
                     }
                 }
-
             }
         }
     }
@@ -398,8 +343,8 @@
                 gap: 16px;
                 padding: 12px 14px;
                 margin-bottom: 10px;
-                background: var(--blue-50, #EFF6FF);
-                border: 1px solid var(--blue-100, #DBEAFE);
+                background: var(--blue50, #EFF6FF);
+                border: 1px solid var(--blue100, #DBEAFE);
                 border-radius: 16px;
 
                 div {
@@ -461,8 +406,8 @@
                 &-level {
                     span {
                         color: #2563EB;
-                        background: var(--blue-50, #EFF6FF);
-                        border: 1px solid var(--blue-200, #BFDBFE);
+                        background: var(--blue50, #EFF6FF);
+                        border: 1px solid var(--blue200, #BFDBFE);
                     }
                 }
 

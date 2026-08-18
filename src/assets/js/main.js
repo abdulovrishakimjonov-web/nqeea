@@ -1,7 +1,16 @@
+function formatCountNumber(value) {
+    // Group digits in threes with a space, e.g. 1000000 -> "1 000 000".
+    // Negative numbers keep their leading minus sign.
+    const sign = value < 0 ? '-' : ''
+    const digits = Math.abs(value).toString()
+    const grouped = digits.replace(/\B(?=(\d{3})+(?!\d))/g, ' ')
+    return `${sign}${grouped}`
+}
+
 function formatCountValue(value, el) {
     const prefix = (el.dataset.countPrefix || '').replace(/ {2,}/g, ' ')
     const postfix = (el.dataset.countPostfix || '').replace(/ {2,}/g, ' ')
-    return `${prefix}${value}${postfix}`
+    return `${prefix}${formatCountNumber(value)}${postfix}`
 }
 
 function isInvalidCount(raw) {
@@ -291,24 +300,35 @@ function initFaqs() {
 
     let active
     const itemsAfterReset = document.querySelectorAll('.faq-item')
-    itemsAfterReset.forEach(item => {
+    // Only manage items that are currently visible — i.e. not inside a
+    // hidden tab panel. Items in hidden panels are left untouched so
+    // switching tabs doesn't collapse FAQs the user opened elsewhere.
+    const visibleItems = [...itemsAfterReset].filter(
+        item => !item.closest('[hidden], .tab-panel[hidden]')
+    )
+
+    visibleItems.forEach(item => {
         item.classList.remove('active')
         const answer = item.querySelector('.answer')
         if (answer) answer.style.maxHeight = '0px'
     })
-    if (!itemsAfterReset.length) return
+    if (!visibleItems.length) return
 
-    const first = itemsAfterReset[0]
-    first.classList.add('active')
+    // Auto-open the first item on load, unless it's marked as an exception
+    // with the `no-active` class — in which case skip opening anything.
+    const first = visibleItems.find(item => !item.classList.contains('no-active'))
+    const activeState = { current: null }
 
-    const firstAnswer = first.querySelector('.answer')
-    if (firstAnswer) firstAnswer.style.maxHeight = firstAnswer.scrollHeight + 0 + 'px'
+    if (first) {
+        first.classList.add('active')
 
-    active = first
+        const firstAnswer = first.querySelector('.answer')
+        if (firstAnswer) firstAnswer.style.maxHeight = firstAnswer.scrollHeight + 0 + 'px'
 
-    const activeState = { current: active }
+        activeState.current = first
+    }
 
-    itemsAfterReset.forEach(item => {
+    visibleItems.forEach(item => {
         item.addEventListener('click', e => {
             if (e.target.closest('.answer')) return
             handleFaqClick(item, activeState)
@@ -452,75 +472,3 @@ window.switchToTabByIndex = function (system, i) {
 document.addEventListener('DOMContentLoaded', initApp)
 window.addEventListener('load', initAppOnFullLoad)
 
-
-var options = {
-  series: [55, 25, 18, 13, 12, 15],
-
-  chart: {
-    type: 'donut',
-    width: 450,
-  },
-
-  labels: [
-    "E'lon qilingan",
-    "Monitoring ostida",
-    "Qayta ko'rib chiqilmoqda",
-    "Muddati tugagan",
-    "To'xtatilgan",
-    "Bekor qilingan"
-  ],
-
-  colors: ['#059669', '#9333EA', '#3B82F6', '#4F46E5', '#DC2626', '#9CA3AF'],
-
-  plotOptions: {
-    pie: {
-      borderRadius: 10,
-      spacing: 5,
-      donut: {
-        size: '68%',
-        labels: {
-          show: true,
-          total: {
-            show: true,
-            label: 'Total Orders',
-          },
-        },
-      },
-    },
-  },
-
-  stroke: {
-    width: 0,
-  },
-
-  dataLabels: {
-    enabled: false,
-  },
-
-  legend: {
-    show: true,
-    position: 'right',
-    offsetX: 0,
-    itemMargin: {
-      vertical: 10
-    }
-  },
-
-  title: {
-    align: 'left',
-  },
-
-  responsive: [
-    {
-      breakpoint: 480,
-      options: {
-        chart: {
-          width: 450,
-        },
-      },
-    },
-  ],
-};
-
-var chart = new ApexCharts(document.querySelector('#chart'), options);
-chart.render();

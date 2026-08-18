@@ -3,13 +3,15 @@
     flex-direction: row;
     align-items: center;
     padding: 8px 16px;
-    border-radius: 99px;
-    color: white;
+    border-radius: 16px;
+    color: var(--gray900);
     font-size: 16px;
-    background: transparent;
+    background: white;
     box-shadow: 0px -2px 1.5px 0px #00000033 inset;
     border: 1px solid transparent;
     transition: all .2s ease;
+    border: 1px solid var(--gray-200, #E5E7EB);
+    box-shadow: 0px -5px 5px 0px #F6F6F6 inset;
 
     i {
         color: inherit;
@@ -71,7 +73,25 @@
     }
 
     &-blue {
-        border: 1px solid var(--blue-200, #BFDBFE);
-        background: var(--blue-50, #EFF6FF);
+        border: 2px solid #60a5fa;
+        box-shadow: 0 -5px 5px 0 var(--blue600) inset;
+        color: white;
+        background: #3b82f6;
+        min-height: 38px;
+        padding: 0 12px;
+        border-radius: 16px;
+
+        &.active {
+            background: linear-gradient(270deg,
+                    #3B82F6 0%,
+                    #1E3A8A 100%);
+            border: none;
+            box-shadow: none;
+
+            i {
+                transform: rotate(45deg);
+
+            }
+        }
     }
 }

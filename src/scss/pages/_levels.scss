@@ -1,53 +1,281 @@
 @use '../config/mixins' as *;
 
 .levels {
-   
-    &-subtitle {
-        background: #FFFFFF;
-        border: 1px solid var(--gray-100, #F3F4F6);
-        box-shadow: 0px 1px 2px 0px #0A0D120D;
-        border-radius: 24px;
-        padding: 20px;
+    table {
+        tr {
+            td {
+                vertical-align: top !important;
+            }
+        }
+    }
+
+    &-main {
+        display: grid;
+        grid-template-columns: 694px 1fr;
+        gap: 16px;
+        width: 100%;
         margin-bottom: 16px;
 
-        h5 {
-            color: #111827;
-            margin-bottom: 10px;
+        @include devices(xl) {
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
 
-            span {
-                color: #1E40AF;
+        &-item {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+
+            @include devices(sm) {
+                gap: 12px;
+            }
+
+            &-content {
+                background: #FFFFFF;
+                border: 1px solid var(--gray-100, #F3F4F6);
+                box-shadow: 0px 1px 2px 0px #0A0D120D;
+                padding: 20px;
+                border-radius: 24px;
+
+                @include devices(sm) {
+                    padding: 16px;
+                    border-radius: 16px;
+                }
+
+                h4 {
+                    @include font(#111827, 24px, 500);
+                    margin-bottom: 10px;
+
+                    @include devices(sm) {
+                        @include font(#111827, 18px, 500);
+                        margin-bottom: 8px;
+                    }
+
+                    span {
+                        color: #1E40AF;
+                    }
+                }
+
+                &-text {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 20px;
+
+                    @include font(#4B5563, 18px, 400);
+
+                    @include devices(sm) {
+                        gap: 12px;
+                        @include font(#4B5563, 14px, 400);
+                    }
+
+                    span {
+                        color: #2563EB;
+                    }
+                }
+            }
+
+            &-wrapper {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 16px;
+
+                @include devices(sm) {
+                    grid-template-columns: 1fr;
+                    gap: 12px;
+                }
+
+                &-card {
+                    background: #FFFFFF;
+                    border: 1px solid var(--gray-100, #F3F4F6);
+                    box-shadow: 0px 1px 2px 0px #0A0D120D;
+                    padding: 20px;
+                    border-radius: 24px;
+                    background-repeat: no-repeat;
+                    background-position: right bottom;
+
+                    @include devices(sm) {
+                        padding: 16px;
+                        border-radius: 16px;
+                        background-size: 60px auto;
+                    }
+
+                    &-title {
+                        display: flex;
+                        align-items: center;
+                        gap: 10px;
+                        margin-bottom: 8px;
+
+                        @include devices(sm) {
+                            gap: 8px;
+                            margin-bottom: 6px;
+                        }
+
+                        img {
+                            font-size: 28px;
+                            width: 28px;
+                            height: 28px;
+
+                            @include devices(sm) {
+                                font-size: 22px;
+                            }
+                        }
+
+                        h5 {
+                            @include font(#3B82F6, 18px, 500);
+
+                            @include devices(sm) {
+                                @include font(#3B82F6, 16px, 500);
+                            }
+                        }
+                    }
+
+                    p {
+                        @include font(#4B5563, 16px, 400);
+
+                        @include devices(sm) {
+                            @include font(#4B5563, 14px, 400);
+                        }
+                    }
+
+                    &:nth-child(1) {
+
+                        .mmr-levels-main-item-wrapper-card-title {
+
+                            b,
+                            i {
+                                color: #3B82F6;
+                            }
+                        }
+                    }
+
+                    &:nth-child(2) {
+
+                        .mmr-levels-main-item-wrapper-card-title {
+
+                            b,
+                            i {
+                                color: #0EA5E9;
+                            }
+                        }
+                    }
+
+                    &:nth-child(3) {
+
+                        .mmr-levels-main-item-wrapper-card-title {
+
+                            b,
+                            i {
+                                color: #06B6D4;
+                            }
+                        }
+                    }
+
+                    &:nth-child(4) {
+
+                        .mmr-levels-main-item-wrapper-card-title {
+
+                            b,
+                            i {
+                                color: #14B8A6;
+                            }
+                        }
+                    }
+                }
             }
         }
 
-        p {
-            @include font(#4B5563, 18px, 400);
-        }
-    }
+        &-image {
+            position: relative;
+            overflow: hidden;
+            background: #FFFFFF;
+            border: 1px solid var(--gray-100, #F3F4F6);
+            box-shadow: 0px 1px 2px 0px #0A0D120D;
+            padding: 48px 20px;
+            border-radius: 24px;
 
-    &-image {
-        background: #FFFFFF;
-        border: 1px solid var(--gray-100, #F3F4F6);
-        box-shadow: 0px 1px 2px 0px #0A0D120D;
-        border-radius: 24px;
-        padding: 30px;
-        margin-bottom: 16px;
+            @include devices(sm) {
+                padding: 24px 16px;
+                border-radius: 16px;
+                min-height: 250px;
+            }
 
-        img {
-            width: 100%;
-            height: auto;
-            object-fit: cover;
-        }
-    }
+            &::before,
+            &::after {
+                content: "";
+                position: absolute;
+                top: 0;
 
-    &-text {
-        background: #FFFFFF;
-        border: 1px solid var(--gray-100, #F3F4F6);
-        box-shadow: 0px 1px 2px 0px #0A0D120D;
-        border-radius: 24px;
-        padding: 20px 38px;
-        
-        p {
-            @include font(#4B5563, 18px, 400);
+                width: 100%;
+                height: 100%;
+
+                background-repeat: no-repeat;
+
+                pointer-events: none;
+                z-index: 0;
+            }
+
+            &::before {
+                left: 0;
+                background-image: url("../images/mmr-levels-bg-2.png");
+                background-position: left top;
+
+                @include devices(sm) {
+                    background-size: contain;
+                }
+            }
+
+            &::after {
+                right: 0;
+                background-image: url("../images/mmr-levels-bg-1.png");
+                background-position: right top;
+
+                @include devices(sm) {
+                    background-size: contain;
+                }
+            }
+
+            > * {
+                position: relative;
+                z-index: 1;
+            }
+
+            &-picture {
+                position: relative;
+                display: block;
+                width: 100%;
+            }
+
+            img {
+                width: 100%;
+                height: fit-content;
+                object-fit: contain;
+
+                @include devices(sm) {
+                    max-height: 300px;
+                }
+            }
+
+            &-overlay {
+                position: absolute;
+                left: 0;
+                bottom: 0;
+                width: 100%;
+                height: 100%;
+                z-index: 2;
+
+                a {
+                    cursor: pointer;
+
+                    path {
+                        fill: transparent;
+                        transition: fill 0.2s ease;
+                    }
+
+                    &:hover path {
+                        fill: rgba(30, 64, 175, 0.12);
+                    }
+                }
+            }
         }
     }
 }

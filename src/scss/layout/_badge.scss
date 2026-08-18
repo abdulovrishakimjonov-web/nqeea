@@ -1,11 +1,14 @@
 .badge {
    padding: 4px 12px;
    border-radius: 11px;
+   font-weight: 500;
+   font-size: 14px;
+   line-height: 130%;
 
    &-blue {
-      background: var(--blue-50, #EFF6FF);
+      background: var(--blue50, #EFF6FF);
       color: var(--blue600);
-      border: 1px solid var(--blue-200, #BFDBFE)
+      border: 1px solid var(--blue200, #BFDBFE)
    }
 
    &-green {

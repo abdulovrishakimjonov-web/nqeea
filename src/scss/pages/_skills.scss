@@ -48,8 +48,9 @@
                         p {
                             padding: 5px 12px;
                             background: #EFF6FF;
-                            border: 1px solid var(--blue-200, #BFDBFE);
-                            border-radius: 11px;                            @include font(#2563EB, 16px, 500);
+                            border: 1px solid var(--blue200, #BFDBFE);
+                            border-radius: 11px;
+                            @include font(#2563EB, 16px, 500);
 
                         }
                     }
@@ -104,5 +105,5 @@
         }
     }
 
-    
+
 }

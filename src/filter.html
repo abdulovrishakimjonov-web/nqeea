@@ -21,13 +21,13 @@
 
                     <div class="filter-controls__select" data-select="daraja">
                         <button type="button" class="filter-controls__select-toggle">
-                            <span data-label>Malaka darajasi</span>
+                            <span data-label class="body8">Malaka darajasi</span>
                             <i class="i-dropdown"></i>
                         </button>
                         <div class="filter-controls__select-menu">
-                            <div class="filter-controls__select-option" data-value="boshlangich">Boshlang'ich</div>
-                            <div class="filter-controls__select-option" data-value="orta">O'rta</div>
-                            <div class="filter-controls__select-option" data-value="yuqori">Yuqori</div>
+                            <div class="filter-controls__select-option body8" data-value="boshlangich">Boshlang'ich</div>
+                            <div class="filter-controls__select-option  body8" data-value="orta">O'rta</div>
+                            <div class="filter-controls__select-option body8" data-value="yuqori">Yuqori</div>
                         </div>
                     </div>
 
@@ -37,47 +37,45 @@
                             <i class="i-dropdown"></i>
                         </button>
                         <div class="filter-controls__select-menu">
-                            <div class="filter-controls__select-option" data-value="it">Axborot texnologiyalari</div>
-                            <div class="filter-controls__select-option" data-value="qh">Qishloq xo'jaligi</div>
-                            <div class="filter-controls__select-option" data-value="sanoat">Sanoat</div>
-                            <div class="filter-controls__select-option" data-value="talim">Ta'lim</div>
+                            <div class="filter-controls__select-option body8" data-value="it">Axborot texnologiyalari</div>
+                            <div class="filter-controls__select-option body8 data-value="qh">Qishloq xo'jaligi</div>
+                            <div class="filter-controls__select-option body8" data-value="sanoat">Sanoat</div>
+                            <div class="filter-controls__select-option body8" data-value="talim">Ta'lim</div>
                         </div>
                     </div>
 
                     <div class="filter-controls__select" data-select="turi">
                         <button type="button" class="filter-controls__select-toggle">
-                            <span data-label>Malaka turi</span>
+                            <span data-label class=" body8">Malaka turi</span>
                             <i class="i-dropdown"></i>
                         </button>
                         <div class="filter-controls__select-menu">
-                            <div class="filter-controls__select-option" data-value="kasbiy">Kasbiy</div>
-                            <div class="filter-controls__select-option" data-value="umumiy">Umumiy</div>
+                            <div class="filter-controls__select-option body8" data-value="kasbiy">Kasbiy</div>
+                            <div class="filter-controls__select-option body8" data-value="umumiy">Umumiy</div>
                         </div>
                     </div>
 
                     <div class="filter-controls__select" data-select="holati">
                         <button type="button" class="filter-controls__select-toggle">
-                            <span data-label>Holati</span>
+                            <span data-label v-cloak body8>Holati</span>
                             <i class="i-dropdown"></i>
                         </button>
                         <div class="filter-controls__select-menu">
-                            <div class="filter-controls__select-option" data-value="faol">Faol</div>
-                            <div class="filter-controls__select-option" data-value="nofaol">Nofaol</div>
-                            <div class="filter-controls__select-option" data-value="muddati">Muddati tugagan</div>
+                            <div class="filter-controls__select-option body8" data-value="faol">Faol</div>
+                            <div class="filter-controls__select-option body8" data-value="nofaol">Nofaol</div>
+                            <div class="filter-controls__select-option body8" data-value="muddati">Muddati tugagan</div>
                         </div>
                     </div>
 
                     <button type="button" class="filter-controls__toggle-btn" id="advancedToggle">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-                            <path d="M4 6h16M7 12h10M10 18h4" stroke="currentColor" stroke-width="2"
-                                stroke-linecap="round" />
-                        </svg>
+                        <i class="i-filter"></i>
                         Filter
                     </button>
                 </div>
 
                 <div class="filter-active" id="activeFilters" hidden>
                     <span class="filter-active__label">Faol filterlar:</span>
+                    
                     <div class="filter-active__chips" id="activeChips"></div>
                     <button type="button" class="filter-active__clear" id="clearAll">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
@@ -91,6 +89,7 @@
                 <div class="filter-panel" id="advancedPanel" hidden>
                     <div class="filter-panel__head">
                         <span class="filter-panel__title">Filter</span>
+                        <div class="filter-panel-line"></div>
                         <button type="button" class="filter-panel__reset" id="resetPanel">
                             <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
                                 <path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5" stroke="currentColor" stroke-width="2"
@@ -215,10 +214,10 @@
                         </div>
                         <div class="tab-navigation ms-0 mb-3" data-tab-system="1">
                             <button class="tab-button" data-tab-system="1">
-                                <img src="@/images/grid.svg" alt="">
+                                <i class="i-grid"></i>
                             </button>
                             <button class="tab-button" data-tab-system="1">
-                                <img src="./images/flex.svg" alt="">
+                                <i class="i-flex"></i>
                             </button>
                         </div>
                     </div>
