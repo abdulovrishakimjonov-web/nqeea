@@ -42,9 +42,7 @@
                 object-position: center;
                 -webkit-mask-image: linear-gradient(to right,
                         rgba(0, 0, 0, 1) 50%,
-                        /* fully visible until halfway */
                         rgba(0, 0, 0, 0) 100%
-                        /* fade out to transparent */
                     );
                 -webkit-mask-repeat: no-repeat;
                 -webkit-mask-size: cover;

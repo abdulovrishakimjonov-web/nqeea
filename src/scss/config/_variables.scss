@@ -54,13 +54,4 @@
     --height-header: 76px;
     --width-sidebar: 330px;
     --width-container: 1680px;
-
-    @include devices(lg) {
-        --width-container: 1024px;
-    }
-
-    @include devices(md) {
-        --width-container: 800px;
-        --height-header: 120px;
-    }
 }

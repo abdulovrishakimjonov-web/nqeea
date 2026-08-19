@@ -6,6 +6,10 @@
     grid-template-columns: repeat(2, 1fr);
     gap: 16px;
 
+    @include devices(md) {
+        grid-template-columns: 1fr;
+    }
+
     &-item {
         width: 100%;
         display: flex;
@@ -27,6 +31,23 @@
         background: #EFF6FF;
         border: 1px solid #DBEAFE;
         border-radius: 12px;
+
+        @include devices(md) {
+            align-items: flex-start;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        @include devices(sm) {
+            padding: 18px;
+            border-radius: 18px;
+        }
+    }
+
+    &-download {
+        @include devices(md) {
+            width: 100%;
+        }
     }
 
     &-title {
@@ -44,21 +65,27 @@
     }
 
     &-icon {
-
         i {
             color: #347ff2;
             font-size: 20px;
         }
-
     }
 
     &-label {
         color: #566276;
+
+        @include devices(sm) {
+            font-size: 15px;
+        }
     }
 
     &-name {
         margin: 0 0 6px;
         color: #172033;
+
+        @include devices(sm) {
+            font-size: 22px;
+        }
     }
 
     &-registry {
@@ -76,11 +103,14 @@
         }
     }
 
-
     &-content {
         display: grid;
         grid-template-columns: 2fr 1fr;
         gap: 8px;
+
+        @include devices(md) {
+            grid-template-columns: 1fr;
+        }
     }
 
     &-jobs,
@@ -90,6 +120,11 @@
         border: 1px solid #e9ebef;
         border-radius: 12px;
         box-shadow: 0 2px 8px rgba(20, 30, 50, 0.04);
+
+        @include devices(sm) {
+            padding: 18px;
+            border-radius: 18px;
+        }
     }
 
     &-section-title {
@@ -134,51 +169,17 @@
             &:last-child {
                 margin-bottom: 0;
             }
+
+            @include devices(sm) {
+                font-size: 16px;
+            }
         }
     }
 
     &-organization-name {
         color: var(--gray-800, #1F2937);
 
-    }
-
-    @media (max-width: 991px) {
-        &-header {
-            align-items: flex-start;
-            flex-direction: column;
-        }
-
-        &-download {
-            width: 100%;
-        }
-
-        &-content {
-            grid-template-columns: 1fr;
-        }
-    }
-
-    @media (max-width: 576px) {
-
-        &-header,
-        &-jobs,
-        &-organization {
-            padding: 18px;
-            border-radius: 18px;
-        }
-
-        &-name {
-            font-size: 22px;
-        }
-
-        &-label {
-            font-size: 15px;
-        }
-
-        &-jobs-list li {
-            font-size: 16px;
-        }
-
-        &-organization-name {
+        @include devices(sm) {
             font-size: 17px;
         }
     }
@@ -193,6 +194,13 @@
     box-shadow: 0px 1px 2px 0px #0A0D120D;
     padding: 16px;
     border-radius: 24px;
+
+    @include devices(sm) {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        padding: 12px;
+    }
 
     &-search {
         position: relative;

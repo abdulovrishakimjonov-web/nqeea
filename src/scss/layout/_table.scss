@@ -1,13 +1,19 @@
 @use '../config/mixins' as *;
 
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin-bottom: 16px;
+}
+
 table {
     border-spacing: 0 8px;
     border-collapse: separate;
+    width: 100%;
 
     thead {
         tr {
-
-
             th {
                 padding: 14px;
                 white-space: nowrap;
@@ -15,14 +21,27 @@ table {
                 background: #DBEAFE;
                 overflow: hidden;
 
+                @include devices(md) {
+                    padding: 10px 12px;
+                    font-size: 14px;
+                }
+
+                @include devices(sm) {
+                    padding: 8px 10px;
+                    font-size: 13px;
+                }
+
                 &:first-of-type {
                     border-radius: 16px 0 0 16px;
                     max-width: 160px;
+
+                    @include devices(sm) {
+                        max-width: 120px;
+                    }
                 }
 
                 &:last-of-type {
                     border-radius: 0 16px 16px 0;
-
                 }
             }
         }
@@ -36,6 +55,16 @@ table {
                 border-top: 1px solid #e5e6e7;
                 border-bottom: 1px solid #e5e6e7;
                 vertical-align: middle;
+
+                @include devices(md) {
+                    padding: 12px;
+                    font-size: 14px;
+                }
+
+                @include devices(sm) {
+                    padding: 10px 8px;
+                    font-size: 13px;
+                }
 
                 &:has(.number) {
                     padding: 0 !important;
@@ -53,6 +82,17 @@ table {
                     padding: 20px;
                     margin: -4px auto 0;
                     position: relative;
+
+                    @include devices(md) {
+                        padding: 14px 16px;
+                        border-radius: 0 0 18px 18px;
+                    }
+
+                    @include devices(sm) {
+                        padding: 10px 12px;
+                        border-radius: 0 0 14px 14px;
+                        font-size: 12px;
+                    }
 
                     &::before {
                         content: '';
@@ -93,14 +133,31 @@ table {
                         gap: 6px;
                         font-size: 15px !important;
 
+                        @include devices(md) {
+                            font-size: 14px !important;
+                            gap: 4px;
+                        }
+
+                        @include devices(sm) {
+                            font-size: 12px !important;
+                        }
+
                         div {
                             color: var(--teal500);
                             padding-left: 12px;
+
+                            @include devices(sm) {
+                                padding-left: 8px;
+                            }
                         }
 
                         span {
                             padding-left: 16px;
                             position: relative;
+
+                            @include devices(sm) {
+                                padding-left: 10px;
+                            }
                         }
                     }
                 }
@@ -109,16 +166,17 @@ table {
                     border-left: 1px solid #e5e6e7;
                     border-radius: 16px 0 0 16px;
                     max-width: 160px;
+
+                    @include devices(sm) {
+                        max-width: 120px;
+                    }
                 }
 
                 &:last-of-type {
                     border-right: 1px solid #e5e6e7;
                     border-radius: 0 16px 16px 0;
-
                 }
             }
         }
     }
-
-
 }

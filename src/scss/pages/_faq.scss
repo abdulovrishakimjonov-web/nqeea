@@ -14,8 +14,17 @@
         box-sizing: border-box;
         transition: all 0.4s;
 
+        @include devices(sm) {
+            padding: 10px;
+            border-radius: 12px;
+        }
+
         &:not(:last-child) {
             margin-bottom: 12px;
+
+            @include devices(sm) {
+                margin-bottom: 8px;
+            }
         }
 
         .question {
@@ -31,6 +40,15 @@
             line-height: 28px;
             @extend .body1 !optional;
 
+            @include devices(md) {
+                line-height: 24px;
+            }
+
+            @include devices(sm) {
+                line-height: 20px;
+                gap: 8px;
+            }
+
             i {
                 width: 40px;
                 height: 40px;
@@ -41,8 +59,15 @@
                 transform: rotate(0deg);
                 background: #F3F4F6;
                 transition: all .4s ease;
-            }
+                flex-shrink: 0;
 
+                @include devices(sm) {
+                    width: 32px;
+                    height: 32px;
+                    font-size: 18px;
+                    padding: 6px;
+                }
+            }
         }
 
         hr {
@@ -59,13 +84,10 @@
             transition: all 0.4s ease;
             max-height: 0;
             opacity: 0;
-            // overflow: hidden;
             padding: 0;
             margin: 0;
             width: 100%;
             counter-reset: item;
-            // display: flex;
-            // flex-direction: column;
             gap: 18px;
             overflow: hidden;
 
@@ -77,9 +99,17 @@
                 font-size: 20px;
                 line-height: 1.6;
 
+                @include devices(md) {
+                    font-size: 18px;
+                }
+
+                @include devices(sm) {
+                    font-size: 15px;
+                    line-height: 1.5;
+                    gap: 8px;
+                }
+
                 &::before {
-                    // counter-increment: item;
-                    // content: counter(item);
                     flex-shrink: 0;
                     width: 32px;
                     height: 32px;
@@ -89,18 +119,18 @@
                     font-size: 16px;
                     font-weight: 500;
                     line-height: 1;
+
+                    @include devices(sm) {
+                        width: 26px;
+                        height: 26px;
+                        font-size: 13px;
+                    }
                 }
             }
-
-            // a{
-
-            // }
         }
-
 
         &.active {
             background-color: white;
-
 
             hr {
                 width: 100%;
@@ -112,6 +142,10 @@
                 color: var(--black);
                 margin-bottom: 16px;
 
+                @include devices(sm) {
+                    margin-bottom: 10px;
+                }
+
                 i {
                     transform: rotate(-45deg);
                 }
@@ -120,8 +154,6 @@
             .answer {
                 color: var(--black);
                 opacity: 1;
-                // display: flex;
-                // flex-direction: column;
                 gap: 12px;
             }
         }

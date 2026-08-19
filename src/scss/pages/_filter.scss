@@ -51,6 +51,7 @@
         .search-wrapper {
             flex: 1;
             width: 100%;
+
         }
 
         .select-wrapper {
@@ -317,7 +318,7 @@
             align-items: center;
 
             @include devices(md) {
-                display: none; 
+                display: none;
             }
 
             a {

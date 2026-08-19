@@ -3,7 +3,8 @@
 .about {
     &-section {
         padding: 16px 0;
-display: none;
+        display: none; 
+
         &-main {
             display: flex;
             align-items: center;
@@ -14,6 +15,15 @@ display: none;
             box-shadow: 0 1px 2px rgba(10, 13, 18, .05);
             background: #fff;
             margin-bottom: 16px;
+
+            @include devices(lg) {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            @include devices(sm) {
+                border-radius: 16px;
+            }
 
             &::before {
                 content: "";
@@ -28,10 +38,6 @@ display: none;
                 z-index: 1;
             }
 
-            @include devices(lg) {
-                flex-direction: column;
-            }
-
             &-left {
                 flex: 0 0 46%;
                 padding: 20px;
@@ -41,10 +47,18 @@ display: none;
                     padding: 24px;
                 }
 
+                @include devices(sm) {
+                    padding: 16px;
+                }
+
                 &-title {
                     h5 {
                         color: #111827;
                         margin-bottom: 18px;
+
+                        @include devices(md) {
+                            margin-bottom: 12px;
+                        }
 
                         span {
                             display: block;
@@ -58,8 +72,20 @@ display: none;
                         @include font(#4B5563, 18px, 400);
                         line-height: 130%;
 
+                        @include devices(md) {
+                            @include font(#4B5563, 16px, 400);
+                        }
+
+                        @include devices(sm) {
+                            @include font(#4B5563, 14px, 400);
+                        }
+
                         &:not(:last-child) {
                             margin-bottom: 16px;
+
+                            @include devices(sm) {
+                                margin-bottom: 10px;
+                            }
                         }
                     }
                 }
@@ -76,9 +102,22 @@ display: none;
 
                 background: linear-gradient(135deg, #3B82F6 0%, #0B2E6B 100%);
 
+                @include devices(xl) {
+                    padding: 40px 20px 40px 120px;
+                }
+
+                @include devices(lg) {
+                    padding: 32px 24px;
+                }
+
                 @include devices(md) {
                     grid-template-columns: 1fr;
-                    padding: 24px 24px 24px 40px;
+                    padding: 24px;
+                }
+
+                @include devices(sm) {
+                    padding: 16px;
+                    gap: 12px;
                 }
 
                 &::before {
@@ -91,6 +130,10 @@ display: none;
                     background: #9ABDF4;
                     transform: skewX(-14deg);
                     z-index: 3;
+
+                    @include devices(lg) {
+                        display: none; 
+                    }
                 }
 
                 &::after {
@@ -103,11 +146,23 @@ display: none;
                     background: #fff;
                     transform: skewX(-14deg);
                     z-index: 2;
+
+                    @include devices(lg) {
+                        display: none;
+                    }
                 }
 
                 .right {
                     position: relative;
                     right: 91px;
+
+                    @include devices(xl) {
+                        right: 40px;
+                    }
+
+                    @include devices(lg) {
+                        right: 0;
+                    }
                 }
 
                 &-item {
@@ -120,6 +175,7 @@ display: none;
                     padding: 16px;
                     min-height: 106px;
                     max-width: 350px;
+                    width: 100%;
                     border-radius: 16px;
                     background: #FFFFFF26;
                     border: 1px solid #FFFFFF26;
@@ -127,6 +183,17 @@ display: none;
                     transition: background .25s ease, transform .25s ease;
                     background-repeat: no-repeat;
                     background-position: bottom right;
+
+                    @include devices(lg) {
+                        max-width: 100%;
+                    }
+
+                    @include devices(sm) {
+                        padding: 12px;
+                        gap: 12px;
+                        min-height: auto;
+                        background-size: 50px auto; 
+                    }
 
                     &:hover {
                         transform: translateY(-2px);
@@ -151,6 +218,11 @@ display: none;
                     .image {
                         width: 38px;
                         aspect-ratio: 1/1;
+                        flex-shrink: 0;
+
+                        @include devices(sm) {
+                            width: 32px;
+                        }
 
                         img {
                             width: 100%;
@@ -163,10 +235,23 @@ display: none;
                         h6 {
                             color: #FFFFFF;
                             margin-bottom: 6px;
+
+                            @include devices(sm) {
+                                font-size: 15px;
+                                margin-bottom: 4px;
+                            }
                         }
 
                         p {
                             @include font(#FFFFFFCC, 16px, 400);
+
+                            @include devices(md) {
+                                font-size: 14px;
+                            }
+
+                            @include devices(sm) {
+                                font-size: 13px;
+                            }
                         }
                     }
                 }
@@ -178,12 +263,26 @@ display: none;
             grid-template-columns: repeat(4, 1fr);
             gap: 16px;
 
+            @include devices(xl) {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            @include devices(sm) {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
             &-card {
                 background: #FFFFFF;
                 border: 1px solid var(--gray-100, #F3F4F6);
                 box-shadow: 0px 1px 2px 0px #0A0D120D;
                 padding: 16px;
                 border-radius: 24px;
+
+                @include devices(sm) {
+                    border-radius: 16px;
+                    padding: 14px;
+                }
 
                 &:nth-child(1) {
                     .about-section-wrapper-card-item-image {
@@ -216,15 +315,30 @@ display: none;
                     justify-content: space-between;
                     margin-bottom: 16px;
 
+                    @include devices(sm) {
+                        margin-bottom: 12px;
+                    }
+
                     &-image {
                         background: #2563EB;
                         padding: 10px;
                         border-radius: 16px;
 
+                        @include devices(sm) {
+                            padding: 8px;
+                            border-radius: 12px;
+                        }
+
+                        img,
                         image {
                             width: 32px;
                             height: 32px;
                             object-fit: contain;
+
+                            @include devices(sm) {
+                                width: 26px;
+                                height: 26px;
+                            }
                         }
                     }
 
@@ -240,9 +354,17 @@ display: none;
                         align-items: center;
                         justify-content: center;
 
+                        @include devices(sm) {
+                            padding: 8px;
+                        }
+
                         i {
                             font-size: 24px;
                             color: #4B5563;
+
+                            @include devices(sm) {
+                                font-size: 20px;
+                            }
                         }
                     }
                 }
@@ -254,10 +376,22 @@ display: none;
 
                     h4 {
                         color: #111827;
+
+                        @include devices(md) {
+                            font-size: 20px;
+                        }
+
+                        @include devices(sm) {
+                            font-size: 18px;
+                        }
                     }
 
                     p {
                         @include font(#4B5563, 16px, 400);
+
+                        @include devices(sm) {
+                            @include font(#4B5563, 14px, 400);
+                        }
                     }
                 }
             }

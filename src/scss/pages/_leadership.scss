@@ -4,7 +4,7 @@
 
     &-departments {
         display: grid;
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: repeat(2, 1fr);
         gap: 16px;
 
         @include devices(xl) {
@@ -12,14 +12,12 @@
         }
 
         @include devices(lg) {
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: repeat(2, 1fr);
         }
 
         @include devices(xs) {
             grid-template-columns: 1fr;
-
         }
-
 
         &-item {
             display: flex;
@@ -43,11 +41,21 @@
                 background-size: contain;
                 background-position: 100% 100%;
                 z-index: 0;
+
+                @include devices(sm) {
+                    width: 140px;
+                    height: 140px;
+                }
             }
 
             @include devices(lg) {
                 flex-direction: column;
                 max-height: unset;
+            }
+
+            @include devices(sm) {
+                padding: 8px;
+                border-radius: 12px;
             }
 
             .img {
@@ -61,13 +69,13 @@
                     width: 100%;
                     max-width: unset;
                     height: auto;
-                    aspect-ratio: 1/1;
-                    border-radius: 0;
+                    aspect-ratio: 1 / 1;
                 }
 
                 @include devices(sm) {
                     max-width: 100%;
                     margin-bottom: 0;
+                    border-radius: 8px;
                 }
 
                 img {
@@ -94,9 +102,8 @@
                 }
 
                 @include devices(sm) {
-                    border-radius: unset;
+                    padding: 8px 4px 4px;
                 }
-
 
                 .title {
                     padding-bottom: 6px;
@@ -131,6 +138,7 @@
 
                     @include devices(sm) {
                         font-size: 15px;
+                        gap: 8px;
                     }
 
                     &-item {
@@ -145,11 +153,9 @@
                         }
                     }
                 }
-
             }
         }
     }
-
 
     &-view {
         display: flex;
@@ -158,6 +164,7 @@
 
         @include devices(md) {
             flex-direction: column;
+            gap: 12px;
         }
 
         &-img {
@@ -166,12 +173,12 @@
             position: relative;
 
             @include devices(md) {
-                aspect-ratio: 1/1;
+                aspect-ratio: 1 / 1;
                 width: 100%;
-                height: 100%;
-                object-fit: cover;
+                height: auto;
                 max-width: 300px;
                 flex: unset;
+                margin: 0 auto;
             }
 
             @include devices(sm) {
@@ -185,13 +192,17 @@
                 position: sticky;
                 top: calc(var(--height-header) + 20px);
                 border-radius: 16px;
+
+                @include devices(md) {
+                    position: static;
+                }
             }
 
             img {
                 width: 100%;
                 object-fit: cover;
                 object-position: top;
-                aspect-ratio: 1/1;
+                aspect-ratio: 1 / 1;
             }
         }
 
@@ -200,6 +211,10 @@
             display: flex;
             flex-direction: column;
             gap: 16px;
+
+            @include devices(sm) {
+                gap: 12px;
+            }
         }
 
         &-name {
@@ -209,7 +224,6 @@
         &-position {
             margin: 0 0 16px 0;
         }
-
 
         &-contacts {
             display: flex;
@@ -231,12 +245,9 @@
         }
 
         &-wrapper {
-
             &:not(:last-child) {
                 margin-bottom: 16px;
             }
-
-
         }
 
         .badges {
@@ -282,12 +293,15 @@
             }
         }
 
-
         .card {
             border: 0;
             padding: 16px;
             border-radius: 12px;
             align-items: flex-start;
+
+            @include devices(sm) {
+                padding: 12px;
+            }
 
             &-title {
                 display: flex;
@@ -304,7 +318,6 @@
                 }
 
                 span {
-
                     @include devices(md) {
                         font-size: 20px;
                     }
@@ -325,12 +338,31 @@
                 overflow: hidden;
                 position: relative;
 
-
-
                 &-vazifalar {
                     p {
+                        position: relative;
+                        padding-left: 32px;
+
                         &:not(:last-child) {
                             margin-bottom: 6px;
+                        }
+
+                        &::before {
+                            content: '';
+                            position: absolute;
+                            top: 50%;
+                            left: 0;
+                            transform: translateY(-50%);
+                            width: 24px;
+                            height: 24px;
+                            border-radius: 50px;
+                            background: url("../images/tick-dark.svg") no-repeat;
+                            background-size: contain;
+                            border: none;
+                        }
+
+                        &::after {
+                            content: unset;
                         }
                     }
 
@@ -362,32 +394,9 @@
                                 border: none;
                             }
 
-                            &:after {
+                            &::after {
                                 content: unset;
                             }
-                        }
-                    }
-
-                    p {
-                        position: relative;
-                        padding-left: 32px;
-
-                        &::before {
-                            content: '';
-                            position: absolute;
-                            top: 50%;
-                            left: 0;
-                            transform: translateY(-50%);
-                            width: 24px;
-                            height: 24px;
-                            border-radius: 50px;
-                            background: url("../images/tick-dark.svg") no-repeat;
-                            background-size: contain;
-                            border: none;
-                        }
-
-                        &:after {
-                            content: unset;
                         }
                     }
                 }
@@ -440,7 +449,6 @@
                                 background: #fff;
                                 flex-shrink: 0;
                                 border: 5px solid #3e7bb6;
-
                             }
 
                             &:not(:last-child)::after {

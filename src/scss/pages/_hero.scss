@@ -6,7 +6,7 @@
     max-height: 600px;
 
     @include devices(lg) {
-        max-height: none; 
+        max-height: none;
     }
 
     @include devices(sm) {
@@ -31,7 +31,7 @@
             @include devices(md) {
                 display: none;
             }
-        } 
+        }
 
         @include devices(md) {
             padding: 20px;
@@ -44,20 +44,20 @@
         position: absolute;
         inset: 0;
         z-index: -1;
+        overflow: hidden;
+        // &::after {
+        //     content: "";
+        //     position: absolute;
+        //     inset: 0;
+        //     z-index: -2;
+        //     background: #404c5718;
+        // }
 
-        &::after {
-            content: "";
+
+        &-bg {
             position: absolute;
             inset: 0;
-            z-index: -2;
-            background: #404c5718;
-        }
-
-        &-video,
-        &-image {
-            position: absolute;
-            inset: 0;
-            z-index: -3;
+            z-index: -4;
             object-fit: cover;
             height: 100%;
             width: 100%;
@@ -69,6 +69,62 @@
                 height: 100%;
                 width: 100%;
                 object-position: center;
+            }
+        }
+
+        &-slide {
+            position: absolute;
+            inset: 0;
+            z-index: -3;
+            object-fit: cover;
+            height: 100%;
+            width: 100%;
+            object-position: center;
+            opacity: 0;
+            transform: scale(.85);
+            animation: heroSlideFade 12s ease-in-out infinite;
+
+            img,
+            video {
+                object-fit: cover;
+                height: 100%;
+                width: 100%;
+                object-position: center;
+            }
+
+            &:nth-child(2) {
+                animation-delay: 0s;
+            }
+
+            &:nth-child(3) {
+                animation-delay: 4s;
+            }
+
+            &:nth-child(4) {
+                animation-delay: 8s;
+            }
+        }
+
+        @keyframes heroSlideFade {
+            0% {
+                transform: scale(1.1);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: .1;
+            }
+
+            33% {
+                opacity: .2;
+            }
+
+            43% {
+                opacity: 0;
+            }
+
+            100% {
+                opacity: 0;
             }
         }
     }
@@ -127,7 +183,7 @@
                 max-width: 900px;
 
                 @include devices(md) {
-                    font-size: 14px; 
+                    font-size: 14px;
                     line-height: 1.4;
                 }
             }
@@ -214,7 +270,7 @@
                     }
 
                     @include devices(sm) {
-                        max-width: 100%;
+                        flex-wrap: wrap;
                         width: 100%;
                     }
                 }

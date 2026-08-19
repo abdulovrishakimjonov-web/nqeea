@@ -15,6 +15,15 @@
         gap: 16px;
         margin-bottom: 16px;
 
+        @include devices(lg) {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        @include devices(sm) {
+            grid-template-columns: 1fr;
+            padding: 16px;
+        }
+
         &-card {
             display: flex;
             align-items: flex-start;
@@ -53,6 +62,10 @@
 
                 p {
                     @include font(#FFFFFF, 16px, 400);
+
+                    @include devices(sm) {
+                        font-size: 14px;
+                    }
                 }
             }
 
@@ -61,6 +74,7 @@
                 border-radius: 16px;
                 padding: 10px;
                 width: fit-content;
+                flex-shrink: 0;
 
                 img {
                     width: 32px;
@@ -93,6 +107,10 @@
             border-radius: 20px;
             padding: 24px;
             box-shadow: 0px 1px 3px rgba(0, 0, 0, 0.05);
+
+            @include devices(sm) {
+                padding: 16px;
+            }
         }
 
         .statistics-main-right {
@@ -102,6 +120,10 @@
             padding: 24px;
             display: flex;
             flex-direction: column;
+
+            @include devices(sm) {
+                padding: 16px;
+            }
 
             .statistics-main-title {
                 @include font(#111827, 18px, 600);
@@ -116,12 +138,18 @@
 
                 @include devices(sm) {
                     flex-direction: column;
+                    gap: 16px;
                 }
             }
 
             &-chart {
                 flex-shrink: 0;
                 width: 220px;
+
+                @include devices(sm) {
+                    width: 100%;
+                    max-width: 220px;
+                }
 
                 #donutChart {
                     width: 100%;
@@ -133,6 +161,7 @@
                 display: flex;
                 flex-direction: column;
                 gap: 10px;
+                width: 100%;
 
                 .legend-item {
                     display: flex;
@@ -168,6 +197,10 @@
             flex-direction: column;
             gap: 12px;
             min-width: 220px;
+
+            @include devices(sm) {
+                min-width: 100%;
+            }
 
             .legend-item {
                 display: flex;
@@ -221,6 +254,13 @@
             flex-direction: column;
             gap: 7px !important;
             justify-content: center;
+
+            @include devices(md) {
+                position: static !important;
+                right: auto !important;
+                top: auto !important;
+                margin-top: 16px;
+            }
         }
 
         .apexcharts-canvas {
@@ -240,10 +280,9 @@
         }
     }
 
-
-
     &-table {
         margin-bottom: 24px;
+        overflow-x: auto;
 
         h5 {
             color: #111827;
@@ -252,6 +291,7 @@
 
         &-content {
             width: 100%;
+            min-width: 600px;
             padding: 12px 14px;
             border-radius: 16px;
             background: var(--blue50, #EFF6FF);
@@ -269,6 +309,7 @@
             display: flex;
             flex-direction: column;
             gap: 10px;
+            min-width: 600px;
 
             &-item {
                 background: #FFFFFF;
@@ -296,6 +337,10 @@
                         overflow: hidden;
                         flex-shrink: 0;
 
+                        @include devices(md) {
+                            width: 120px;
+                        }
+
                         &-bar {
                             height: 100%;
                             background: #2563EB;
@@ -308,7 +353,6 @@
         }
     }
 
-
     &-content {
 
         h5 {
@@ -320,6 +364,14 @@
             display: grid;
             grid-template-columns: repeat(4, 1fr);
             gap: 16px;
+
+            @include devices(lg) {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            @include devices(sm) {
+                grid-template-columns: 1fr;
+            }
 
             &-card {
                 background: #FFFFFF;
@@ -359,14 +411,18 @@
 
                     p {
                         @include font(#6B7280, 16px, 400);
-                    }
 
+                        @include devices(sm) {
+                            font-size: 14px;
+                        }
+                    }
                 }
 
                 &-image {
                     background: #2563EB;
                     border-radius: 16px;
                     padding: 10px;
+                    flex-shrink: 0;
 
                     img {
                         width: 32px;
